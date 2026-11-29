@@ -6,7 +6,7 @@ import sys, os, json, time, glob, numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import exp102_core as X
 OUT = os.path.join(HERE, "exp081d_results", "exp102", "g4"); os.makedirs(OUT, exist_ok=True)
-SEG = X.SEG_EXT                                         # A4d extended C-line (panels to 28; 120 nodes at cpts 12, 240 at cpts 24)
+SEG = (0.0, 0.5, 1.5, 3.0, 6.0, 9.0, 12.0)            # A4f: C[g] and C[TB] (no Tr M) to s = 12, 72 nodes at cpts 12; the A4d tail rule is checked in READ
 if os.environ.get("CUSPIS_081E") or os.environ.get("CUSPIS_087"): print("REFUSE: CUSPIS flags set"); sys.exit(2)
 mode = sys.argv[1]
 if mode == "NODE":
@@ -16,9 +16,9 @@ if mode == "NODE":
     nodes = X.cline_nodes(cpts, SEG)[i:j]; T0 = time.time()
     kern = X.kernels_3d(L, L); T = X.PTorus(L, L, W, R=R); Bw = X.Binv_window(T, kern); rec = []
     for s, w in nodes:
-        t = time.time(); g, tr = X.R2_node(T, 0.5 + 1j * s, Bw)
-        rec.append(dict(s=s, w=w, g_re=g.real, g_im=g.imag, tr_re=tr.real, tr_im=tr.imag, sec=time.time() - t))
-        print(f"[{time.time() - T0:7.0f}s] L {L} R {R} W {W} s {s:.4f}: g - TrM = {(g - tr).real:+.12e} (imag {(g - tr).imag:.1e}) ({time.time() - t:.0f}s)", flush=True)
+        t = time.time(); g, tr = X.R2_node(T, 0.5 + 1j * s, Bw); tb = X.TB_node(T, s, Bw)
+        rec.append(dict(s=s, w=w, g_re=g.real, g_im=g.imag, tr_re=tr.real, tr_im=tr.imag, tb_re=tb.real, tb_im=tb.imag, sec=time.time() - t))
+        print(f"[{time.time() - T0:7.0f}s] L {L} R {R} W {W} s {s:.4f}: g {g.real:+.12e}  TB {tb.real:+.12e} ({time.time() - t:.0f}s)", flush=True)
     tmp = f + ".tmp"; json.dump(dict(L=L, R=R, W=W, cpts=cpts, i=i, j=j, N_Omega=T.N, nodes=rec), open(tmp, "w")); os.replace(tmp, f); sys.exit(0)
 if mode == "READ":
     sys.argv = [sys.argv[0], "NONE"]; src = open(os.path.join(HERE, "exp102_run.py")).read()
@@ -30,11 +30,11 @@ if mode == "READ":
     def recs_of(L, R, W, cpts):
         recs = [r for f in sorted(glob.glob(os.path.join(OUT, f"L{L}_R{R}_W{W}_c{cpts}_*.json"))) for r in json.load(open(f))["nodes"]]
         n_exp = len(X.cline_nodes(cpts, SEG)); assert len(recs) == n_exp, f"L{L} R{R} W{W} c{cpts}: {len(recs)} of {n_exp} nodes"; return recs
-    def R2(L, R, W, cpts): return 0.5 * sum(r["w"] * (r["g_re"] - r["tr_re"]) for r in recs_of(L, R, W, cpts))
+    def R2(L, R, W, cpts): return sum(r["w"] * (r["tb_re"] + 0.5 * r["g_re"]) for r in recs_of(L, R, W, cpts))        # A4e: R2 = Term B + 1/2 C[g]
     def tail(L, R, cpts=12):                # A4d tail rule on the R2 PAIR, per panel
         r2, r4 = recs_of(L, R, 2, cpts), recs_of(L, R, 4, cpts); parts = []
         for lo, hi in zip(SEG[:-1], SEG[1:]):
-            f = lambda rr: 0.5 * sum(r["w"] * (r["g_re"] - r["tr_re"]) for r in rr if lo <= r["s"] < hi); parts.append(f(r2) - f(r4))
+            f = lambda rr: sum(r["w"] * (r["tb_re"] + 0.5 * r["g_re"]) for r in rr if lo <= r["s"] < hi); parts.append(f(r2) - f(r4))
         tot = sum(parts); last = abs(parts[-1]) / abs(tot); rr = abs(parts[-1]) / abs(parts[-2]) if parts[-2] else np.inf
         rem = (abs(parts[-1]) * rr / (1 - rr)) / abs(tot) if rr < 1 else np.inf; return last, rem
     g3 = json.load(open(os.path.join(HERE, "exp081d_results", "exp102", "G3.json")))["res"]

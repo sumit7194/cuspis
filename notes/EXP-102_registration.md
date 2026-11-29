@@ -337,3 +337,11 @@
 - **If PASS, G4 uses R2 = Term B + 1/2 C[g],** and also computes 1/2 C[g - Tr M] with inner_path at the n = 12 torus and at B0W4, as a two-implementation check. They must agree to the stated quadrature error (the convergence table's last change, times 10), or STOP.
 - **Order:** this commit -> the inner_path code -> the convergence table -> G1 run 3 -> G2 -> G3 -> G4 (2 workers while the reserve holds).
 - **Production caveat** recorded in report.md (production record). Public texts carry no g-based sigma, so no notice line. The production npt sweep runs after G4, before any new public number.
+
+### Record: G1 run 3 (A4e; converged inner_path) at B0W4 = FAIL -> STOP (2026-11-29 ~17:40)
+- **Result:** C[Tr M] = 14.548157508 vs target 14.548237455 (e 5.5e-6, against tol 1e-8). Plant (|plant - unplanted|) 1.0e-5: PASS. Tail: last panel 4.7e-49, remainder 6e-60.
+- **Per panel:** 2.194671 / 5.476419 / 4.118193 / 2.614245 / 0.1446291 / 5.8e-7 / 3.8e-15 / ...
+  - Against run 2 (straight segment), the converged path moved [1.5, 3] +3.7e-5, [3, 6] -4.0e-5 and [6, 9] -1.6e-5. The gap did not close (4.3e-6 -> 5.5e-6).
+- **Ruled out:** quadrature (the converged path; convergence table <= 1e-9); truncation (tail 1e-49); pole residues and s_cut (G1 diag arms a, b, c); the target (Qdot is an exact-G line integral; t0 - T0'_line == 2 Tr(B1^-1 Qdot) to 5.2e-9, so t0^inter is consistent).
+- **Status (as registered): Fable's sum rule C[Tr M_beta] = -t0^inter is IN QUESTION at W = 4.** It holds to 8.7e-10 at W = 2. Per the Bridge, STOP and report. G4 is NOT launched. The R2 = Term B + 1/2 C[g] route rests on this rule and is suspended.
+- **The one untested inner() component that could carry a W-dependent difference (not run):** the "anchored second-factor tails". inner() adds 4 f (Rp o G^(beta - is_j) - Rm o G^(beta + is_j)), and its comment says "first-factor + anchored second-factor tails (equal): 2 x 2". If the second-factor tail set equals the first-factor set only under a symmetry that holds at W = 2 but not exactly at W = 4, then inner()'s B^(beta) is off at W = 4. That would bear on production g as well.

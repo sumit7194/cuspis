@@ -144,3 +144,10 @@ def inner_path(S, n, beta, h=0.25, cpts=10):
                 acc[k] += 4 * f * (Rp_ * Gm[q] - Rm_ * Gp[q])
             del Rp_, Rm_
     acc /= Ny; return acc
+
+def TB_node(T, s, Binv_win):
+    """Term-B integrand at node s (A4e): Sum_k Tr[(B1^-1)_k,OmegaOmega Qdot_k(s)], Qdot_k(s) = (1/Ny) Sum_q Delta_q^(1/2+is) o Delta_(k-q)^(1/2-is)
+    on the window (Delta = G(a) - G0 = -A K(a) A^T, exact Woodbury; no inner)."""
+    Ny = T.Ny; Dp = np.array([sl.G(0.5 + 1j * s) - sl.G0 for sl in T.sl]); Dm = np.array([sl.G(0.5 - 1j * s) - sl.G0 for sl in T.sl])
+    Q = np.zeros_like(Dp); T.conv_into(Q, Dp, Dm, 1.0 / Ny)
+    return complex(sum(np.trace(Binv_win[k] @ Q[k]) for k in range(Ny)))
