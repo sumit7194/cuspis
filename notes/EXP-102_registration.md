@@ -189,3 +189,27 @@
   - **Production is NOT affected at these geometries** (verified, g_scut_check.out): at B0W4 every g node changes by only 5e-9 to 3e-7 between s_cut = 3 and inf. t0 (2e-7) and d (4.5e-10) were already known to be insensitive.
   - A side check I ran, "inner(1, beta) == 2 G1 o G^beta" (inner_n1_check.out), was INAPPLICABLE. production inner is the joint (n, beta) continuation of the outer sum, anchored at beta = q/n, so it is not expected to equal the k = 0 term at non-integer beta (it "fails" at W2 too). The check was wrong, not the routine.
 - **The registered STOP stands.** It goes to the Bridge.
+
+## A4. Amendment 4 (2026-11-29 ~15:30 IST; Bridge KN ruling). POST-RESULT: written after the KN result and before G0.
+- **A4.0 Record (verbatim): KN as registered = FAIL** (honest integer K_n == pole-tail closed form at 1e-12): B0W2 2.0e-10, B0W4 4.9e-01, T12W2 4.4e-10 (KN_run1_plainresidues.out).
+- **A4.1 The canonical continuation.** The n >= 2 HALF of KN is accepted as the evidence that the pole-tail form continues the integer sums: every sector <= 2.2e-11 at B0W4 (KN_sector.out) and 6e-11 at B0W2 (KN_diag.out). This is the n >= 2 half of KN ONLY. The n = 1 point is replaced by A4.2.
+- **A4.2 The n = 1 point, residue-free (the C-line family).**
+  - The production outer route (ii) (sigma_engine.lattice_Qcont_route_ii) uses the shifted Abel-Plana at eps = 1/(2n):
+    Sum_{q=1}^{n-1} f(q/n) = n Int_eps^{1-eps} f + Int_0^inf (-2 i n) [f(eps + it) - f(eps - it)] / (e^{2 pi n t} + 1) dt.
+    At n = 1, eps = 1/2: this is the C-line family.
+  - Applied to the UNsymmetrised 2W x 2W K(a), per sector, the n = 1 value is the tail alone, and the honest value is exactly 0 (an empty sum).
+  - Since K(-a) = K(a)^T, the integrand is the antisymmetric part K - K^T at a = 1/2 + it. That is NOT zero pointwise, so the vanishing of the integral is a real check. It uses NO residues.
+  - Also n = 2 ... 6: AP_n[K] == the honest Sum_{q=1}^{n-1} K(q/n).
+  - Geometries: B0W2, B0W4 (plain sigma3d slices) and the n = 12 periodic torus (dense), every unique sector.
+  - **Tolerance (from the method, fixed now):** 10 x the quadrature-doubling estimate |AP(Mt = 64, Mx = 36) - AP(Mt = 128, Mx = 72)|, with the tail cut at t = 6, bounded by e^{-12 pi} max|K|, and a floor of 1e-12 (relative to max|K| on the line).
+  - **Must-fail control:** f_plant(a) = K(a + 1/2), which puts the poles ON the integration line. |AP - honest| must exceed 1e3 x the tolerance at one sector per geometry.
+  - **PASS:** every sector within tolerance at n = 1 ... 6, and the plant fires. **FAIL:** STOP and report.
+- **A4.3 Test the diagnosis (alongside G0-G3; must finish before any claim about the 12% split).** Predictions, written before running:
+  - (i) Fixing the reciprocal-pair filter in _poles (taking each root z < 1 by its own conditioning instead of the |ev z - 1| < 1e-6 pair test) restores sector p = 6's 4th pole at B0W4, and takes that sector's n = 1 error from 0.49 down to the level of its neighbours (p = 5 and 7: 2.6e-4 and 2.2e-3).
+  - (ii) Refining the high-s residues (a contour-radius extrapolation r -> 0 from r = 1e-4, 1e-5, 1e-6, and M = 64 nodes) lowers the n = 1 error in step with the residue error: the per-sector n = 1 error falls by at least the factor by which the residue radius-dependence falls.
+  - Until both hold, "the gate (a) 12% split is pole-tail numerical error" is called LIKELY, not verified, everywhere.
+- **A4.4 Kept on record:**
+  - production is unaffected (g at B0W4: 5e-9 to 3e-7 between s_cut 3 and inf; t0 2e-7; d 4.5e-10);
+  - the inapplicable inner(1, beta) side check, with its reason (joint (n, beta) continuation anchored at beta = q/n).
+- **A4.5** The rewrite stays C-line only (A1).
+- **Order:** A4 commit -> A4.2 and its control. If they PASS: G0-G3, then G4 under A3. A4.3 runs on a free core.
