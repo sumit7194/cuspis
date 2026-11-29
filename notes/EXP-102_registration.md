@@ -399,3 +399,52 @@
   - Descriptive, from the G1 run-4 log: on the C-line at B0W4, Tr M grows from 1.3e3 (s = 1.3) through 5.4e9 (s = 3.9) to a plateau of 1.0555e18 by s about 10. The integrand stays decaying only because of the 4 pi e^{-2 pi s} weight. At the convergence table's relative precision (<= 1e-9) the node error is <= 1e-12 absolute after weighting, so this does not explain 8e-5 (argued).
   - **Cheapest discriminator for (a), proposed and NOT registered:** the integer-n statement of Fable's sum rule at n = 2, 3 at B0W2 and B0W4. It needs Fable's exact integer-n form, which is not in the repo (A4f (4)).
 - **FAIL branch (the Bridge's ruling):** the cost of G4 with 1/2 C[g - Tr M] directly goes to the Bridge, from the measured probe (A4g_probe.out).
+
+### Record: A4g closed by the Bridge (2026-11-29 ~19:20 IST)
+- The Bridge stopped A4g and withdrew the boundary-pole hypothesis. It checked Neon's refutation at source: for f(b) = sin^2(pi b)/(sin^2(pi b) + sinh^2(pi s0)), which has poles exactly at b = +- i s0, dS/dn(1) = 2 pi s0/sinh(2 pi s0) = C[f] to 30 digits at s0 = 0.7 and 1.7. A non-zero boundary term would double count. This agrees with A4g.1-2 (independent toy, 0fdcb48).
+- My +8.0e-5 prediction is withdrawn, and the reason is recorded: it assumed the poles sit inside the contour, and they do not.
+- The cost probe for the FAIL branch (A4g_probe.out) was stopped by verified PID after its first line, because that branch no longer applies.
+  - Wall times only: original inner 30.4 s, inner_path h 0.125 101.4 s, M + logdet 0.2 s, at L 64 R 8 W 4, s = 2.3.
+  - The probe also printed numpy slogdet warnings (divide by zero, overflow) at that node. That is noted for G4 (log det(1 + M) at huge Tr M) and is not looked into here.
+
+## A4h. Amendment 4h (2026-11-29 ~19:30 IST; Bridge/Neon; registered before any A4h code runs)
+- **A4h.0 Neon's sum-rule algebra, checked by me (item 2).** Write G^(a) = G0 + Delta^(a) (Delta^(0) = 0, period 1) and D_n = Sum_{k=1}^{n-1} Delta^(k/n). At integer n:
+  - Sum_{q=0}^{n-1} B_n^(q/n) = (2/n) (Sum_k G^(k/n)) o (Sum_m G^(m/n)), so Sum_q (B_n^(q/n) - B1) = 4 G0 o D_n + (2/n) D_n o D_n.
+  - B_n^(0) - B1 = (2/n) [2 G0 o D_n + Sum_k Delta^(k/n) o Delta^(-k/n)].
+  - D_n = O(n - 1), so d/dn at n = 1 of the q >= 1 part is C[dB] = 4 G0 o Ddot - (4 G0 o Ddot + 2 Qdot) = -2 Qdot.
+  - So t0 = T0' + 2 Tr(B1^-1 Qdot) with T0' = 4 Tr(B1^-1 G0 o Ddot), as gate (a) has it, and the sum rule follows.
+  - **It holds at the MATRIX level, C[dB_k] = -2 Qdot_k elementwise, for every sector k, before any B1^-1 weight.** Graded DERIVED (algebra checked line by line), for the admissible continuations (A4g.1).
+  - So the 5.5e-6 gap is numerics or a construction error, as Neon says.
+- **A4h(a) Float64 cancellation in the [6, 9] panel (B0W4).**
+  - Method: an independent EXACT reformulation of inner_path's Tr M, low rank. G_p = G0_p - U_p K_p U_p^T with U_p = A_p (160 x 8). Then Tr(B1_k^-1 (X o Y)) reduces to 8 x 8 contractions:
+    - linear: -sum(K o Lam_p), with Lam_p = Sum_q U_p^T (Ainv_{p+q}^T o G0_q) U_p;
+    - quadratic: vec(K_p)^T Ttil_pq vec(K_q), with Ttil[(ab),(cd)] = Sum_ij U_p[i,a] U_q[i,c] Ainv_{p+q}[j,i] U_p[j,b] U_q[j,d];
+    - tails the same, with RK for K;
+    - the G0 o G0 part cancels B1 analytically.
+  - Same path as G1 run 4 (inner_path legs, h 0.125, cpts 10) and the same relaxed pole set.
+  - Two implementations of the arithmetic: float64 numpy, and python-flint acb at 200 bits. In the HP one, K_p(a) is computed in HP from the float64 M_p, the pole locations are refined in HP (findroot on det), and the residues come from an HP contour (r 1e-3, M 64).
+  - The float64 inputs (G0, U, M, Ainv = inv(B1) in float64) are taken as exact data. The target side uses the same float64 Ainv. Qdot uses no pole tails, so its side is not recomputed.
+  - **Control 1 (the reformulation), first:** float64 low-rank Tr M == the run-4 per-node Tr M to <= 1e-8 rel at the 12 [6, 9] nodes. Else STOP: the reformulation is wrong, and nothing else is read.
+  - **Control 2 (HP noise):** one node at 200 vs 256 bits; |diff| is the HP noise.
+  - **Must-fail plant:** the residue with the largest |tail contribution| to the panel (placed by impact) x (1 + 1e-6), in HP. The predicted shift is 1e-6 x that contribution, computed first and recorded with its ratio to the HP noise (A4c). It must be seen to within 10% and exceed 1e3 x the HP noise.
+  - **Reading:** C[Tr M] with the HP [6, 9] panel in place of the float64 one, against the target 14.54823745457646.
+  - **Predictions (written now):**
+    - Bridge/Neon: under cancellation the gap falls to <= 1e-8 rel.
+    - Mine: it stays at 5.5e-6. HP and float64 agree on the panel to <= 1e-9 rel (|change| << 8e-5 abs). Reason: the inner_path convergence table varied the path and the panel count, which changes the rounding pattern completely, and Tr M moved by <= 2.5e-9 rel. Float64 cancellation large enough to give 8e-5 would need about 1e-4 rel noise at s about 6-7.
+  - Also reported: the float64 cancellation ratio per node, max|term|/|Tr M| and Sum|term|/|Tr M|, over the path points and tail terms.
+  - Probe first: one node's HP wall time. Over 3 h for the panel goes back to the Bridge.
+- **A4h(b) Symmetry and periodicity.**
+  - (b1) Reflection: |Tr M(1/2 - is) - Tr M(1/2 + is)| / |Tr M|.
+  - (b2) Reality: |Im Tr M(1/2 + is)| / |Tr M|.
+  - Both at s = 2, 4, 7, at B0W4 and B0W2, with inner_path (h 0.125) and the run-4 pole set. Prediction: both <= 1e-9 (the convergence floor). A larger value is a construction defect: STOP, and it is production-relevant.
+  - (b3) Periodicity B^(beta + 1) vs B^(beta): **NOT run, with the reason.** The production construction (inner, inner_path) is defined only on 0 < Re beta < 1; its path runs from 0 to beta and from beta to 1. At beta + 1 the formula's path encloses the first-factor poles at a = 1 + i s_j, so a literal B^(beta + 1) differs from B^(beta) by those residues even if the construction is right. A non-zero value would not detect a bug. The honest test of the construction is (c).
+- **A4h(c) (added; minutes) The construction at integer n, against honest Hadamard sums:**
+  - inner(n, q/n) == (1/n) Sum_{k=0}^{n-1} 2 G^(k/n) o G^((q - k)/n) (conv over y-sectors, / Ny), at n = 2 (q = 1) and n = 3 (q = 1, 2), every sector k, at B0W4 and B0W2. The production straight-segment inner (npt 40, real beta) is used, and also inner_path at n = 2.
+  - Prediction: <= 1e-10 rel (max entry / max |B|).
+  - Must-fail: the same comparison with ONE sector's pole list missing its largest-s pole. It must move the n = 2 comparison by > 1e3 x the unplanted error.
+  - A FAIL here is a construction bug: STOP, production-relevant.
+- **Proposed, not registered: A4h(d), the matrix-level sum rule.** E_k = C[dB_k] + 2 Qdot_k at B0W4. Reported as ||E|| / ||Qdot|| per sector, and as Tr(Ainv E), the gap.
+  - If ||E|| is at rounding while Tr(Ainv E) = 8e-5, the inverse B1^-1 amplifies (numerics).
+  - If ||E|| / ||Qdot|| is about 5e-6, the matrices themselves disagree, and E's sector and entry pattern localises the error.
+  - Cost: one C-line pass storing the weighted dB sum, about 1 h single process.
+- **Order (1 process under the reserve):** (b) and (c) first (minutes), then (a): the reformulation control, then the HP probe, then the panel.
