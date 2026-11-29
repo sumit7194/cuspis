@@ -740,3 +740,27 @@
   - Peak RSS: blocked 0.09 / 0.48 GiB, naive 0.36 / 2.23 GiB.
   - Projected n = 512 blocked peak: about 3.8 GiB (x8 scaling; argued).
   - **RAM guard:** 5.87 GiB free now (a sister's job holds 2.8 GiB). Keeping >= 4 GiB free leaves about 1.9 GiB, so **n = 512 is NOT launched.** It runs when free RAM >= 8 GiB, or after a leaner variant (Sig-only storage, g recomputed per block: about 2 GiB; about 1 h of code).
+
+## A8. Windowed (FFT) G2 on the periodic L = 64 torus (registered 2026-11-30 ~03:10, Bridge GO; before any A8 code)
+- **Why:** every affordable dense torus at W4 carries a genuine on-line pole (A6.3, A7). L = 64 is clean at W2 and W4 (A6.2 scan).
+- **The identity (as G2):** A_trace + Term B == 1/2 (t0 + T_sad) - Y_A, on PTorus(64, 64, W), W = 2 and 4, zero mode excluded.
+- **Pieces, all translation-invariant except the rank-2W cut.** G_p = G0_p - U_p K_p U_p^T, with U_p(x, a) = G0_p(x - c_a), and Binv_k the FFT inverse kernel of B1_k.
+  - (A) A_trace: existing (exp102_core.A_trace_adapt; FFT).
+  - (B) Term B = Sum_k Tr(Binv_k Qdot_k), Qdot = C[(1/Ny) Sum_p Delta_p^+ o Delta_{k-p}^-].
+    - Tr(Binv_k (Delta_p o Delta_q)) = vec(K_p)^T Ttil_pq vec(K_q), with Ttil[(ab),(cd)] = Sum_{x,y} V_ac(x) Binv_k(x - y) V_bd(y) and V_ac = U_p(., a) U_q(., c). These are FFT convolutions on the L^2 grid.
+    - Precomputed once per sector-class pair, then contracted per C-node (8 x 8 / 64 x 64).
+  - (C) t0 = Sum_k Tr(Binv_k dB^(0)_k) from inner_beta0(dn)'s residue / contour terms, in the same low-rank form (R o G and the double-pole contours G(al) o G(-al)).
+    - The linear pieces use L_{k,q,p} = U_p^T (Binv_k^T o G0_q) U_p, an FFT convolution with the product kernel Binv_k(r) G0_q(-r).
+    - **Contour radius 1e-3, M 64** (converged, A6.4: rad 1e-4 vs 1e-3 at 1.7e-10).
+  - (D) T_sad: d(x) from the residue diagonals; sigdot = Binv_0 * (2 d) (FFT).
+    - Tr(Binv_k (G0_q o G0_r D G0_r)) = (Sum_z sigdot(z)) x (G0_r * P_kq * G0_r)(0), with P_kq(r) = Binv_k(r) G0_q(-r): the site sum factors out by translation invariance (derived).
+  - (E) Y_A: Lambda and c_A are constants on the torus, so Y_A = 1/2 Ny c_A Sum sigdot, with c_A = -4 term1 + 2 Lambda Sum_r B1_0(r) and term1 = (1/Ny) Sum_k (G0_k * M_k * G0_k)(0), M_k = Sig_k / 4 (derived).
+  - Outer C-line: the A4d extended line at cpts 24 and 48 (Bridge rule).
+- **Controls, run in this order; any FAIL means STOP:**
+  - (c1) every piece (A)-(E), and the identity, == the dense code at n = 12, W2 (clean): pieces <= 1e-11 rel. Tolerance from the method: FFT vs dense rounding is about 1e-13 on these sizes, x100.
+    - The dense side uses the same rad 1e-3 / M 64 for t0, and its own exp102_g23 pieces. T_sad and Y_A as in exp102_g23 / sigma3d.
+  - (c2) d = coincident_dn: the windowed d(x) == dense d(x) at n = 12 (<= 1e-12), and the gap check mean_q diag(G0_q D G0_q) == d (<= 1e-10), on the windowed side at n = 64.
+  - (c3) at n = 64, W2 (clean; it passed on n = 12 at rad >= 1e-4): the identity to 1e-8 rel. That is the independent route at n = 64, the W2 member of the same machinery.
+  - (c4) plant: K x (1 + 1e-5) in EVERY sector at n = 64 W4. It must move the identity residual > 1e2 x tol (pre-run ratio per A4c: A_trace moves about 1e-5 rel, so about 1e3 expected).
+- **Reading:** G2 W4 PASS if the identity holds to 1e-8 rel at n = 64, at cpts 24 AND 48, with (c1)-(c4) passing. A FAIL is reported verbatim with its cause, if found.
+- **RAM and cost (measured-pace estimates):** RAM 1-2 GiB (Ttil class pairs about 70 MB; kernels at L 64 tiny). Code 3-4 h. Compute <= 2 h on 1 process. Under 12 h: the Bridge's word (given).

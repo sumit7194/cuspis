@@ -1,0 +1,4 @@
+n 256: tori + lean kernels 6 s, peak RSS 0.51 GiB
+G3 n 256 cpts 12: A(2) +3.232214474766e+01 A(4) +1.448975632255e+02 dk_A +1.758990913716e+00; vs A5 naive +0.0e+00  (peak RSS 0.51 GiB, 8 s)
+G3 n 256 cpts 24: A(2) +3.232214474774e+01 A(4) +1.448976195162e+02 dk_A +1.758991793257e+00; vs A5 naive +0.0e+00  (peak RSS 0.51 GiB, 10 s)
+G3 n 256 cpts 48: A(2) +3.232214474774e+01 A(4) +1.448976195559e+02 dk_A +1.758991793877e+00; vs A5 naive +0.0e+00  (peak RSS 0.51 GiB, 14 s)
