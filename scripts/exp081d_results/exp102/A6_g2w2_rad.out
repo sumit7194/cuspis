@@ -1,0 +1,4 @@
+smallest pole spacing within a sector 0.08731378436091863; smallest s 0.5729
+rad 1e-05 (M 64): t0 -22.057049071890102 (vs G2 stored rad 1e-5 M 32: -1.785e-08)  e_identity (cpts 48) 4.692e-08
+rad 1e-04 (M 64): t0 -22.057049036357476 (vs G2 stored rad 1e-5 M 32: +1.768e-08)  e_identity (cpts 48) 2.364e-10
+rad 1e-03 (M 64): t0 -22.057049036183354 (vs G2 stored rad 1e-5 M 32: +1.785e-08)  e_identity (cpts 48) 7.678e-12

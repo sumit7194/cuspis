@@ -1,0 +1,4 @@
+control 1 B0W4: dt0 -1.072825e-05 vs stored diag -1.119074e-05: |diff| 4.6e-07 -> FAIL (1 s)
+control 2 W4 P6 box4, poles in (3, 3.5]: dt0 -7.640816e-06 vs stored t0(3.5) - t0(3.0) -7.640816e-06: |diff| 1.5e-16 -> PASS (1 s)
+control 1' B0W4, exp081c-installed S: dt0 -1.119074e-05 vs stored diag -1.119074e-05: |diff| 4.2e-15 -> PASS (56 s)
+   installed vs plain pole lists equal: True

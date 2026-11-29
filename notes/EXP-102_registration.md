@@ -686,3 +686,42 @@
   - It moves the 6th printed decimal of the EXP-100d dk (0.053077658 -> 0.053076260). That table states no error bar.
   - B1 = T(2) (gL16 gR16 hT8 Ny32 W4) was not checked; its s_cut-3 truncation is unknown.
   - **To Sumit through the Bridge.** Whether s_cut = 3 is a prescription (production since EXP-081) or an error is a ruling, not mine.
+
+### Bridge rulings on A6 / (b) (2026-11-30 ~02:00), recorded
+- **The root-scan HP pole-signature criterion is a POST-SCAN criterion:** added after the first scan showed unpaired candidates, fixed by controls (T12W4 9.36, no-root 0.95), and applied to every geometry. "No genuine on-line pole in production": VERIFIED.
+- **Two narrow production-check FAILs, verbatim:** the g control's bitwise criterion (5.7e-14); the t0 residue M step (+4.3e-9 against my <= 1e-9 guess). C[g] outer-converged: VERIFIED. The s_cut = 3 truncation is the whole gate (a) residual: VERIFIED.
+
+## A7. The production s_cut = 3 question (Bridge 6(a)-(c)), 2026-11-30 ~03:30. A production CHECK; nothing in production changed
+- **6(a) Reconciliation.** The A4.4 statement "t0 2e-7 between s_cut 3 and inf" at B0W4 was RELATIVE: 1.1191e-5 / 53.327 = 2.10e-7. Same number, two framings.
+  - "Production unaffected" judged t0 relative to itself. In dk terms the shift is 2.6e-5 of dk(B0) and 7.8e-4 of dk_corr(B0), because dk is a small difference ((S4 - S2)/4, with S of order 1 against t0 of order 50).
+  - **The relative-to-t0 framing understated the impact.** My error of framing, recorded.
+- **6(b) Method (scripts/exp102_scut_t0.py):**
+  - dt0 = the inner_beta0(dn) terms from pole LOCATIONS with |Im a0| > 3 only. These never merge with locations <= 3, so this is EXACTLY t0(inf) - t0(3), for production's own pole lists and the same rad 1e-5 / M 32.
+  - Controls:
+    - (1) plain Woodbury at B0W4: 4.6e-7 off the stored diag (FAIL verbatim). The B0W4 production t0 was on the exp081c-INSTALLED S (refined residues), not plain;
+    - (1') installed S: -1.119074e-5 against the stored -1.119074e-5, |diff| 4.2e-15. PASS;
+    - (2) plain, poles in (3, 3.5] at W4 P6 box4: -7.640816e-6 against the stored t0(sc 3.5) - t0(sc 3.0), |diff| 1.5e-16. PASS.
+  - Census (A7_scut_census.out): production's own pole lists reach s <= 4.06 in every geometry. The scan's "structure out to 6.6" was rounding candidates (A6.2), not poles.
+  - Every W = 2 geometry has no pole above 3, so dt0 = 0 there. Every W >= 3 geometry has 5-26 such poles.
+- **Results, installed construction (A7_scut_t0.out):** dt0 = -3.9e-6 (W3) ... -1.1e-5 to -1.7e-5 (W4) ... -2.4e-5 to -5.0e-5 (W6) / -6.9e-5 (W5) / -7.6e-5 (W8) / -8.5e-5 (W10) / -5.4e-5 (W12). The sign is negative throughout.
+  - **The PLAIN construction is unreliable above s = 3 at large W:** W8 +0.280, W6 P6 -8.9e-3, W6 P12 +2.5e-3, W4 box8 +6.7e-4, against installed -7.6e-5 / -2.4e-5 / -5.0e-5 / -1.4e-5.
+  - That is consistent with the EXP-081a high-s instability, which plausibly motivated s_cut = 3 originally (argued). With the installed (refined) residues the high poles are well behaved.
+  - Several production tags (exp081b_results) computed t0 on the PLAIN path.
+- **dk table (A7_scut_table.out): delta dk = (dS(W2) - dS(W1)) / (Ny (1/W1 - 1/W2)), dS = dt0/2, every same-box pair:**
+  - B0 (2, 4): -1.399e-6 against dk +0.053077658, so 2.6e-5 rel; against dk_corr +0.001794 it is 7.8e-4.
+  - **B1 (2, 4): -8.74e-7 against +0.083760845, so 1.0e-5 rel; against dk_corr -0.002431 it is 3.6e-4.**
+  - box6: (2, 3) -5.6e-7 (8.8e-6 rel), (2, 4) -6.7e-7 (9.7e-6), (2, 6) -1.5e-6 (2.2e-5), (3, 6) -2.5e-6 (3.2e-5), (4, 6) -4.0e-6 (5.5e-5).
+  - box10: (2, 4) -5.9e-7 (6.8e-6), (2, 5) -2.9e-6 (3.0e-5), (2, 10) -2.7e-6 (2.5e-5), (4, 5) -1.4e-5 (1.0e-4), (4, 10) -6.1e-6 (4.3e-5), (5, 10) -2.1e-6 (1.4e-5).
+  - box12 (6, 12): -5.2e-7 (2.7e-6).
+  - box8 (no stored S): (2, 8) -3.1e-6, (4, 8) -7.7e-6, (6, 8) -1.84e-5.
+  - box4 families (2, 4): -6e-7 to -1.4e-6.
+  - **Largest relative: 1.0e-4** (box10 (4, 5)). **Largest absolute: -1.84e-5** (box8 (6, 8)).
+- **6(c) Public texts:**
+  - README and STATUS quote no dk value.
+  - The write-up (notes/WRITEUP_EXP100_walled_box.md, 0b2898e) quotes dk(2, 4) = 0.0531 -> 0.0838, the 37% shift, 97% / 103%, and +0.0018 / -0.0024.
+  - With the shifts: dk 0.053076259 / 0.083759971; Delta_B 0.366319 -> 0.366329; dk_corr +0.0017927 / -0.0024315; Delta_corr -0.050437 -> -0.050431.
+  - **Every quoted figure is unchanged at its printed precision.** No public sentence becomes false. Graded verified for the write-up's figures; other public texts (preprints, Zenodo) not searched tonight.
+- **A6.4 closed: G2 W2 with the contour RADIUS (A6_g2w2_rad.out; one variable, M 64):**
+  - e_identity = 4.69e-8 (rad 1e-5) / 2.36e-10 (1e-4) / 7.68e-12 (1e-3). t0(1e-4) vs t0(1e-3): 1.7e-10.
+  - **The residual was round-off in t0's radius-1e-5 residue contour. G2 W2 PASSES at rad >= 1e-4 (post-registration discretisation change; label).**
+  - Production t0 uses rad 1e-5, so it carries about 1e-8 of this noise. That is about 1e-9 in dk, 1e3 below the s_cut effect.
