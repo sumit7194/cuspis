@@ -13504,3 +13504,32 @@ Test whether EXP-100 part B's IR shift of raw dk(2, 4) at k = 1 (Delta_B = +0.36
   - The difference grows with the cut width (2.7 at W = 2, 10.6 at W = 4 at B0). That fits the predicted mechanism: t0's residues multiply G^(-alpha_p), the propagator at the conjugate twist, which differs from G1 more for a wider cut. The mechanism itself is not separately computed: partially verified.
 - **Side observation (descriptive, not registered):** T0' - t0 differs between W = 2 and W = 4, so it does not cancel in the width pair. Swapping t0 for the point-split T0' would change dk at B0 by a large amount. Neither is shown to be the right object.
 - **Grades:** "line 2 FAILS at k = 1 (three geometries)": verified. The mechanism attribution: partially verified. Nothing here about the continuum.
+
+## EXP-101 P2-lite RESULT: registered reading PARK (delta(16 -> 32) = 0.505), but the signal is dominated by a compact-y artefact of the P2-lite geometry (2026-11-29 13:25) [model: Opus 5.5]
+- **Registration:** notes/EXP-101_registration.md, amendment 1 (589d5a6), committed before any value. Controls all PASS before the run (controls_pre.out). RUN: rc 0, 31 s, peak 0.96 GB (exp101/run.out, p2lite.json).
+- **PRIMARY (L 512, Ny 64, s_cut 3):** P(R) = Sum_Omega_R (d_2 - d_4) = 0.3480, 0.6260, 1.1778, 2.3796, 4.8704, 8.9798 (R = 4 ... 128).
+  - It roughly doubles per doubling of R.
+  - delta(16 -> 32) = 0.505 > 0.25, so **the registered reading is PARK.**
+- **Nuisance arms, delta(16 -> 32):** L 256 / Ny 64: 0.453; L 512 / Ny 32: 0.542; L 256 / Ny 64 / s_cut inf: 0.453 (identical to s_cut 3 to 1e-7); L 128: 0.355.
+  - None crosses a band edge, so by the rule the reading stands.
+- **Why it fired (diagnostic, descriptive, NOT registered; exp101_p2lite_diag.py, diag.out):**
+
+| Ny (L = 256) | P(16) | P(32) | delta(16 -> 32) | p = 0 share of P(16) / P(32) | delta(16 -> 32) without p = 0 |
+|---|---|---|---|---|---|
+| 64 | 0.977 | 1.784 | 0.453 | 0.775 / 0.874 | 0.024 |
+| 128 | 0.729 | 1.170 | 0.377 | 0.519 / 0.666 | 0.101 |
+| 256 | 0.655 | 0.965 | 0.322 | 0.289 / 0.404 | 0.192 |
+
+  - The p = 0 y-sector is a 2D massless field (made finite only by antiperiodic t, so it grows with log L; P(16) at Ny 64 is 0.767 / 0.977 / 1.178 at L 128 / 256 / 512). It carries most of P at Ny = 64, and its share falls as Ny grows.
+  - Removing it makes the increments shrink fast at Ny = 64, but the next low sectors (masses about 2 pi p/Ny) take over as Ny grows.
+  - The full delta(16 -> 32) FALLS with Ny (0.453 -> 0.377 -> 0.322) and is not converged in Ny.
+  - So, at the sizes run, P2-lite's compact-y torus is not the 3D infinite volume the test was meant to probe. It cannot separate "the 3D counterterm-subtracted tail converges too slowly" from "a y-circle (2D crossover) artefact".
+- **Single-W plateau (reported, as registered):** Sum sigma-dot per layer at Ny 64:
+  - W = 2: -1.930, -1.629, -1.338, -1.140, -1.003 at L = 32 ... 512;
+  - W = 4: -2.308, -1.955, -1.575, -1.315, -1.137.
+  - The magnitude is still falling at L = 512, so no plateau is reached. Neon's -8/3 stays a GUESS: the normalisation is unchecked, and our values do not approach it.
+- **Grades:**
+  - Registered reading PARK: verified (by the rule as registered).
+  - "The PARK is driven by the compact-y low-momentum sectors": partially verified (the p = 0 shares and the Ny trend; not taken to Ny -> infinity).
+  - "The walled-box counterterm residual does not converge in infinite volume": UNVERIFIED. P2-lite at these Ny does not represent infinite y.
+- **What would settle it (not run, needs a registration):** the same P2-lite with y INFINITE by momentum quadrature (as in sigma3d.FreeStripK: nodes clustered at q = 0; the small-q sectors are 2D with mass |q|, so their contribution is integrable). Inferred cost: minutes. This is the geometry the original P2 (section 3) had. Ny = 64 periodic was the P2-lite simplification, and it carries the artefact.
