@@ -1,0 +1,16 @@
+(A) boundary poles at beta = i sigma (+Z):
+  sigma  0.3: dS/dn(1)            -1.44122408361559  C-line (-1.44122408361559 + 1.5887701947677e-47j)  |diff| 1.59e-47  |Res_beta|      1.05  max|AP4-honest| n=2..5 5.09e-41
+  sigma  1.0: dS/dn(1)            -5.30484724696111  C-line (-5.30484724696111 + 8.8253040350696e-47j)  |diff| 8.83e-47  |Res_beta|      85.2  max|AP4-honest| n=2..5 6.58e-41
+  sigma  3.0: dS/dn(1)            -17.8495561605385  C-line (-17.8495561605385 + 3.43993593611482e-46j)  |diff| 3.44e-46  |Res_beta|   2.44e+7  max|AP4-honest| n=2..5 8.23e-34
+  sigma  5.0: dS/dn(1)            -30.4159265358993  C-line (-30.4159265358993 + 6.0054342359987e-46j)  |diff| 9.16e-35  |Res_beta|  7.01e+12  max|AP4-honest| n=2..5 9.01e-29
+  sigma  7.0: dS/dn(1)            -42.9822971502571  C-line (-42.9822971502571 + 8.57093263080877e-46j)  |diff| 1.34e-19  |Res_beta|  2.01e+18  max|AP4-honest| n=2..5 1.91e-27
+(B) must-fail: poles inside the strip at Re beta = theta:
+  sigma  1.0 theta 0.3: dS/dn(1)  (-5.28314435825 + 1.86225847121j)  C-line  (-5.28314435825 + 1.86225847121j)  |diff| 0.0  |dS/dn| 5.6
+  sigma  3.0 theta 0.3: dS/dn(1)   (-17.849555871 + 1.88495535726j)  C-line   (-17.849555871 + 1.88495535726j)  |diff| 0.0  |dS/dn| 17.9
+  sigma  1.0 theta 0.1: dS/dn(1)  (-5.3020645062 + 0.617463836741j)  C-line  (-5.3020645062 + 0.617463836741j)  |diff| 0.0  |dS/dn| 5.34
+(C) must-fail: non-admissible continuation S_k(n) = S(n) with c^n -> c^n e^{2 pi i k n} (equal at every integer n):
+  sigma  1.0 k 1: dS_k/dn(1)  (-5.30484724696 + 6.30671818356j)  C-line (-5.30484724696 + 8.82530403507e-47j)  |diff| 6.31  (integers agree to 3.09e-45)
+  sigma  3.0 k 1: dS_k/dn(1)  (-17.8495561605 + 6.28318538902j)  C-line (-17.8495561605 + 3.43993593611e-46j)  |diff| 6.28  (integers agree to 1.08e-50)
+  sigma  1.0 k 2: dS_k/dn(1)  (-5.30484724696 + 12.6134363671j)  C-line (-5.30484724696 + 8.82530403507e-47j)  |diff| 12.6  (integers agree to 6.18e-45)
+(D) comparator plant: C-line x (1 + 1e-10) at sigma 7 must show |diff| ~ 4e-9:
+  |diff| 4.3e-9

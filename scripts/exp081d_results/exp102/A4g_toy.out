@@ -1,0 +1,10 @@
+(A) boundary poles at beta = i sigma (+Z):
+  sigma  0.3: dS/dn(1)            -1.44122408361559  C-line (-1.44122408361559 + 1.5887701947677e-47j)  |diff| 1.59e-47  |Res_beta|      1.05  max|AP4-honest| n=2..5 5.09e-41
+  sigma  1.0: dS/dn(1)            -5.30484724696111  C-line (-5.30484724696111 + 8.8253040350696e-47j)  |diff| 8.83e-47  |Res_beta|      85.2  max|AP4-honest| n=2..5 6.58e-41
+  sigma  3.0: dS/dn(1)            -17.8495561605385  C-line (-17.8495561605385 + 3.43993593611482e-46j)  |diff| 3.44e-46  |Res_beta|   2.44e+7  max|AP4-honest| n=2..5 8.23e-34
+  sigma  5.0: dS/dn(1)            -30.4159265358993  C-line (-30.4159265358993 + 6.0054342359987e-46j)  |diff| 9.16e-35  |Res_beta|  7.01e+12  max|AP4-honest| n=2..5 9.01e-29
+  sigma  7.0: dS/dn(1)            -42.9822971502571  C-line (-42.9822971502571 + 8.57093263080877e-46j)  |diff| 1.34e-19  |Res_beta|  2.01e+18  max|AP4-honest| n=2..5 1.91e-27
+(B) must-fail: poles inside the strip at Re beta = theta:
+  sigma  1.0 theta 0.3: dS/dn(1)  (-5.28314435825 + 1.86225847121j)  C-line  (-5.28314435825 + 1.86225847121j)  |diff| 0.0  |dS/dn| 5.6
+  sigma  3.0 theta 0.3: dS/dn(1)   (-17.849555871 + 1.88495535726j)  C-line   (-17.849555871 + 1.88495535726j)  |diff| 0.0  |dS/dn| 17.9
+  sigma  1.0 theta 0.1: dS/dn(1)  (-5.3020645062 + 0.617463836741j)  C-line  (-5.3020645062 + 0.617463836741j)  |diff| 0.0  |dS/dn| 5.34

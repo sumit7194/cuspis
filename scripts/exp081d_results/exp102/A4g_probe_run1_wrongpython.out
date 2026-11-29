@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/Users/sumit/Github/corner_function/scripts/exp102_a4g_probe.py", line 7, in <module>
+    t = time.time(); kern = X.kernels_3d(L, L); T = X.PTorus(L, L, W, R=R); Bw = X.Binv_window(T, kern); B1 = T.B1()
+                                                    ~~~~~~~~^^^^^^^^^^^^^^
+  File "/Users/sumit/Github/corner_function/scripts/exp102_core.py", line 53, in __init__
+    uniq = {p: PSlice(L, m2IR + 2 - 2 * np.cos(2 * np.pi * p / Ny), cutx, tcut, dense, win, zexcl) for p in range(Ny // 2 + 1)}
+               ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sumit/Github/corner_function/scripts/exp102_core.py", line 44, in __init__
+    self.s, self.Rp, self.Rm = self._poles()
+                               ~~~~~~~~~~~^^
+  File "/Users/sumit/Github/corner_function/scripts/sigma3d.py", line 138, in _poles
+    import scipy.linalg as sla
+ModuleNotFoundError: No module named 'scipy'. Did you mean: 'copy'?
