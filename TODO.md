@@ -807,3 +807,6 @@ Everything is committed and pushed. Nothing is running. Where things stand:
 - [ ] WAITING: the Bridge to accept the control-only plant fix, then G0-G3 -> G4 (A3: 2 procs, 25% check-in).
 - [x] EXP-102 A4c (46c56e8) plant mechanism; G0 PASS; G1 FAIL at B0W4 = C-line truncation at s = 6 (Tr M tail ~e^{-s}); [6, 9] reaches 4.3e-6 (202678d). G4 code ready (f89023a), not run.
 - [ ] WAITING: Bridge on A4d (extend the C-line to s = 20 with a 16-vs-20 tail check for Tr M objects and Kdot; fix the G1 plant comparator; rerun G1 -> G2 -> G3 -> G4).
+- [x] EXP-102 G1 rerun (A4d): B0W2 PASS; B0W4 4.3e-6 FAIL = sigma3d.inner npt-40 alpha-quadrature at large s (not poles, not tail) (204efe2). My e^{-s} tail claim corrected.
+- [ ] WAITING: Bridge on A4e (R2 = Term B + 1/2 C[g] avoiding large-s Tr M; n=12 cross-check), then G2 -> G3 -> G4 (2 workers).
+- [ ] OWED (flagged): production npt sweep on stored g nodes (npt-40 error weighted <= 5.9e-8/node at B0W4; not in the stated sigma).
