@@ -797,3 +797,5 @@ Everything is committed and pushed. Nothing is running. Where things stand:
 - [ ] WAITING on the Bridge: proposed a t0 cross-check at s_cut inf against a line-only d_n B^(0) (~30 min), or a W=4 geometry with all poles in-cut. Nothing running.
 - [x] Gate (a) diagnostic (6a1a79a): the 1.7% = a representation mismatch; the identity closes 5.2e-9 at B0W4 in the C-line representation; t0's continuation is integer-n verified; production d is safe. Rule: Term A and B in the SAME (C-line) representation.
 - [ ] Next on the Bridge's word: amend EXP-102 with Gates 0-4 (C-line representation, tolerance 1e-8), then a Neon read, then GO.
+- [x] EXP-102 amendment 1 (8cf5f43): Gates 0-4, C-line, periodic zero-mode-excluded n^3 torus (gauge-trivial), tolerance 1e-8, probe first, stop GO+24h.
+- [ ] WAITING: Neon read of amendment 1 -> GO. Then the probe, then Gates 0-4 in order.
