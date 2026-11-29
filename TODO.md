@@ -805,3 +805,5 @@ Everything is committed and pushed. Nothing is running. Where things stand:
 - [ ] WAITING: Bridge ruling (a) accept KN on n >= 2 and continue G0-G3 then G4, or (b) fix the pole-tail numerics first. Nothing running.
 - [x] EXP-102 A4/A4b: A4.2' PASS; Carlson growth PASS (types <= 0.08); A4.3 (i)(ii) hold; the 12% split closes (T0' gap 0.2445 -> 1.4e-7; post-hoc criterion flagged). One weak plant at B0W4 (fixed placement) -> STOP (c90ea15).
 - [ ] WAITING: the Bridge to accept the control-only plant fix, then G0-G3 -> G4 (A3: 2 procs, 25% check-in).
+- [x] EXP-102 A4c (46c56e8) plant mechanism; G0 PASS; G1 FAIL at B0W4 = C-line truncation at s = 6 (Tr M tail ~e^{-s}); [6, 9] reaches 4.3e-6 (202678d). G4 code ready (f89023a), not run.
+- [ ] WAITING: Bridge on A4d (extend the C-line to s = 20 with a 16-vs-20 tail check for Tr M objects and Kdot; fix the G1 plant comparator; rerun G1 -> G2 -> G3 -> G4).
