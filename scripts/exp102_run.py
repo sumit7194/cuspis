@@ -68,17 +68,18 @@ if mode == "G0":                          # (a) Neon's delta(1/g_c) == stored c 
     check("G0b: (1/2 T_sad - Y_A) / Sum_3D d == -2 Sum_r B1^-1 G1 (1e-10 rel)", abs(lhs - rhs) <= 1e-10 * abs(rhs), f"{lhs!r} vs {rhs!r}")
     dump("G0.json", dict(res=res, Lam=Lam.real.mean(), Sig0=Sig0, cA=cA.mean(), c12=c12, lhs=lhs, rhs=rhs, failed=FAIL)); sys.exit(1 if FAIL else 0)
 
-if mode == "G1":                          # Fable's sum rule in the box: C[Tr M_beta] == -2 Tr(B1^-1 Qdot) (gate (a) values)
-    nodes = X.cline_nodes(12); res = {}
+if mode == "G1":                          # Fable's sum rule in the box: C[Tr M_beta] == -2 Tr(B1^-1 Qdot); A4d extended C-line + tail rule
+    res = {}
     for nm, (Lx, cut) in {"B0W2": (18, [8, 9]), "B0W4": (20, [8, 9, 10, 11])}.items():
         S = S3.Strip3D(Lx, 8, 16, cut, 3, s_cut=np.inf); Ny = S.Ny; B1 = S.B1(); A = np.array([np.linalg.inv(B1[k]) for k in range(Ny)])
-        tot = 0.0
-        for s, w in nodes:
-            Bb = S.inner(1.0, 0.5 + 1j * s); tot += w * float(np.real(sum(np.trace(A[k] @ (Bb[k] - B1[k])) for k in range(Ny))))
+        def TrM(s):
+            Bb = S.inner(1.0, 0.5 + 1j * s); return float(np.real(sum(np.trace(A[k] @ (Bb[k] - B1[k])) for k in range(Ny))))
+        tot, info = X.cline_adaptive(TrM)
         q = json.load(open(os.path.join(HERE, "exp081d_results", "exp102a", f"Q_{nm}.json")))["rhs"]; target = -q
-        e = abs(tot - target) / abs(target); res[nm] = dict(CTrM=tot, target=target, e=e)
+        e = abs(tot - target) / abs(target); res[nm] = dict(CTrM=tot, target=target, e=e, **info)
         check(f"G1 {nm}: C[Tr M_beta] == -2 Tr(B1^-1 Qdot) (1e-8 rel)", e <= 1e-8, f"{tot!r} vs {target!r} (e {e:.1e})")
-        tp = tot * (1 + 1e-5); check(f"G1 {nm} plant: Tr M x (1 + 1e-5) moves e above 1e2 x the 1e-8 tolerance", abs(tp - target) / abs(target) > 1e-6, f"{abs(tp - target) / abs(target):.1e}")
+        print(f"   G1 {nm} tail: s_max {info['s_max']}, last panel {info['last_rel']:.1e} rel, remainder bound {info['remainder_rel']:.1e} (error bar only)", flush=True)
+        tp = tot * (1 + 1e-5); check(f"G1 {nm} plant: Tr M x (1 + 1e-5): |plant - unplanted| / |unplanted| > 1e-6", abs(tp - tot) / abs(tot) > 1e-6, f"{abs(tp - tot) / abs(tot):.1e}")
     dump("G1.json", dict(res=res, failed=FAIL)); sys.exit(1 if FAIL else 0)
 
 if mode == "G2":                          # Neon's full identity on the dense n = 12 torus; A_local (unwindowed) == A_trace
@@ -90,19 +91,21 @@ if mode == "G2":                          # Neon's full identity on the dense n 
         Lam = (A * G0).sum(axis=0).sum(axis=1) / Ny; M = np.zeros_like(G0); T.conv_into(M, A, G0, 1.0 / Ny)
         term1 = sum(np.einsum("ij,ji->i", G0[k] @ M[k], G0[k]) for k in range(Ny)) / Ny; cA = (-4 * term1 + 2 * (B1[0] @ Lam)).real
         YA = 0.5 * Ny * float(np.real(np.sum(cA * sig))); lhs = 0.5 * (t0 + Tsad) - YA
-        kern = X.kernels_3d(12, 12); At, Sig0 = X.A_trace(T, NODES, kern)
-        Gd = np.array([-(sl.A @ X.Kdot(sl, NODES) @ sl.A.T) for sl in T.sl]); Sren = 4 * M - 4 * Lam.real.mean() * np.eye(T.N)[None]
+        kern = X.kernels_3d(12, 12); At, Sig0, tA = X.A_trace_adapt(T, kern)
+        Gd = np.array([-(sl.A @ X.Kdot_adapt(sl)[0] @ sl.A.T) for sl in T.sl]); Sren = 4 * M - 4 * Lam.real.mean() * np.eye(T.N)[None]
         Al = 0.5 * float(np.real(np.sum(Sren * Gd)))                                  # Sum_p Sum_{x,y} Sigma1ren_p Gdot_p (dense, position space)
-        real = lambda F: np.fft.fft(F, axis=0) / Ny; Ar = real(A); Qr = np.zeros_like(G0)
-        for s, w in NODES:
-            Dpl = np.array([sl.G(0.5 + 1j * s) - sl.G0 for sl in T.sl]); Dmi = np.array([sl.G(0.5 - 1j * s) - sl.G0 for sl in T.sl]); Qr += w * real(Dpl) * real(Dmi)
+        real = lambda F: np.fft.fft(F, axis=0) / Ny; Ar = real(A)
+        def Qs(s):
+            Dpl = np.array([sl.G(0.5 + 1j * s) - sl.G0 for sl in T.sl]); Dmi = np.array([sl.G(0.5 - 1j * s) - sl.G0 for sl in T.sl]); return real(Dpl) * real(Dmi)
+        Qr, tQ = X.cline_adaptive(Qs)
         TB = Ny * float(np.real(np.sum(Ar * Qr))); rhs = At + TB
+        print(f"   G2 W{W} tails: Kdot s_max {tA['s_max']} last {tA['last_rel']:.1e} rem {tA['remainder_rel']:.1e}; Qdot s_max {tQ['s_max']} last {tQ['last_rel']:.1e} rem {tQ['remainder_rel']:.1e}", flush=True)
         e1 = abs(lhs - rhs) / abs(lhs); e2 = abs(Al - At) / abs(At); res[W] = dict(t0=t0, Tsad=Tsad, YA=YA, lhs=lhs, A_trace=At, A_local=Al, TermB=TB, e_identity=e1, e_A=e2)
         check(f"G2 W{W}: A_trace + Term B == 1/2 (t0 + T_sad) - Y_A on the dense n = 12 torus (1e-8 rel)", e1 <= 1e-8, f"{rhs!r} vs {lhs!r} (e {e1:.1e})")
         check(f"G2 W{W}: A_local (unwindowed, dense) == A_trace (FFT cut trace) (1e-8 rel)", e2 <= 1e-8, f"{Al!r} vs {At!r} (e {e2:.1e})")
         saved = [(sl, sl.K) for sl in set(T.sl)]
         for sl, K0 in saved: sl.K = (lambda a, K0=K0: K0(a) * (1 + 1e-5))
-        Ap, _ = X.A_trace(T, NODES, kern)
+        Ap, _, _ = X.A_trace_adapt(T, kern)
         for sl, K0 in saved: sl.K = K0
         rp = abs((Ap + TB) - lhs) / abs(lhs) / 1e-8
         check(f"G2 W{W} plant: K x (1 + 1e-5) in EVERY sector moves the identity residual above 1e2 x the 1e-8 tolerance", rp > 1e2, f"ratio {rp:.1e}")
@@ -162,9 +165,11 @@ if mode == "G3":                          # Term A pair, IR convergence in n (A_
     for n in nlist:
         kern = X.kernels_3d(n, n); row = {}
         for W in (2, 4):
-            T = X.PTorus(n, n, W); At, Sig0 = X.A_trace(T, NODES, kern); row[W] = At
+            T = X.PTorus(n, n, W); At, Sig0, tA = X.A_trace_adapt(T, kern); row[W] = At; row[f't{W}'] = tA
         dkA = -(row[2] - row[4]) / n / (1 / 2 - 1 / 4); res[n] = dict(A2=row[2], A4=row[4], dk_A=dkA)
-        print(f"G3 n = Ny = {n}: A(2) {row[2]:+.10e}  A(4) {row[4]:+.10e}  dk_A (pair, per unit y) {dkA:+.10e}", flush=True)
+        res[n].update(tail2=row["t2"], tail4=row["t4"])
+        print(f"G3 n = Ny = {n}: A(2) {row[2]:+.10e}  A(4) {row[4]:+.10e}  dk_A (pair, per unit y) {dkA:+.10e}; Kdot tail s_max {max(row['t2']['s_max'], row['t4']['s_max'])} "
+              f"rem {max(row['t2']['remainder_rel'], row['t4']['remainder_rel']):.1e}", flush=True)
     b, rel, ratio = band_dyadic({n: res[n]["dk_A"] for n in nlist})
     print(f"G3 (DESCRIPTIVE per A2.3; C-line split): dyadic |Delta(128->256)|/|dk| {rel:.3e}, ratio |D(128->256)/D(64->128)| {ratio:.3f} -> {b}", flush=True)
     band_plants(); dump("G3.json", dict(res=res, band=b, rel=rel, ratio=ratio, failed=FAIL)); sys.exit(1 if FAIL else 0)

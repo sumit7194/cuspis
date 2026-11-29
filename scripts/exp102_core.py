@@ -81,3 +81,37 @@ def R2_node(T, beta, Binv_win):
 def Binv_window(T, kern):
     _, _, Binv, _ = kern; L = T.L; wx = np.array([p[0] for p in T.win]); wt = np.array([p[1] for p in T.win])
     return np.array([Binv[k][(wx[:, None] - wx[None, :]) % L, (wt[:, None] - wt[None, :]) % L] for k in range(T.Ny)])
+
+# ------------------------------------------------------------------ A4d: extended C-line with the tail rule
+SEG_EXT = (0.0, 0.5, 1.5, 3.0, 6.0, 9.0, 12.0, 16.0, 20.0, 24.0, 28.0)
+def cline_adaptive(F, cpts=12, seg0=SEG_EXT, step=4.0, tol=1e-9, smax_hard=80.0):
+    """C[F] = Int_0^inf ds pi/cosh^2(pi s) F(1/2 + i s), with F given as a function of s. Panels seg0, extended by `step` until the last
+    panel's max-abs contribution <= tol x max-abs total. Returns (total, info) with s_max, last_rel, remainder_rel (error bar only:
+    |last| r / (1 - r), r = |last|/|previous|)."""
+    seg = list(seg0); parts = []
+    def panel(lo, hi): return sum(w * F(s) for s, w in cline_nodes(cpts, (lo, hi)))
+    for lo, hi in zip(seg[:-1], seg[1:]): parts.append(panel(lo, hi))
+    while True:
+        tot = sum(parts); m = np.abs(tot).max() if np.ndim(tot) else abs(tot)
+        last = np.abs(parts[-1]).max() if np.ndim(parts[-1]) else abs(parts[-1])
+        prev = np.abs(parts[-2]).max() if np.ndim(parts[-2]) else abs(parts[-2])
+        if last <= tol * m or seg[-1] >= smax_hard: break
+        seg.append(seg[-1] + step); parts.append(panel(seg[-2], seg[-1]))
+    r = last / prev if prev > 0 else np.inf; rem = (last * r / (1 - r)) / m if r < 1 else np.inf
+    return tot, dict(s_max=seg[-1], last_rel=last / m, remainder_rel=rem, panels=len(parts))
+def Kdot_adapt(sl):
+    return cline_adaptive(lambda s: 0.5 * (sl.K(0.5 + 1j * s) + sl.K(0.5 - 1j * s)))
+def A_trace_adapt(T, kern):
+    """A_trace with the A4d extended C-line for Kdot in every sector; returns (A, Sig0, worst tail info)."""
+    g, B, Binv, Sig = kern; L = T.L; Sig0 = float(np.sum(Sig[0]))
+    sites = [s for lu in T.sl[0].links for s in lu]; cx = np.array([s // L for s in sites]); ct = np.array([s % L for s in sites])
+    tot = 0.0; worst = dict(s_max=0, last_rel=0.0, remainder_rel=0.0); cache = {}
+    for p in range(T.Ny):
+        sl = T.sl[p]
+        if id(sl) not in cache: cache[id(sl)] = Kdot_adapt(sl)
+        kd, info = cache[id(sl)]
+        for kk in ("s_max", "last_rel", "remainder_rel"): worst[kk] = max(worst[kk], info[kk])
+        gh = np.fft.fft2(g[p]); Kr = np.real(np.fft.ifft2(gh * gh * (np.fft.fft2(Sig[p]) - Sig0)))
+        Kc = Kr[(cx[:, None] - cx[None, :]) % L, (ct[:, None] - ct[None, :]) % L]
+        tot += -0.5 * float(np.real(np.trace(Kc @ kd)))
+    return tot, Sig0, worst
