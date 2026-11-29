@@ -857,3 +857,16 @@
   - **Kill / pause criteria (pause, never kill):** at any registered control FAIL; at any non-finite g, or any det(1 + M) < 0 at a node (this must be decided BEFORE launch, given the finding); at the 25% check-in if node times exceed 1.5x the projection. Stop date: launch + 1.5 x the projected wall.
   - **25% check-in:** after 25% of the nodes of the first row, report the node times against projection, the per-panel R2 parts, and the det signs.
 - **Recommendation (mine, for the Bridge and Sumit):** do NOT launch G4 as designed. First measure the windowed-vs-full C[g] at n = 16, all R (about 20 min). Then redesign the R2 piece: for example, compute g on the full torus by an FFT / low-rank route (as A8 did for Term B and t0), or restrict the window method to s where the window error is measured to be small. Re-cost after the redesign.
+- **Bridge ruling (2026-11-30 ~05:00):** G4 as designed is NOT launched (agreed). The n = 16 windowed-vs-full C[g] measurement counts as PREP (descriptive). The redesign is drafted as a registration; development is the Bridge's word. A production launch over 3 days goes to Sumit with the value-gate items ("pause, never kill").
+- **A8 and the window defect (Bridge item 3):** NO A8 piece touches the window truncation, so the window bias cannot reach A8.
+  - A_trace is the FFT cut trace; Term B and t0 are the full-torus low-rank FFT contractions; T_sad and Y_A are full-torus closed forms.
+  - A8 uses no g, and no (B1^-1)_OmegaOmega restriction anywhere.
+- **Prep measurement W1 (written BEFORE running; descriptive, Bridge-approved):** on the clean periodic n = 16 torus, W2. The n = 16 W4 torus has a genuine on-line pole (A6.3), so W2 only.
+  - Measured:
+    - (i) C[g] full (dense torus, no window) vs C[g]_R windowed at R = 2, 3, 4, on cline_nodes(12, SEG 0-0.5-1.5-3-6-9-12) (72 nodes). Both sides use the SAME production inner (npt 40), so only the window varies.
+    - (ii) the s-profile: per panel, C-weighted g_R - g_full, and the per-node relative difference;
+    - (iii) per node, the number of sectors with det(1 + M) < 0, windowed and full;
+    - (iv) the same for C[Tr M] (the R2 = 1/2 C[g - Tr M] form's other half).
+  - **How it feeds the redesign:**
+    - if the windowed C[g] error at the largest R is small against the G4 decision scale (A4d: 2e-4 rel on dk) and falls fast with R, a window restricted to s <= s* (with s* from the profile) plus a measured bound beyond s* is viable;
+    - if it is large or slow in R, the full-torus FFT / low-rank route for g is required.
