@@ -1,0 +1,21 @@
+{
+ "res": {
+  "B0W2": {
+   "worst_over_tol": 12783226841.855179,
+   "plant_over_tol": 614015485.4854045
+  },
+  "B0W4": {
+   "worst_over_tol": 7462544.459553897,
+   "plant_over_tol": 365397.5022677481
+  },
+  "T12W2": {
+   "worst_over_tol": 11819072274.475327,
+   "plant_over_tol": 304812535.8080902
+  }
+ },
+ "failed": [
+  "A4.2 B0W2: shifted-AP (C-line family) == honest, n = 1..6, every sector (worst |e|/tol)",
+  "A4.2 B0W4: shifted-AP (C-line family) == honest, n = 1..6, every sector (worst |e|/tol)",
+  "A4.2 T12W2: shifted-AP (C-line family) == honest, n = 1..6, every sector (worst |e|/tol)"
+ ]
+}

@@ -1,0 +1,3 @@
+sanity e^{2 pi i a}: ['n1: 0.000e+00+0.000e+00j (honest 0)', 'n2: -1.000e+00+9.405e-17j (honest -1)', 'n3: -1.000e+00+5.042e-17j (honest -1)', 'n4: -1.000e+00+1.181e-16j (honest -1)']
+B0W2 4-term AP vs honest (max over sectors, rel max|K| on line): n1 8.64e-20, n2 2.06e-17, n3 2.08e-15, n4 3.14e-14, n5 1.63e-13, n6 2.01e-13
+B0W4 4-term AP vs honest (max over sectors, rel max|K| on line): n1 4.57e-23, n2 9.62e-21, n3 1.50e-19, n4 6.10e-18, n5 2.27e-17, n6 2.36e-17

@@ -213,3 +213,15 @@
   - the inapplicable inner(1, beta) side check, with its reason (joint (n, beta) continuation anchored at beta = q/n).
 - **A4.5** The rewrite stays C-line only (A1).
 - **Order:** A4 commit -> A4.2 and its control. If they PASS: G0-G3, then G4 under A3. A4.3 runs on a free core.
+
+### Record: A4.2 FAILED as registered. STOP before G0 (2026-11-29 15:30)
+- **Run 1** (A42_run1_symmetricformula.out/.json): the shifted-AP vs honest check failed at every geometry. |AP - honest| was 1e-3 to 1e-2 at W2 and the torus, and up to 7e-6 at W4, at n = 1 ... 6, against a tolerance of about 1e-12. The plant fired.
+- **Why it fired (A42_diag.out; descriptive):** MY ERROR. The route-(ii) tail -2in[g(eps + it) - g(eps - it)] is the 4-term midpoint Abel-Plana REDUCED by the reflection symmetry g(beta) = g(1 - beta). That symmetry holds for route (ii)'s outer g, but NOT for K: K(1 - a) = K(-a) = K(a)^T.
+- **The general 4-term form,** -in[f(eps + it) - f(eps - it) - f(1 - eps + it) + f(1 - eps - it)] / (e^{2 pi n t} + 1):
+  - sanity f = e^{2 pi i a}: exact (-1 at n >= 2, 0 at n = 1);
+  - on K at B0W2 and B0W4: it reproduces the honest integer sums at n = 2 ... 6 to <= 2e-13 and <= 2e-17. That is residue-free, and tighter than the pole-tail form's 2.2e-11.
+- **The n = 1 point.** In the 4-term form at eps = 1/2 the four terms cancel IDENTICALLY for any f (observed 1e-20 to 1e-23). So the n = 1 value of the C-line family is a check that CANNOT FAIL. The Bridge's A4.2 n = 1 requirement cannot be met by any C-line-family test; this is stated, not hidden.
+- **What it shows (descriptive, pending the Bridge):**
+  - The C-line family is a residue-free continuation of the integer sums (n >= 2), and Kdot_line is its derivative at n = 1.
+  - Both it and the pole-tail form match the integers and are bounded (growth about 2x along n = 1 + i tau, KN_diag). By Carlson they are the same function (argued). That makes the 12% split difference a pole-tail numerical error, which is MORE likely but still not verified until A4.3 runs.
+- **The registered STOP stands.** It goes to the Bridge.
