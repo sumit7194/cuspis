@@ -1,0 +1,7 @@
+P1 KA-box: FS path on FreeStripK's box blocks == FreeStripK.S_per_L (T(1), W 2; 1e-12 rel) PASS  np.float64(0.06982147171366962) vs np.float64(0.06982147171366962)
+P1 lattice identity (-Delta + m2) G = delta at m2 = 1.00e-18 (3 sites, 1e-12 abs)        PASS  1.8e-15
+P1 lattice identity (-Delta + m2) G = delta at m2 = 1.00e-06 (3 sites, 1e-12 abs)        PASS  4.4e-16
+P1 lattice identity (-Delta + m2) G = delta at m2 = 8.93e-02 (3 sites, 1e-12 abs)        PASS  2.2e-16
+P1 lattice identity (-Delta + m2) G = delta at m2 = 2.83e+00 (3 sites, 1e-12 abs)        PASS  2.2e-16
+P1 plant: M x (1 + 1e-3) at one q node moves kappa by > 10 x the nq drift                PASS  plant 2.40e-06 vs drift 6.04e-13
+P1CONTROLS: all PASS

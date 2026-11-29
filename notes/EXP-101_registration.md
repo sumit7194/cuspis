@@ -157,3 +157,10 @@
 - **A2.6 Reported, descriptive:** Sum sigma-dot per layer for W = 2 and 4, against Neon's -8/3 (a GUESS; the normalisation is unchecked).
 - **A2.7 Cost.** INFERRED from the measured P2-lite probe (under 1 s per W at L = 256, Ny 32): nq = 64 nodes at L = 512 is about 30-60 s per W, and the whole P2RUN is under 30 min. P1: minutes (1D integrals).
 - **A2.8 Cannot settle:** everything in A1.6 (the counterterm-subtracted T_sad pair only; a mixed-state torus in t; k = 1; necessary, not sufficient). The torus is still finite in x and t, but now L >> R, and y is infinite.
+- **A2.9 (control-only fix, 2026-11-29, before any P2-yinf reading value).**
+  - The P2 plant "drop a pole at the first q node" did not fire (4.96e-10 < 1e-3; p2_controls_run1_plantmisplaced.out kept). With q = pi u^3 clustering, the first node is at q ~ 1e-9, with quadrature weight ~ 1e-6. That is the fixed-index plant failure again (cf. EXP-100 (d) amendment 1).
+  - The plant now drops the pole at the LARGEST-weight q node, with the same 1e-3 threshold. The P2 known-answer controls had already PASSED (5.0e-11 / 4.8e-11 / 4.3e-10), and they are re-run unchanged.
+  - Also recorded: P1CONTROLS run 1 returned NaN (p1_controls_run1_NaN.out kept). Two causes:
+    - m2 = 2 - 2 cos q underflowed to 0 at q ~ 1e-9;
+    - arccosh(1 + x) lost x below 1e-16.
+  - The fix uses the exact forms m2 = 4 sin^2(q/2), mu = 2 asinh(sqrt(x/2)) and sinh mu = sqrt(x(x + 2)), with the k-integral split by decades, plus a new lattice-identity row at m2 = 1e-18. P1CONTROLS then passed, and P1 has been read (PASS at both k). This fix was made before any P1 value.

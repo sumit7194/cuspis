@@ -1,0 +1,2 @@
+P1 k = 1 (W 2, 4): kappa_lat(inf)/kappa_free = 0.960504; arms nq32_c3 0.960504, nq48_c3 0.960504, nq64_c3 0.960504, nq64_c2 0.960504; drift 7.7e-09; band [0.9521, 0.9663] -> PASS
+P1 k = 2 (W 4, 8): kappa_lat(inf)/kappa_free = 1.003165; arms nq32_c3 1.003165, nq48_c3 1.003165, nq64_c3 1.003165, nq64_c2 1.003165; drift 1.6e-08; band [0.995, 1.009] -> PASS

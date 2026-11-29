@@ -1,0 +1,19 @@
+P1 KA-box: FS path on FreeStripK's box blocks == FreeStripK.S_per_L (T(1), W 2; 1e-12 rel) PASS  np.float64(0.06982147171366962) vs np.float64(0.06982147171366962)
+/Users/sumit/Github/corner_function/scripts/exp101_yinf.py:20: IntegrationWarning: The occurrence of roundoff error is detected, which prevents 
+  the requested tolerance from being achieved.  The error may be 
+  underestimated.
+  return (quad(f, 0, a, epsabs=1e-16, epsrel=1e-14, limit=400)[0] + quad(f, a, np.pi, epsabs=1e-16, epsrel=1e-14, limit=400)[0]) / np.pi
+P1 lattice identity (-Delta + m2) G = delta at m2 = 1.00e-06 (3 sites, 1e-12 abs)        PASS  3.8e-13
+P1 lattice identity (-Delta + m2) G = delta at m2 = 8.93e-02 (3 sites, 1e-12 abs)        PASS  4.4e-16
+P1 lattice identity (-Delta + m2) G = delta at m2 = 2.83e+00 (3 sites, 1e-12 abs)        PASS  2.2e-16
+/Users/sumit/Github/corner_function/scripts/exp101_yinf.py:18: RuntimeWarning: divide by zero encountered in scalar divide
+  f = lambda k: np.cos(k * dx) * np.exp(-np.arccosh(1 + (m2 + 2 - 2 * np.cos(k)) / 2) * abs(dt)) / (2 * np.sinh(np.arccosh(1 + (m2 + 2 - 2 * np.cos(k)) / 2)))
+/Users/sumit/Github/corner_function/scripts/exp101_yinf.py:20: IntegrationWarning: The maximum number of subdivisions (400) has been achieved.
+  If increasing the limit yields no improvement it is advised to analyze 
+  the integrand in order to determine the difficulties.  If the position of a 
+  local difficulty can be determined (singularity, discontinuity) one will 
+  probably gain from splitting up the interval and calling the integrator 
+  on the subranges.  Perhaps a special-purpose integrator should be used.
+  return (quad(f, 0, a, epsabs=1e-16, epsrel=1e-14, limit=400)[0] + quad(f, a, np.pi, epsabs=1e-16, epsrel=1e-14, limit=400)[0]) / np.pi
+P1 plant: M x (1 + 1e-3) at one q node moves kappa by > 10 x the nq drift                FAIL  plant nan vs drift nan
+P1CONTROLS: FAILED ['P1 plant: M x (1 + 1e-3) at one q node moves kappa by > 10 x the nq drift']

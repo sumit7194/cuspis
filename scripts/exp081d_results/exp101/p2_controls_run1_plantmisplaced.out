@@ -1,0 +1,5 @@
+P2 KA: y-quadrature (nq 64) == periodic Ny 512 window sums at L 64, W 2 (1e-6 rel)       PASS  5.0e-11
+P2 KA: y-quadrature (nq 64) == periodic Ny 512 window sums at L 64, W 4 (1e-6 rel)       PASS  4.8e-11
+P2 KA: y-quadrature Bhat1_0(0) == periodic Ny 512 at L 64 (1e-6 rel)                     PASS  4.3e-10
+P2 plant: dropping a pole at the first q node moves P(R = 4) by > 1e-3 rel               FAIL  4.96e-10
+P2CONTROLS: FAILED ['P2 plant: dropping a pole at the first q node moves P(R = 4) by > 1e-3 rel']
