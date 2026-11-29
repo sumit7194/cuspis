@@ -539,3 +539,33 @@
 - **Plant (as in (d)):** sector of the largest |Tr(Ainv C[dB])| x (1 + 1e-6) at c = 24. It must show in that sector only, at the predicted size.
 - **Cost (measured base: (d) 1,107 s for 120 nodes single):** about 720 nodes x 9.2 s / 3, about 37 min. Disk: about 40 MB of partial sums.
 - **Process count, fixed before launch:** if the 10-min load check fails (any 1-min load >= 8), run 2 workers instead of 3. Two was the G4 allowance even under the reserve; the cost becomes about 55 min. The first two samples read 9.95 and 10.08.
+
+### Record: A4h(e) (A4h_e.out/.json; 2026-11-29 ~23:10). THE GAP CLOSES: it was C[Tr M]'s own outer C-line quadrature at cpts 12. Fable's sum rule HOLDS at W4
+- **Trace:** C[Tr M] vs -2 Tr(Ainv Qdot) on the same line:
+
+  | cpts | C[Tr M] | -2 Tr(Ainv Qdot) | gap | e |
+  |---|---|---|---|---|
+  | 12 | 14.548157508504 | 14.548237518570 | -8.001e-5 | 5.500e-6 |
+  | 24 | 14.548238962031 | 14.548238979202 | -1.717e-8 | 1.180e-9 |
+  | 48 | 14.548238988951 | 14.548238987858 | +1.093e-9 | 7.5e-11 |
+
+- **Doubling drifts:**
+  - C[dB]: trace 12 -> 24 -8.145e-5, 24 -> 48 -2.69e-8; matrix 1.75e-5, 8.5e-9.
+  - Qdot: trace 12 -> 24 +7.3e-7, 24 -> 48 +4.3e-9; matrix 3.7e-6, 3.8e-9.
+  - So the 8e-5 sat almost entirely in C[Tr M]'s quadrature; the target was off by only about 1.5e-6.
+- **Matrix:** the middle-link E_sym, max over sectors, is 1.618e-5 / 7.16e-9 / 1.45e-9 at cpts 12 / 24 / 48. Sector 0's (76, 75) entry goes 1.6e-5 / 1.9e-9 / 6.6e-13. E_sym max over all entries at cpts 48 is 1.45e-9.
+- **Registered reading, verbatim:**
+  - rho = 0.000 (4.4e-4) -> **class Q**. The (Q) gap criterion (<= 1e-7) is MET at cpts 24 and 48.
+  - **cpts-48 confirmation: NO -> UNSETTLED.** My rule asked E(48) <= E(24) x 2 x (E24/E12) = 6e-12, and E(48) = 1.45e-9.
+  - Plant: PASS (sector 0: 3.233e-7 as predicted, 0 elsewhere).
+- **Why the confirmation fired (descriptive):** E(48) = 1.45e-9 is at the measured floors: C[dB]'s own 24 -> 48 drift (8.5e-9), the inner_path convergence table (<= 1e-9 rel), and the float64 input conditioning (about 1e-8 rel at s about 7-9, A4h(b)).
+  - A geometric fall at the 12 -> 24 factor (4e-4 per doubling) could not continue below those floors. The criterion, as I wrote it, could not pass once a floor was reached, so it was badly designed. Recorded as UNSETTLED, as registered; the Bridge rules.
+  - The single entry that carried the signal (sector 0 middle link) does keep falling geometrically: 6.6e-13.
+- **Grades:**
+  - "The G1 gap was outer-quadrature error in C[Tr M] at cpts 12" is VERIFIED: two doublings; the gap goes 5.5e-6 -> 1.2e-9 -> 7.5e-11 with a working plant.
+  - "Fable's sum rule holds at W4" is VERIFIED to 1.2e-9 (cpts 24) and 7.5e-11 (cpts 48) for the trace, and to <= 1.5e-9 of max|2 Qdot| for the matrices.
+- **My error, recorded:** every G1 record listed "quadrature" as ruled out. That covered only the INNER alpha-path, through the inner_path convergence table. The OUTER C-line point count (cpts 12) was never doubled for C[Tr M]: A4d extended the panels and tested the tail, not the count. The Bridge's (d) localisation plus the never-doubled C[dB] found it.
+- **Consequences (for the Bridge; nothing changed):**
+  - (1) The R2 = Term B + 1/2 C[g] route can come back, but every C-line object at W >= 4 needs cpts >= 24 with a recorded doubling.
+  - (2) Production C[g] and t0 / T0' at W4 use cpts-12 lines. A cpts-doubling of production g at W4 now has a concrete reason, and joins the owed npt sweep through the Bridge.
+  - (3) The gate (a) combination t0 - T0'_line - rhs = +1.118e-5 (recorded, not read) has the same structure and is now readable only after a doubling of its line pieces.

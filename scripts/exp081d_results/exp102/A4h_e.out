@@ -1,0 +1,8 @@
+cpts 12: C[TrM] 14.548157508504486  -2Tr(Ainv Qdot) 14.548237518570275  gap -8.0010e-05 (e 5.500e-06; vs Qdot48 -8.1479e-05) | E_sym middle links max 1.618e-05 (sector 0 (76,75) 1.618e-05), E_sym max 1.786e-05
+cpts 24: C[TrM] 14.548238962030952  -2Tr(Ainv Qdot) 14.54823897920154  gap -1.7171e-08 (e 1.180e-09; vs Qdot48 -2.5827e-08) | E_sym middle links max 7.161e-09 (sector 0 (76,75) 1.939e-09), E_sym max 7.161e-09
+cpts 48: C[TrM] 14.548238988951239  -2Tr(Ainv Qdot) 14.548238987858298  gap +1.0929e-09 (e 7.513e-11; vs Qdot48 +1.0929e-09) | E_sym middle links max 1.448e-09 (sector 0 (76,75) 6.585e-13), E_sym max 1.448e-09
+doubling drift C[dB]: matrix 12->24 1.75e-05, 24->48 8.48e-09; trace 12->24 -8.145e-05, 24->48 -2.692e-08 (rate 0.000)
+doubling drift Qdot: matrix 12->24 3.69e-06, 24->48 3.84e-09; trace 12->24 +7.303e-07, 24->48 +4.328e-09 (rate 0.006)
+rho = E_mid(24)/E_mid(12) = 0.000; E_mid 12/24/48 = 1.618e-05 / 7.161e-09 / 1.448e-09; observed rate |E24-E48|/|E12-E24| = 0.000
+A4h(e) class: Q; cpts-48 confirmation: NO -> UNSETTLED; (Q) gap criterion (<= 1e-7): met
+plant (c 24): sector 0 x (1 + 1e-6): change there 3.233e-07 (pred 3.233e-07), elsewhere max 0.0e+00 -> PASS
