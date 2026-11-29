@@ -1,0 +1,13 @@
+A4.2' B0W2: 4-term C-line == honest integer sums, n = 2..6, every sector (worst |e|/tol <= 1) PASS  9.39e-05
+A4.2' B0W2 plant K(a + 1/2): |AP - honest| > 1e3 x tol                                       PASS  5.4e+04
+A4.2c B0W2: Carlson type (slope of log|K_line(1 + i tau)|, tau 2..6) <= 1.0 in every sector  PASS  max +0.069, min -0.035
+A4.2c B0W2 plant K + c sin(pi n): fitted type >= 2.5                                         PASS  +2.916
+A4.2' B0W4: 4-term C-line == honest integer sums, n = 2..6, every sector (worst |e|/tol <= 1) PASS  2.36e-05
+A4.2' B0W4 plant K(a + 1/2): |AP - honest| > 1e3 x tol                                       FAIL  2.1e+01
+A4.2c B0W4: Carlson type (slope of log|K_line(1 + i tau)|, tau 2..6) <= 1.0 in every sector  PASS  max +0.077, min -0.051
+A4.2c B0W4 plant K + c sin(pi n): fitted type >= 2.5                                         PASS  +2.863
+A4.2' T12W2: 4-term C-line == honest integer sums, n = 2..6, every sector (worst |e|/tol <= 1) PASS  2.83e-04
+A4.2' T12W2 plant K(a + 1/2): |AP - honest| > 1e3 x tol                                      PASS  1.4e+04
+A4.2c T12W2: Carlson type (slope of log|K_line(1 + i tau)|, tau 2..6) <= 1.0 in every sector PASS  max +0.024, min -0.054
+A4.2c T12W2 plant K + c sin(pi n): fitted type >= 2.5                                        PASS  +2.941
+A4.2' + A4.2c: FAIL ["A4.2' B0W4 plant K(a + 1/2): |AP - honest| > 1e3 x tol"]

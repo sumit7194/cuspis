@@ -1,0 +1,6 @@
+B0W2: plant at sector 0 (min s 0.406), n = 2: |AP - honest| / tol = 1.8e+07
+B0W2: plant at sector 2 (min s 0.703), n = 3: |AP - honest| / tol = 8.4e+03
+B0W4: plant at sector 0 (min s 0.427), n = 2: |AP - honest| / tol = 2.7e+05
+B0W4: plant at sector 2 (min s 0.753), n = 3: |AP - honest| / tol = 2.1e+01
+T12W2: plant at sector 1 (min s 0.573), n = 2: |AP - honest| / tol = 1.4e+06
+T12W2: plant at sector 2 (min s 0.815), n = 3: |AP - honest| / tol = 3.0e+03

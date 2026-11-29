@@ -246,3 +246,12 @@
   - Observed: T0' gap 0.2445 -> 1.4e-7 (3.6e-9 relative), so it fell about 2e6 x. Kdot per sector: 2e-9 ... 4e-5 (larger where the residues are larger). Reading: the split CLOSES, graded verified but post-hoc with respect to the criterion's wording.
   - So the gate (a) "12% split" was pole-tail numerical error: a dropped pole (reciprocal filter) plus inaccurate large-s residues.
 - **Order (Bridge):** A4.2' and A4.2c, with their plants firing; then G0-G3, then G4 under A3. No G4 result is interpreted until A4.3 has run, and it now has (A43.out, A43b.out).
+
+### Record: A4.2' + A4.2c run (A42p.out; 2026-11-29 15:50). One registered control FAILED -> STOP before G0
+- **A4.2' main check: PASS** at B0W2 / B0W4 / T12W2. The 4-term C-line family == the honest integer sums at n = 2 ... 6 in every sector; worst |e|/tol = 9.4e-5 / 2.4e-5 / 2.8e-4.
+- **A4.2c Carlson growth: PASS** at all three. Fitted types (tau 2..6): max +0.069 / +0.077 / +0.024, against PASS <= 1.0. The sin(pi n) plants are flagged at +2.92 / +2.86 / +2.94 (>= 2.5).
+- **A4.2' plant K(a + 1/2): FAIL at B0W4.** It fired, but at 21x tol, below the registered 1e3x. B0W2 and T12W2 fired (5.4e4x, 1.4e4x).
+- **Why it fired weakly (A42p_plantdiag.out; descriptive):** the plant was placed at a FIXED sector (index 2) and n = 3. At B0W4 sector 2 the shifted poles lie at s >= 0.75, so their effect on the n = 3 Abel-Plana is suppressed by about e^{-2 pi 3 s} ~ 7e-7.
+  - Placed by impact (the smallest-s sector, n = 2), it fires at 1.8e7x / 2.7e5x / 1.4e6x tol.
+  - The control was weak, not the routine. It is the same fixed-placement lesson as EXP-100 (d) amendment 1 and EXP-101 A2.9.
+- **The registered STOP stands.** It goes to the Bridge, with a proposed control-only fix: place the plant at the smallest-s sector and n = 2. That fix is already run as the diagnostic above.
