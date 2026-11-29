@@ -41,3 +41,21 @@
 - A two-stage pilot of a wall-free construction is costed but not run; it is the go/no-go for any multi-day rebuild:
   1. The free strip coefficient in infinite volume. It must match the large-box extrapolation, κ_lat(2, 4) ≈ 0.96 κ_free (itself an inference from the chain's tail, unverified).
   2. The window convergence of the σ-side traces around the cut, with Σσ̇ → 0.
+
+## Addendum: EXP-101, the wall-free pilots (2026-11-29)
+- **The free strip coefficient in infinite volume** (verified). On an infinite lattice in x, t and y (y by momentum quadrature, the twist as an exact low-rank update), κ_lat/κ_free is:
+  - 0.9605 for widths (2, 4);
+  - 1.0032 for widths (4, 8).
+  - Both lie inside the bands set in advance from the large-box chain, and they match its extrapolation. The infinite-volume machinery reproduces the free known answer.
+- **The saddle-term piece alone does not converge with window size** (the registered outcome is verified; the reason is partially verified).
+  - On a large torus (periodic x, antiperiodic t) with y infinite, the counterterm-subtracted saddle term on the width pair reduces exactly to a window sum of the coincident twist derivative.
+  - That sum keeps growing with the window radius: its per-doubling change stays near 0.3–0.4, and it gets worse, not better, as the torus grows.
+  - An earlier version with a short periodic y-direction was dominated by a two-dimensional artefact of the zero-momentum sector. Taking y infinite removed it.
+  - An argued, unverified reason: far from the strip, the strip looks like a line, and the twist derivative falls only like W/r².
+- **Caveat** (unverified either way): this tests one piece of the O(N⁰) sum, not the whole. Its large-distance growth could cancel against the other two pieces (the explicit replica derivative and the twisted-determinant integral), which were not computed. So it is NOT shown that δκ diverges in infinite volume.
+- **Decision:** the registered stop was reached. Sumit chose to continue to a test of the full sum, with the counterterm.
+- **Open questions:**
+  1. Must each piece of the O(N⁰) sum be infrared-finite on its own, or only their sum?
+  2. Is the far-field W/r² behaviour of the coincident twist derivative correct?
+  3. Is the 4% free deficit at widths (2, 4) the expected lattice correction?
+  4. Is an antiperiodic-in-t torus acceptable for infrared tests of these pieces, given that it prepares a mixed state?
