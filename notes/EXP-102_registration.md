@@ -592,3 +592,21 @@
   - band self-test plants as before.
 - **Then:** re-cost G4 (R2 = Term B + 1/2 C[g]) at cpts 24 plus a 24 -> 48 doubling, from a measured probe; the projection goes to the Bridge, with the value gate if it is over 12 h.
 - **(b), registered separately before it runs:** the production cpts-doubling CHECK of C[g], t0 and T0' at W4, with the gate (a) line combination folded in. 1 process, alongside G2 / G3. The cost goes to the Bridge first if it is over 2 h. Nothing in production changes.
+
+### Record: A5 G2 FAILED (W2 and W4) -> STOP; G3 UNSETTLED (2026-11-29 ~23:55; G2_A5.out, G3_A5.out, G2_A5_diag.out)
+- **G2 W2 (dense n = 12):**
+  - A_local == A_trace: <= 4.8e-15. PASS.
+  - The identity: e = 2.29e-8 / 2.35e-8 / 2.35e-8 at cpts 12 / 24 / 48, against tol 1e-8. **FAIL at 24 and 48.** It is STABLE under the outer C-line doubling (drifts 2e-10, then 2e-15).
+  - So the residual (about 9e-9 abs on lhs 0.3806) is not outer-line quadrature. It sits in a piece NOT doubled here: t0 (inner_beta0 npt / residues), T_sad, Y_A, or a real small defect (not decided).
+  - Plant: PASS (3.5e3).
+- **G2 W4 (dense n = 12):** e = 28.8 / 23.3 / 8.9. **FAIL.** A_trace drifts -2.42, then +1.04; Term B +0.04, then -7.27: the outer C-line does not converge at all. A_local == A_trace still holds to 1e-15 at each cpts (the same Kdot on both sides). Plant: PASS.
+- **Why it fired (diagnostic, G2_A5_diag.out; descriptive):**
+  - On the periodic zero-mode-excluded torus at W4, sector 0 has a NEGATIVE-real root of det(I + M C(z)). That is a pole of K ON the C-line, at a = 1/2 +- 0.5527 i (n = 12) and 1/2 +- 1.2644 i (n = 32). The integrand is singular on the integration line.
+  - None at T12W2. None at T64W4 (no negative-real root in any sector). The production Dirichlet boxes B0W2 and B0W4 were not re-scanned here, but G1 closes there (A4h(e)).
+  - So **the C-line representation is INVALID for those geometries.** G2 W4 on n = 12 cannot be tested in this representation, at any cpts. A property of the geometry (argued from the root location; verified as a root), not a code bug.
+- **G3:** dk_A drifts 24 -> 48 = +7.5e-2 (n 32; the on-line pole), +5.5e-10 (64), +6.0e-10 (128), +6.2e-10 (256).
+  - The band is PROCEED at cpts 12, 24 and 48 (rel 1.18e-2, ratio 0.509).
+  - **Registered ladder condition: NOT MET -> UNSETTLED**, because of n = 32 alone.
+  - Descriptive: band_dyadic reads only n = 64, 128 and 256, whose drifts are <= 6.2e-10 against 1e-3 x |Delta(128 -> 256)| = 2.1e-5. The band value is therefore unaffected by n = 32, but the registered condition covers every n.
+- **Consequence for G4 (not run):** its n-check row L = 32 (R 8) sits on a geometry with an on-line pole. That row is invalid as registered.
+- **STOP** (a gate FAIL); to the Bridge.

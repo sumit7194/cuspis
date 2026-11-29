@@ -1,0 +1,26 @@
+G2 W2: t0 -22.05704905403722  T_sad np.float64(23.972275992334406)  Y_A 0.577044788061978  lhs np.float64(0.380568681086616) (1 s)
+   cpts 12: A_trace 1.3484604047530016  A_local 1.3484604047529953  Term B -0.9678917149512329  rhs 0.3805686898017686  e_identity 2.29e-08  e_A 4.61e-15 (Kdot s_max 28.0, Qdot s_max 28.0)
+   cpts 24: A_trace 1.3484604046909103  A_local 1.3484604046909043  Term B -0.9678917146744395  rhs 0.38056869001647087  e_identity 2.35e-08  e_A 4.45e-15 (Kdot s_max 28.0, Qdot s_max 28.0)
+G2 W2 cpts 24: A_trace + Term B == 1/2 (t0 + T_sad) - Y_A (1e-8 rel)                             FAIL  e 2.3e-08
+G2 W2 cpts 24: A_local == A_trace (1e-8 rel)                                                     PASS  e 4.4e-15
+   cpts 48: A_trace 1.3484604046909114  A_local 1.348460404690905  Term B -0.9678917146744412  rhs 0.3805686900164702  e_identity 2.35e-08  e_A 4.78e-15 (Kdot s_max 28.0, Qdot s_max 28.0)
+G2 W2 cpts 48: A_trace + Term B == 1/2 (t0 + T_sad) - Y_A (1e-8 rel)                             FAIL  e 2.3e-08
+G2 W2 cpts 48: A_local == A_trace (1e-8 rel)                                                     PASS  e 4.8e-15
+   drift A_trace: 12->24 -6.209e-11, 24->48 +1.110e-15
+   drift TermB: 12->24 +2.768e-10, 24->48 -1.776e-15
+   drift rhs: 12->24 +2.147e-10, 24->48 -6.661e-16
+G2 W2 plant (cpts 24): K x (1 + 1e-5) in EVERY sector moves the identity residual above 1e2 x tol PASS  ratio 3.5e+03
+G2 W4: t0 -22.999013601351937  T_sad np.float64(25.073397026671277)  Y_A 0.6035502460373773  lhs np.float64(0.43364146662229264) (2 s)
+   cpts 12: A_trace 6.148383238560368  A_local 6.148383238560374  Term B 6.760119749193499  rhs 12.908502987753867  e_identity 2.88e+01  e_A 1.01e-15 (Kdot s_max 28.0, Qdot s_max 28.0)
+   cpts 24: A_trace 3.7288431619764424  A_local 3.728843161976433  Term B 6.799230848618641  rhs 10.528074010595084  e_identity 2.33e+01  e_A 2.50e-15 (Kdot s_max 28.0, Qdot s_max 28.0)
+G2 W4 cpts 24: A_trace + Term B == 1/2 (t0 + T_sad) - Y_A (1e-8 rel)                             FAIL  e 2.3e+01
+G2 W4 cpts 24: A_local == A_trace (1e-8 rel)                                                     PASS  e 2.5e-15
+   cpts 48: A_trace 4.768193357318205  A_local 4.768193357318204  Term B -0.4720951862080699  rhs 4.296098171110136  e_identity 8.91e+00  e_A 3.73e-16 (Kdot s_max 28.0, Qdot s_max 28.0)
+G2 W4 cpts 48: A_trace + Term B == 1/2 (t0 + T_sad) - Y_A (1e-8 rel)                             FAIL  e 8.9e+00
+G2 W4 cpts 48: A_local == A_trace (1e-8 rel)                                                     PASS  e 3.7e-16
+   drift A_trace: 12->24 -2.420e+00, 24->48 +1.039e+00
+   drift TermB: 12->24 +3.911e-02, 24->48 -7.271e+00
+   drift rhs: 12->24 -2.380e+00, 24->48 -6.232e+00
+G2 W4 plant (cpts 24): K x (1 + 1e-5) in EVERY sector moves the identity residual above 1e2 x tol PASS  ratio 2.3e+09
+FAILED: ['G2 W2 cpts 24: A_trace + Term B == 1/2 (t0 + T_sad) - Y_A (1e-8 rel)', 'G2 W2 cpts 48: A_trace + Term B == 1/2 (t0 + T_sad) - Y_A (1e-8 rel)', 'G2 W4 cpts 24: A_trace + Term B == 1/2 (t0 + T_sad) - Y_A (1e-8 rel)', 'G2 W4 cpts 48: A_trace + Term B == 1/2 (t0 + T_sad) - Y_A (1e-8 rel)']
+exit 1

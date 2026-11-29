@@ -1,0 +1,13 @@
+G3 n 32: dk_A cpts 12 +1.593224781762e+00  24 +1.576550036169e+00  48 +1.651125212058e+00  (drift 24->48 +7.46e-02; 2 s)
+G3 n 64: dk_A cpts 12 +1.697437759386e+00  24 +1.697438610879e+00  48 +1.697438611432e+00  (drift 24->48 +5.53e-10; 3 s)
+G3 n 128: dk_A cpts 12 +1.738239519497e+00  24 +1.738240389690e+00  48 +1.738240390290e+00  (drift 24->48 +6.00e-10; 6 s)
+G3 n 256: dk_A cpts 12 +1.758990913716e+00  24 +1.758991793257e+00  48 +1.758991793877e+00  (drift 24->48 +6.20e-10; 17 s)
+G3 band (cpts 12; DESCRIPTIVE per A2.3): rel 1.180e-02, ratio 0.509 -> PROCEED
+G3 band (cpts 24; DESCRIPTIVE per A2.3): rel 1.180e-02, ratio 0.509 -> PROCEED
+G3 band (cpts 48; DESCRIPTIVE per A2.3): rel 1.180e-02, ratio 0.509 -> PROCEED
+G3 reading (cpts 24): PROCEED; ladder condition (max drift 24->48 7.5e-02 <= 1e-3 x |Delta(128->256)| 2.1e-05, same class at 48): NOT MET -> UNSETTLED
+band self-test dyadic 1/n -> PROCEED                                                             PASS  PROCEED
+band self-test dyadic c ln n (plant) -> PARK                                                     PASS  PARK
+band self-test R2 1/R -> PROCEED                                                                 PASS  PROCEED
+band self-test R2 c ln R (plant) -> PARK                                                         PASS  PARK
+exit 0

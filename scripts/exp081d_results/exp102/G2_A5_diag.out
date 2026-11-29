@@ -1,0 +1,70 @@
+/Users/sumit/Github/corner_function/scripts/exp102_g2_diag.py:15: RuntimeWarning: divide by zero encountered in log
+  cl = min([abs(np.log(abs(z))) for z in ev] + [9e9])            # |z| = 1 roots: poles on the REAL a axis
+== T12W2:
+   sector  0: negative-real roots -> poles ON Re a = 1/2 at s = [];  min |ln|z|| over all roots 3.90e+00;  max|K(1/2+is)|, s in [0,6]: 8.79e+01
+   sector  1: negative-real roots -> poles ON Re a = 1/2 at s = [];  min |ln|z|| over all roots 3.60e+00;  max|K(1/2+is)|, s in [0,6]: 1.20e+02
+   sector  2: negative-real roots -> poles ON Re a = 1/2 at s = [];  min |ln|z|| over all roots 5.12e+00;  max|K(1/2+is)|, s in [0,6]: 3.45e+02
+   sector  3: negative-real roots -> poles ON Re a = 1/2 at s = [];  min |ln|z|| over all roots 6.29e+00;  max|K(1/2+is)|, s in [0,6]: 8.97e+02
+   sector  4: negative-real roots -> poles ON Re a = 1/2 at s = [];  min |ln|z|| over all roots 7.13e+00;  max|K(1/2+is)|, s in [0,6]: 1.86e+03
+   sector  5: negative-real roots -> poles ON Re a = 1/2 at s = [];  min |ln|z|| over all roots 7.63e+00;  max|K(1/2+is)|, s in [0,6]: 2.92e+03
+   sector  6: negative-real roots -> poles ON Re a = 1/2 at s = [];  min |ln|z|| over all roots 7.80e+00;  max|K(1/2+is)|, s in [0,6]: 3.39e+03
+== T12W4:
+   sector  0: negative-real roots -> poles ON Re a = 1/2 at s = [np.float64(-0.5527), np.float64(0.5527)];  min |ln|z|| over all roots 3.47e+00;  max|K(1/2+is)|, s in [0,6]: 1.19e+05
+   sector  1: negative-real roots -> poles ON Re a = 1/2 at s = [];  min |ln|z|| over all roots 3.83e+00;  max|K(1/2+is)|, s in [0,6]: 6.88e+05
+   sector  2: negative-real roots -> poles ON Re a = 1/2 at s = [];  min |ln|z|| over all roots 5.43e+00;  max|K(1/2+is)|, s in [0,6]: 1.73e+07
+   sector  3: negative-real roots -> poles ON Re a = 1/2 at s = [];  min |ln|z|| over all roots 6.58e+00;  max|K(1/2+is)|, s in [0,6]: 3.35e+08
+   sector  4: negative-real roots -> poles ON Re a = 1/2 at s = [];  min |ln|z|| over all roots 7.39e+00;  max|K(1/2+is)|, s in [0,6]: 3.11e+09
+   sector  5: negative-real roots -> poles ON Re a = 1/2 at s = [];  min |ln|z|| over all roots 7.87e+00;  max|K(1/2+is)|, s in [0,6]: 1.21e+10
+   sector  6: negative-real roots -> poles ON Re a = 1/2 at s = [];  min |ln|z|| over all roots 8.03e+00;  max|K(1/2+is)|, s in [0,6]: 1.92e+10
+== T32W4:
+   sector  0: negative-real roots -> poles ON Re a = 1/2 at s = [np.float64(-1.2644), np.float64(1.2644)];  min |ln|z|| over all roots 2.39e+00;  max|K(1/2+is)|, s in [0,6]: 4.44e+05
+   sector  1: negative-real roots -> poles ON Re a = 1/2 at s = [];  min |ln|z|| over all roots 2.56e+00;  max|K(1/2+is)|, s in [0,6]: 2.73e+05
+   sector  2: negative-real roots -> poles ON Re a = 1/2 at s = [];  min |ln|z|| over all roots 3.41e+00;  max|K(1/2+is)|, s in [0,6]: 7.98e+05
+   sector  3: negative-real roots -> poles ON Re a = 1/2 at s = [];  min |ln|z|| over all roots 4.11e+00;  max|K(1/2+is)|, s in [0,6]: 2.58e+06
+   sector  4: negative-real roots -> poles ON Re a = 1/2 at s = [];  min |ln|z|| over all roots 4.72e+00;  max|K(1/2+is)|, s in [0,6]: 8.61e+06
+   sector  5: negative-real roots -> poles ON Re a = 1/2 at s = [];  min |ln|z|| over all roots 5.27e+00;  max|K(1/2+is)|, s in [0,6]: 2.85e+07
+   sector  6: negative-real roots -> poles ON Re a = 1/2 at s = [];  min |ln|z|| over all roots 5.76e+00;  max|K(1/2+is)|, s in [0,6]: 9.06e+07
+   sector  7: negative-real roots -> poles ON Re a = 1/2 at s = [];  min |ln|z|| over all roots 6.19e+00;  max|K(1/2+is)|, s in [0,6]: 2.70e+08
+   sector  8: negative-real roots -> poles ON Re a = 1/2 at s = [];  min |ln|z|| over all roots 6.58e+00;  max|K(1/2+is)|, s in [0,6]: 7.40e+08
+   sector  9: negative-real roots -> poles ON Re a = 1/2 at s = [];  min |ln|z|| over all roots 6.92e+00;  max|K(1/2+is)|, s in [0,6]: 1.84e+09
+   sector 10: negative-real roots -> poles ON Re a = 1/2 at s = [];  min |ln|z|| over all roots 7.21e+00;  max|K(1/2+is)|, s in [0,6]: 4.10e+09
+   sector 11: negative-real roots -> poles ON Re a = 1/2 at s = [];  min |ln|z|| over all roots 7.46e+00;  max|K(1/2+is)|, s in [0,6]: 8.14e+09
+   sector 12: negative-real roots -> poles ON Re a = 1/2 at s = [];  min |ln|z|| over all roots 7.67e+00;  max|K(1/2+is)|, s in [0,6]: 1.43e+10
+   sector 13: negative-real roots -> poles ON Re a = 1/2 at s = [];  min |ln|z|| over all roots 7.82e+00;  max|K(1/2+is)|, s in [0,6]: 2.23e+10
+   sector 14: negative-real roots -> poles ON Re a = 1/2 at s = [];  min |ln|z|| over all roots 7.94e+00;  max|K(1/2+is)|, s in [0,6]: 3.07e+10
+   sector 15: negative-real roots -> poles ON Re a = 1/2 at s = [];  min |ln|z|| over all roots 8.00e+00;  max|K(1/2+is)|, s in [0,6]: 3.71e+10
+   sector 16: negative-real roots -> poles ON Re a = 1/2 at s = [];  min |ln|z|| over all roots 8.03e+00;  max|K(1/2+is)|, s in [0,6]: 3.96e+10
+== T64W4:
+   sector  0: negative-real roots -> poles ON Re a = 1/2 at s = [];  min |ln|z|| over all roots 1.88e+00;  max|K(1/2+is)|, s in [0,6]: 1.35e+05
+   sector  1: negative-real roots -> poles ON Re a = 1/2 at s = [];  min |ln|z|| over all roots 2.05e+00;  max|K(1/2+is)|, s in [0,6]: 1.71e+05
+   sector  2: negative-real roots -> poles ON Re a = 1/2 at s = [];  min |ln|z|| over all roots 2.57e+00;  max|K(1/2+is)|, s in [0,6]: 2.71e+05
+   sector  3: negative-real roots -> poles ON Re a = 1/2 at s = [];  min |ln|z|| over all roots 3.01e+00;  max|K(1/2+is)|, s in [0,6]: 4.57e+05
+   sector  4: negative-real roots -> poles ON Re a = 1/2 at s = [];  min |ln|z|| over all roots 3.41e+00;  max|K(1/2+is)|, s in [0,6]: 7.98e+05
+   sector  5: negative-real roots -> poles ON Re a = 1/2 at s = [];  min |ln|z|| over all roots 3.77e+00;  max|K(1/2+is)|, s in [0,6]: 1.42e+06
+   sector  6: negative-real roots -> poles ON Re a = 1/2 at s = [];  min |ln|z|| over all roots 4.11e+00;  max|K(1/2+is)|, s in [0,6]: 2.58e+06
+   sector  7: negative-real roots -> poles ON Re a = 1/2 at s = [];  min |ln|z|| over all roots 4.43e+00;  max|K(1/2+is)|, s in [0,6]: 4.71e+06
+   sector  8: negative-real roots -> poles ON Re a = 1/2 at s = [];  min |ln|z|| over all roots 4.72e+00;  max|K(1/2+is)|, s in [0,6]: 8.61e+06
+   sector  9: negative-real roots -> poles ON Re a = 1/2 at s = [];  min |ln|z|| over all roots 5.00e+00;  max|K(1/2+is)|, s in [0,6]: 1.57e+07
+   sector 10: negative-real roots -> poles ON Re a = 1/2 at s = [];  min |ln|z|| over all roots 5.27e+00;  max|K(1/2+is)|, s in [0,6]: 2.85e+07
+   sector 11: negative-real roots -> poles ON Re a = 1/2 at s = [];  min |ln|z|| over all roots 5.52e+00;  max|K(1/2+is)|, s in [0,6]: 5.12e+07
+   sector 12: negative-real roots -> poles ON Re a = 1/2 at s = [];  min |ln|z|| over all roots 5.76e+00;  max|K(1/2+is)|, s in [0,6]: 9.06e+07
+   sector 13: negative-real roots -> poles ON Re a = 1/2 at s = [];  min |ln|z|| over all roots 5.98e+00;  max|K(1/2+is)|, s in [0,6]: 1.58e+08
+   sector 14: negative-real roots -> poles ON Re a = 1/2 at s = [];  min |ln|z|| over all roots 6.19e+00;  max|K(1/2+is)|, s in [0,6]: 2.70e+08
+   sector 15: negative-real roots -> poles ON Re a = 1/2 at s = [];  min |ln|z|| over all roots 6.39e+00;  max|K(1/2+is)|, s in [0,6]: 4.52e+08
+   sector 16: negative-real roots -> poles ON Re a = 1/2 at s = [];  min |ln|z|| over all roots 6.58e+00;  max|K(1/2+is)|, s in [0,6]: 7.40e+08
+   sector 17: negative-real roots -> poles ON Re a = 1/2 at s = [];  min |ln|z|| over all roots 6.76e+00;  max|K(1/2+is)|, s in [0,6]: 1.18e+09
+   sector 18: negative-real roots -> poles ON Re a = 1/2 at s = [];  min |ln|z|| over all roots 6.92e+00;  max|K(1/2+is)|, s in [0,6]: 1.84e+09
+   sector 19: negative-real roots -> poles ON Re a = 1/2 at s = [];  min |ln|z|| over all roots 7.07e+00;  max|K(1/2+is)|, s in [0,6]: 2.78e+09
+   sector 20: negative-real roots -> poles ON Re a = 1/2 at s = [];  min |ln|z|| over all roots 7.21e+00;  max|K(1/2+is)|, s in [0,6]: 4.10e+09
+   sector 21: negative-real roots -> poles ON Re a = 1/2 at s = [];  min |ln|z|| over all roots 7.35e+00;  max|K(1/2+is)|, s in [0,6]: 5.86e+09
+   sector 22: negative-real roots -> poles ON Re a = 1/2 at s = [];  min |ln|z|| over all roots 7.46e+00;  max|K(1/2+is)|, s in [0,6]: 8.14e+09
+   sector 23: negative-real roots -> poles ON Re a = 1/2 at s = [];  min |ln|z|| over all roots 7.57e+00;  max|K(1/2+is)|, s in [0,6]: 1.10e+10
+   sector 24: negative-real roots -> poles ON Re a = 1/2 at s = [];  min |ln|z|| over all roots 7.67e+00;  max|K(1/2+is)|, s in [0,6]: 1.43e+10
+   sector 25: negative-real roots -> poles ON Re a = 1/2 at s = [];  min |ln|z|| over all roots 7.75e+00;  max|K(1/2+is)|, s in [0,6]: 1.82e+10
+   sector 26: negative-real roots -> poles ON Re a = 1/2 at s = [];  min |ln|z|| over all roots 7.82e+00;  max|K(1/2+is)|, s in [0,6]: 2.23e+10
+   sector 27: negative-real roots -> poles ON Re a = 1/2 at s = [];  min |ln|z|| over all roots 7.89e+00;  max|K(1/2+is)|, s in [0,6]: 2.66e+10
+   sector 28: negative-real roots -> poles ON Re a = 1/2 at s = [];  min |ln|z|| over all roots 7.94e+00;  max|K(1/2+is)|, s in [0,6]: 3.07e+10
+   sector 29: negative-real roots -> poles ON Re a = 1/2 at s = [];  min |ln|z|| over all roots 7.98e+00;  max|K(1/2+is)|, s in [0,6]: 3.43e+10
+   sector 30: negative-real roots -> poles ON Re a = 1/2 at s = [];  min |ln|z|| over all roots 8.00e+00;  max|K(1/2+is)|, s in [0,6]: 3.71e+10
+   sector 31: negative-real roots -> poles ON Re a = 1/2 at s = [];  min |ln|z|| over all roots 8.02e+00;  max|K(1/2+is)|, s in [0,6]: 3.89e+10
+   sector 32: negative-real roots -> poles ON Re a = 1/2 at s = [];  min |ln|z|| over all roots 8.03e+00;  max|K(1/2+is)|, s in [0,6]: 3.96e+10
