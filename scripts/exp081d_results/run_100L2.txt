@@ -1,0 +1,9 @@
+=== run_100L2 start 2026-11-29 12:51:55 PID 55575; freepct_guard 55579
+=== GATE P 2026-11-29 12:51:55: free 77% -> LAUNCH (pgate next)
+=== e100L2_A2 start 2026-11-29 12:51:55 args: exp100_line2.py A2
+=== e100L2_A2 rc 0 2026-11-29 12:56:36 # exit 0; wall 11 s; PEAK tree footprint 0.042 GB (MEM = phys_footprint; CMPRS 0.000 GB of it compressed)
+=== e100L2_B0W2 start 2026-11-29 12:56:36 args: exp100_line2.py B0W2
+=== e100L2_B0W2 rc 0 2026-11-29 13:01:16 # exit 0; wall 10 s; PEAK tree footprint 0.048 GB (MEM = phys_footprint; CMPRS 0.000 GB of it compressed)
+=== e100L2_B0W4 start 2026-11-29 13:01:16 args: exp100_line2.py B0W4
+=== e100L2_B0W4 rc 0 2026-11-29 13:06:08 # exit 0; wall 21 s; PEAK tree footprint 0.046 GB (MEM = phys_footprint; CMPRS 0.000 GB of it compressed)
+=== run_100L2 complete 2026-11-29 13:06:08

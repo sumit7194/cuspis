@@ -13481,3 +13481,26 @@ Test whether EXP-100 part B's IR shift of raw dk(2, 4) at k = 1 (Delta_B = +0.36
   - (ii) B0W4 at s_cut = inf is within a factor of 2.2 of the threshold. Its worst error comes from the poles above s = 3, which production never uses; at s_cut = 3.0 it is 2.7e-12.
 - **Reading:** the twist, pole and residue machinery that produces d (the input to sigma-dot, T_sad and both counterterms) respects the pure-state identity S(A) = S(A-bar) site by site, to 1e-12 at production s_cut.
 - **Grade:** verified, for d at these three geometries. It does not test the g(s) nodes, t0, or the full S^(0)(A) = S^(0)(A-bar). Nor does it test whether the walled slab is the right physics.
+
+## EXP-100 Neon line-2 check RESULT: FAIL at all three geometries (T0'/t0 = 0.936, 0.940, 0.801); prediction held (2026-11-29 13:06) [model: Opus 5.5]
+- **Registration:** notes/EXP-100L2_registration.md (7892ecd). Runner run_100L2.txt, 12:52-13:06, rc 0 for all three.
+- **Controls: PASS everywhere.**
+  - KA-d (diag D(dy = 0) == coincident_dn_c d): <= 7.3e-16.
+  - KA-Lambda (the DFT convention): <= 1.3e-15.
+  - The 1.01 plant on D_0 moves T0' to its prediction (<= 7e-15) and does move it.
+- **Results:** t0 is the route's stored value; T0' = 4 Sum_3D B1^-1 o G1 o D.
+
+| geometry | t0 | T0' | T0' - t0 | rel | band |
+|---|---|---|---|---|---|
+| A2 (convention A W2P4) | -42.1795 | -39.4781 | +2.701 | 6.4e-2 | FAIL |
+| B0W2 | -45.0451 | -42.3326 | +2.712 | 6.0e-2 | FAIL |
+| B0W4 | -53.3270 | -42.7219 | +10.605 | 2.0e-1 | FAIL |
+
+- **Reading (registered):** line 2 does NOT hold as stated. t0, the continued beta = 0 sector sum over sheet separations, is not 4 Sum B1^-1 o G1 o d_n G_n (same sheet). So Neon's "point-split" reading of the A-corrected sum is not an identity of what the code computes. A must be justified some other way, or not at all.
+- **Why the check fired** (asked before acting on it):
+  - A wrong overall normalisation in T0' would give a constant ratio; the ratio varies with W (0.94 at W2, 0.80 at W4).
+  - The DFT convention and the diagonal of D are independently checked to 1e-15.
+  - The off-diagonal of D is checked only through its shared construction (partially verified, as registered).
+  - The difference grows with the cut width (2.7 at W = 2, 10.6 at W = 4 at B0). That fits the predicted mechanism: t0's residues multiply G^(-alpha_p), the propagator at the conjugate twist, which differs from G1 more for a wider cut. The mechanism itself is not separately computed: partially verified.
+- **Side observation (descriptive, not registered):** T0' - t0 differs between W = 2 and W = 4, so it does not cancel in the width pair. Swapping t0 for the point-split T0' would change dk at B0 by a large amount. Neither is shown to be the right object.
+- **Grades:** "line 2 FAILS at k = 1 (three geometries)": verified. The mechanism attribution: partially verified. Nothing here about the continuum.

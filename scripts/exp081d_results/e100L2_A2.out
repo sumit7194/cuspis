@@ -1,0 +1,5 @@
+A2 KA-d: diag D(dy=0) == coincident_dn_c d (1e-12 rel)                               PASS  4.1e-16
+A2 KA-Lambda: real-space Sum_{x',dy} A o G == pieces' Lambda (1e-12 rel)             PASS  7.2e-16
+A2 plant: D_0 x 1.01 moves T0' to its prediction (1e-10 rel) and moves it            PASS  +7.1e-15
+A2: stored t0 -42.17945191944476; T0' = 4 Sum_3D B1^-1 o G1 o D = -39.47809972461454; |T0' - t0|/|t0| = 6.404e-02; T0'/t0 = 0.935956
+A2 LINE 2 (registered): FAIL
