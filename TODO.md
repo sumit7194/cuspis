@@ -795,3 +795,5 @@ Everything is committed and pushed. Nothing is running. Where things stand:
 - [ ] WAITING: Neon + Fable answers (one-off, Sumit-authorised Fable) on dk finiteness / cancellation / IR-convergent rewrite -> amend EXP-102 -> Neon read -> GO. Don't build t0/C[g] before the answers.
 - [x] EXP-102 gate (a) (7e1b9f9): NOT passed (A2 PASS 5.2e-10; B0W2 3.5e-9 INCONCLUSIVE; B0W4 FAIL 0.37 -> 0.017 with all poles; 1.7% unexplained). Gate-1 code fact: inner() is the full continued sum (Fable's worry does not apply).
 - [ ] WAITING on the Bridge: proposed a t0 cross-check at s_cut inf against a line-only d_n B^(0) (~30 min), or a W=4 geometry with all poles in-cut. Nothing running.
+- [x] Gate (a) diagnostic (6a1a79a): the 1.7% = a representation mismatch; the identity closes 5.2e-9 at B0W4 in the C-line representation; t0's continuation is integer-n verified; production d is safe. Rule: Term A and B in the SAME (C-line) representation.
+- [ ] Next on the Bridge's word: amend EXP-102 with Gates 0-4 (C-line representation, tolerance 1e-8), then a Neon read, then GO.
