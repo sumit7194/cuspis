@@ -115,3 +115,32 @@ def A_trace_adapt(T, kern):
         Kc = Kr[(cx[:, None] - cx[None, :]) % L, (ct[:, None] - ct[None, :]) % L]
         tot += -0.5 * float(np.real(np.trace(Kc @ kd)))
     return tot, Sig0, worst
+
+# ------------------------------------------------------------------ A4e: re-pathed inner (production sigma3d.inner NOT edited)
+def inner_path(S, n, beta, h=0.25, cpts=10):
+    """sigma3d.Strip3D.inner with ONLY the main alpha-integral path changed: piece 1 (alpha from 0 to beta, partner beta - alpha) along
+    0 -> 1/4 -> 1/4 + i Im(beta) -> beta; piece 2 (alpha from beta to 1, partner 1 + beta - alpha) along beta -> 3/4 + i Im(beta) -> 3/4 -> 1.
+    The verticals sit 1/4 from every pole line (Re a = 0, 1/2, 1). Gauss sub-panels of length <= h, cpts nodes each. Pole tails verbatim."""
+    Ny = S.Ny; x, w = leggauss(cpts); u = 0.5 * (x + 1); wu = 0.5 * w; yb = beta.imag
+    acc = np.zeros((Ny, S.N, S.N), dtype=complex); Fa = np.empty_like(acc); Fb = np.empty_like(acc)
+    legs1 = [(0.0, 0.25), (0.25, 0.25 + 1j * yb), (0.25 + 1j * yb, beta)]
+    legs2 = [(beta, 0.75 + 1j * yb), (0.75 + 1j * yb, 0.75), (0.75, 1.0)]
+    for legs, partner in ((legs1, lambda a: beta - a), (legs2, lambda a: 1 + beta - a)):
+        for p, q in legs:
+            m = max(1, int(np.ceil(abs(q - p) / h)))
+            for k in range(m):
+                lo = p + (q - p) * k / m; hi = p + (q - p) * (k + 1) / m
+                for ui, wi in zip(u, wu):
+                    a1 = lo + ui * (hi - lo); S.Garr(a1, Fa); S.Garr(partner(a1), Fb); S.conv_into(acc, Fa, Fb, 2 * wi * (hi - lo))
+    Gm, Gp = Fa, Fb                                   # pole tails: verbatim from sigma3d.Strip3D.inner
+    for p, sp in enumerate(S.sl):
+        for j, sj in enumerate(sp.s):
+            if sj > S.s_cut: continue
+            f = 2j * np.pi / np.expm1(2 * np.pi * n * sj)
+            S.Garr(beta - 1j * sj, Gm); S.Garr(beta + 1j * sj, Gp)
+            Rp_, Rm_ = sp.Rfull(sp.Rp[j]), sp.Rfull(sp.Rm[j])
+            for k in range(Ny):
+                q = (k - p) % Ny
+                acc[k] += 4 * f * (Rp_ * Gm[q] - Rm_ * Gp[q])
+            del Rp_, Rm_
+    acc /= Ny; return acc
