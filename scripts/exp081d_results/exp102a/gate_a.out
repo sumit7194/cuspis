@@ -1,0 +1,15 @@
+A2 KA-T0': recomputed T0' == stored EXP-100L2 T0' (bitwise) and t0 == stored           PASS  -39.47809972461454 vs -39.47809972461454
+A2 KA-line: exact G(1/2 + i 0.937) == Woodbury G (sector 3, 1e-12 rel)                 PASS  2.4e-15
+A2: t0 - T0' = -2.7013521948302213; 2 Tr(B1^-1 Qdot) = -2.701352196223653 (imag 8.6e-18); e = 5.158e-10 -> PASS
+A2 plant 1: D_0 x 1.01 moves e to its prediction (1e-10 rel)                           PASS  e 7.617e-02 pred 7.617e-02
+A2 plant 2: Qdot x (1 + 1e-6) moves e to its prediction and above 1e-7                 PASS  e 1.001e-06
+B0W2 KA-T0': recomputed T0' == stored EXP-100L2 T0' (bitwise) and t0 == stored         PASS  -42.33263554137358 vs -42.33263554137358
+B0W2 KA-line: exact G(1/2 + i 0.937) == Woodbury G (sector 3, 1e-12 rel)               PASS  6.7e-15
+B0W2: t0 - T0' = -2.712452936492795; 2 Tr(B1^-1 Qdot) = -2.7124529458711804 (imag 1.0e-17); e = 3.458e-09 -> INCONCLUSIVE (numerics)
+B0W2 plant 1: D_0 x 1.01 moves e to its prediction (1e-10 rel)                         PASS  e 8.522e-02 pred 8.522e-02
+B0W2 plant 2: Qdot x (1 + 1e-6) moves e to its prediction and above 1e-7               PASS  e 1.003e-06
+B0W4 KA-T0': recomputed T0' == stored EXP-100L2 T0' (bitwise) and t0 == stored         PASS  -42.72187129617065 vs -42.72187129617065
+B0W4 KA-line: exact G(1/2 + i 0.937) == Woodbury G (sector 3, 1e-12 rel)               PASS  4.3e-15
+B0W4: t0 - T0' = -10.605173489378345; 2 Tr(B1^-1 Qdot) = -14.54823745457646 (imag 1.8e-17); e = 3.718e-01 -> FAIL
+B0W4 plant 1: D_0 x 1.01 moves e to its prediction (1e-10 rel)                         PASS  e 3.971e-01 pred 3.971e-01
+B0W4 plant 2: Qdot x (1 + 1e-6) moves e to its prediction and above 1e-7               PASS  e 3.718e-01

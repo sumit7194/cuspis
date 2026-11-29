@@ -1,0 +1,18 @@
+B0W4 s_cut 3.0: t0 -53.32704478554899  T0' -42.72187129617065  t0 - T0' -10.605173489378345  vs 2Tr(B1^-1 Qdot) -14.54823745457646  e 3.718e-01   [t0 == stored -53.32704478554899: True]
+B0W4 s_cut inf: t0 -53.327055976288804  T0' -39.023291127950706  t0 - T0' -14.303764848338098  vs 2Tr(B1^-1 Qdot) -14.54823745457646  e 1.709e-02
+B0W2 s_cut 3.0: t0 -45.04508847786637  T0' -42.33263554137358  t0 - T0' -2.712452936492795  vs 2Tr(B1^-1 Qdot) -2.7124529458711804  e 3.458e-09   [t0 == stored -45.04508847786637: True]
+B0W2 s_cut inf: t0 -45.04508847786637  T0' -42.33263554137358  t0 - T0' -2.712452936492795  vs 2Tr(B1^-1 Qdot) -2.7124529458711804  e 3.458e-09
+B0W2: t0 - T0' = -2.712452936492795; 2 Tr(B1^-1 Qdot) = -2.712452946054932 (imag 1.0e-17); e = 3.525e-09 -> INCONCLUSIVE (numerics)
+B0W4 s_cut inf, EXP-087 fix ON: multi-member clusters (unique sectors) 0; t0 -53.327055976288804 (OFF: -53.327055976288804); t0 - T0' -14.303764848338098 vs -14.54823745457646; e 1.709e-02
+B0W4 panel [0.0, 0.5]: 2 Tr(B1^-1 Qdot) part -5.420891e+00; cumulative -5.420890745
+B0W4 panel [0.5, 1.5]: 2 Tr(B1^-1 Qdot) part -5.138149e+00; cumulative -10.559039411
+B0W4 panel [1.5, 3.0]: 2 Tr(B1^-1 Qdot) part -3.451050e+00; cumulative -14.010089761
+B0W4 panel [3.0, 6.0]: 2 Tr(B1^-1 Qdot) part -5.381477e-01; cumulative -14.548237455
+B0W4 panel [6.0, 9.0]: 2 Tr(B1^-1 Qdot) part -6.862778e-08; cumulative -14.548237523
+B0W4 panel [9.0, 12.0]: 2 Tr(B1^-1 Qdot) part -4.469327e-16; cumulative -14.548237523
+B0W2 panel [0.0, 0.5]: 2 Tr(B1^-1 Qdot) part -1.949590e+00; cumulative -1.949590030
+B0W2 panel [0.5, 1.5]: 2 Tr(B1^-1 Qdot) part -7.514009e-01; cumulative -2.700990929
+B0W2 panel [1.5, 3.0]: 2 Tr(B1^-1 Qdot) part -1.146102e-02; cumulative -2.712451949
+B0W2 panel [3.0, 6.0]: 2 Tr(B1^-1 Qdot) part -9.967281e-07; cumulative -2.712452946
+B0W2 panel [6.0, 9.0]: 2 Tr(B1^-1 Qdot) part -6.491147e-15; cumulative -2.712452946
+B0W2 panel [9.0, 12.0]: 2 Tr(B1^-1 Qdot) part -4.227303e-23; cumulative -2.712452946

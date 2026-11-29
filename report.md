@@ -13580,3 +13580,38 @@ Test whether EXP-100 part B's IR shift of raw dk(2, 4) at k = 1 (Delta_B = +0.36
   - P2-yinf PARK as the registered outcome: verified.
   - "The T_sad pair grows without bound in infinite volume": partially verified (finite L <= 512; the trend is clear).
   - "Full dk is IR-divergent": unverified.
+
+## EXP-102 gate (a) RESULT: does NOT pass as registered. PASS at A2, INCONCLUSIVE at B0W2 (3.5e-9), FAIL at B0W4 (0.37); mostly an s_cut-truncation effect, with 1.7% unexplained (2026-11-29) [model: Opus 5.5]
+- **Registration:** notes/EXP-102a_registration.md (a3d6f6b); code (before any value) in the commit after it. Statement: t0 - T0' = 2 Tr(B1^-1 Qdot), with Qdot = C[Delta^(a) o Delta^(-a)].
+- **Gate-1 code fact** (verified by reading): sigma3d.inner(n, beta) is the full continued sector sum (the line integral plus all in-cut pole tails), not 2 G1 o G^(beta).
+- **Controls PASS at every geometry:**
+  - KA-T0' (bitwise against EXP-100L2) and t0 == stored;
+  - KA-line (exact G(a) == Woodbury to <= 6.7e-15);
+  - plant 1 (D_0 x 1.01) on prediction;
+  - plant 2 (Qdot x (1 + 1e-6)) on prediction.
+
+| geometry | t0 - T0' | 2 Tr(B1^-1 Qdot) | e | band |
+|---|---|---|---|---|
+| A2 | -2.701352195 | -2.701352196 | 5.2e-10 | **PASS** |
+| B0W2 | -2.712452936 | -2.712452946 | 3.5e-9 (cpts 16: 3.5e-9) | **INCONCLUSIVE (numerics)** |
+| B0W4 | -10.605173 | -14.548237 | 0.372 | **FAIL** |
+
+- **Registered overall reading: gate (a) does NOT pass.** By the registration, FAIL means "the rewrite is wrong as stated before any torus work", and this goes to the Bridge.
+- **Why it fired (diagnostics, descriptive; exp102a_diag*.py, diag.out):**
+  - **Poles.** At B0W2 all 18 poles are inside s_cut = 3. At B0W4, 10 of 35 are ABOVE s_cut, and production drops them from t0 and D. Qdot is a line integral of the exact G(a), so it includes them.
+  - **With all poles (s_cut = inf) at B0W4:**
+    - t0 barely moves (-53.3270448 -> -53.3270560, 2e-7 rel);
+    - T0' moves by 9% (-42.722 -> -39.023): the high-s poles carry large OFF-diagonal residues in D, though not in its diagonal d (cf. purity, 4.5e-10);
+    - e falls from 0.372 to **0.017**.
+  - **Residual 1.7% (gap -0.244), not explained.**
+    - Not EXP-087 clusters: the fix ON gives the same t0, and there are no multi-member clusters.
+    - Not the C-line tail: the panels [6, 9] and [9, 12] contribute 7e-8 and 4e-16.
+    - Open suspects: the accuracy of residues for poles at large s (where K is very large), or a pole/confluent contribution to the continuation of Q_n that the bare C-line rule misses. The second would also bear on the readers' Term B formula.
+- **What this means:**
+  - Where every pole is in-cut (A2, B0W2), the identity holds to 5e-10 and 3.5e-9. That is strong support for the rewrite's algebra (partially verified: two geometries, one at the numerics band).
+  - At B0W4 the comparison is not clean. The production pieces (t0, d) are insensitive to poles above s_cut, but the off-diagonal Gdot that the rewrite's Term A is built from is NOT. So a rewrite-based code must keep all poles (or use the line representation), and the residual 1.7% must be understood before Term A can be trusted at W = 4.
+- **Grades:**
+  - Gate (a) registered outcome (not passed): verified.
+  - "The rewrite's identity holds where all poles are in-cut": partially verified.
+  - "The B0W4 failure is mainly s_cut truncation": partially verified (it explains 95% of the gap).
+  - The residual 1.7%: unexplained.
