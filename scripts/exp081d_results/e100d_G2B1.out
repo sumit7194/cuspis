@@ -1,0 +1,5 @@
+W2 {'gL': 16, 'gR': 16, 'hT': 8, 'Ny': 32}: T_sad (term1 path) == saddle_term_c to 1e-10 rel PASS  173.06794678555687 vs 173.06794678555704
+W2: identity KA 1/2 T_sad == 1/2 Sum c_A sigdot - 2 Ny Sum Lambda d (1e-12 rel)      PASS  gap 1.1e-13
+W2: identity KA planted break sigdot[18] x (1+1e-6) must FAIL                        FAIL  gap 4.3e-14
+GEOM W2 B1: saddle_term_c == the EXP-100 route's stored tsad (bitwise)               PASS  173.06794678555704 vs 173.06794678555704
+GEOM W2 B1 written (169s); max imag 1.5e-17

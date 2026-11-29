@@ -40,8 +40,14 @@ def record(W, g):
         return abs(lhs - rhs), lhs
     gap, lhs = identity_gap(pc["sig"])
     check(f"W{W}: identity KA 1/2 T_sad == 1/2 Sum c_A sigdot - 2 Ny Sum Lambda d (1e-12 rel)", gap <= 1e-12 * abs(lhs), f"gap {gap:.1e}")
-    sp = pc["sig"].copy(); sp[18] *= (1 + 1e-6); gp, _ = identity_gap(sp)
-    check(f"W{W}: identity KA planted break sigdot[18] x (1+1e-6) must FAIL", gp > 1e-12 * abs(lhs), f"gap {gp:.1e}")
+    # amendment 1 (notes/EXP-100d_registration.md section 7): the plant is placed where it has impact, at z* = argmax |c_A sigdot|, and
+    # scaled so its predicted gap is 1e3 x the tolerance (1e-9 |lhs|); it must FIRE and match its prediction within 10 %.
+    # (The run-1 plant, sigdot[18] x (1 + 1e-6), was a fixed index from exp085c: at B1 it sits at the x-wall, 15 sites from the strip.)
+    w = np.abs(pc["cA"] * pc["sig"]); zs = int(np.argmax(w)); pred = 1e-9 * abs(lhs); eps = pred / (0.5 * Ny * float(w[zs]))
+    sp = pc["sig"].copy(); sp[zs] *= (1 + eps); gp, _ = identity_gap(sp)
+    check(f"W{W}: identity KA planted break sigdot[z*={zs}] x (1+{eps:.1e}) must FAIL (gap > 1e-12 |lhs|)", gp > 1e-12 * abs(lhs), f"gap {gp:.2e}")
+    check(f"W{W}: planted break matches its predicted gap {pred:.2e} within 10 %", abs(gp - pred) <= 0.1 * pred, f"ratio {gp / pred:.4f}")
+    check(f"W{W}: plant is small (eps <= 1e-3)", eps <= 1e-3, f"eps {eps:.1e}")
     Sig3D = float(np.real(Ny * np.sum(pc["sig"])))
     rec = dict(W=W, P=P, Ny=Ny, Lx=S.Lx, Lt=Lt, cutx=list(S.cutx), tcut=S.tcut, geometry=g,
                X_cA=0.5 * Ny * float(np.real(np.sum(pc["cA"] * pc["sig"]))),            # 1/2 Sum_3D c_A sigdot  (S units)
@@ -67,6 +73,10 @@ if mode == "GEOM":
     ck = os.path.join(D, f"sigma_W{W}_P4_box4_c2_cp12_sc3.0_dd0_gL{g['gL']}_gR{g['gR']}_hT{g['hT']}_Ny{g['Ny']}{ROUTE_CK[G]}_ckpt.json")
     rec = record(W, g); stored = json.load(open(ck))["tsad"]
     check(f"GEOM W{W} {G}: saddle_term_c == the EXP-100 route's stored tsad (bitwise)", rec["Tsad"] == stored, f"{rec['Tsad']!r} vs {stored!r}")
+    f1 = os.path.join(OUT, f"G_W{W}_{G}_run1.json")                       # amendment 1: determinism against the kept run-1 record
+    if os.path.exists(f1):
+        r1 = json.load(open(f1))
+        for key in ("X_cA", "X_Lam", "Tsad", "Sigma3D", "cA"): check(f"GEOM W{W} {G}: {key} == run-1 record (bitwise, determinism)", rec[key] == r1[key])
     rec["failed"] = len(FAIL); tmp = f + ".tmp"; json.dump(rec, open(tmp, "w"), indent=1); os.replace(tmp, f)
     print(f"GEOM W{W} {G} written ({time.time()-T0:.0f}s); max imag {rec['imag_max']:.1e}", flush=True); sys.exit(1 if FAIL else 0)
 

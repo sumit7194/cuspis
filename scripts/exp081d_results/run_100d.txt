@@ -1,0 +1,13 @@
+=== run_100d start 2026-11-29 11:34:59 PID 17326; freepct_guard 17330; venv 3.14.5 2.4.3 1.17.1
+=== GATE KA 2026-11-29 11:34:59: free 74% -> LAUNCH (pgate next)
+=== e100d_KA start 2026-11-29 11:34:59 args: exp100_d.py KA
+=== e100d_KA rc 0 2026-11-29 11:39:40 # exit 0; wall 10 s; PEAK tree footprint 0.043 GB (MEM = phys_footprint; CMPRS 0.000 GB of it compressed)
+=== GATE GEOM 2026-11-29 11:39:40: free 74% -> LAUNCH (pgate next)
+=== e100d_G2B0 start 2026-11-29 11:39:40 args: exp100_d.py GEOM 2 B0
+=== e100d_G2B0 rc 0 2026-11-29 11:44:21 # exit 0; wall 10 s; PEAK tree footprint 0.049 GB (MEM = phys_footprint; CMPRS 0.000 GB of it compressed)
+=== e100d_G4B0 start 2026-11-29 11:44:21 args: exp100_d.py GEOM 4 B0
+=== e100d_G4B0 rc 0 2026-11-29 11:49:12 # exit 0; wall 21 s; PEAK tree footprint 0.051 GB (MEM = phys_footprint; CMPRS 0.000 GB of it compressed)
+=== GATE B1 2026-11-29 11:49:12: free 75% -> LAUNCH (pgate next)
+=== e100d_G2B1 start 2026-11-29 11:49:12 args: exp100_d.py GEOM 2 B1
+=== e100d_G2B1 rc 1 2026-11-29 11:56:40 # exit 1; wall 178 s; PEAK tree footprint 1.240 GB (MEM = phys_footprint; CMPRS 0.083 GB of it compressed)
+=== STOP 2026-11-29 11:56:40: GEOM W2 B1 control FAILED -> tell the Bridge

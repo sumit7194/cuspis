@@ -69,3 +69,19 @@ EXP-100 part B found that raw dk(2, 4) at k = 1 moves by Delta_B = +0.366 when e
 - Report to the Bridge with the reading, the cannot-settle list and a field-expert checklist.
 - Then purity (c), only on the Bridge's go: S^(0)(strip) = S^(0)(two gaps) at B0, needing a cutx-argument code change. It is queued before any multi-day rebuild.
 - Nothing else starts.
+
+## 7. Amendment 1 (2026-11-29 12:00 IST, after run 1 STOPPED at GEOM W2 B1; no counterterm value read)
+- **What fired, and why.** Run 1 (run_100d.txt) STOPPED at GEOM W2 B1 because the identity-KA planted break did NOT fire: gap 4.3e-14, against the 1e-12 |lhs| tolerance.
+  - Every real check passed at B1 W2: T_sad two ways, the identity at 1.1e-13, and saddle_term_c == the route's stored tsad, bitwise.
+  - Cause: the plant sigma-dot[18] x (1 + 1e-6) is a FIXED site index inherited verbatim from exp085c.
+    - At convention A and B0 (Lt = 8), site 18 is x = 2, t = 2, near the strip.
+    - At B1 (Lt = 16) it is x = 1, t = 2: at the x-wall, 15 sites from the strip, where sigma-dot is tiny. So a 1e-6 relative change cannot reach the tolerance.
+  - At B0 it fired only barely (W2: 6.1e-11 against a tolerance of 4.9e-11).
+  - So the check was wrong, not the routine. That is the "a plant that cannot fire" failure.
+- **Change (control only; reading, bands and threshold unchanged):**
+  - The plant is placed at z* = argmax_z |c_A(z) sigma-dot(z)|, with eps chosen so the predicted gap is 1e-9 |lhs| (1e3 x the tolerance).
+  - It must FIRE (gap > 1e-12 |lhs|), match its prediction within 10%, and have eps <= 1e-3.
+- **Run 2:** all four GEOMs and KA are re-run under the amended plant (runner run_100d2.sh, new log tags).
+  - The run-1 records are KEPT as G_W*_B*_run1.json.
+  - Run 2 must reproduce their X_cA, X_Lam, Tsad, Sigma3D and c_A bitwise (a determinism check, added).
+  - The failed run-1 W2 B1 record is the control for the fix: same inputs, only the plant changed.
