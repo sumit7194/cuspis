@@ -789,3 +789,5 @@ Everything is committed and pushed. Nothing is running. Where things stand:
 - [ ] WAITING: outside view (Neon) on P2 value + checklist 1-3; then the Bridge takes park-vs-P2 to Sumit. Nothing starts on P1/P2; registering them is allowed (offered).
 - [x] EXP-101 P2-lite (600ffd6): registered PARK (delta 0.505) but diagnosed compact-y artefact (p=0 share 54-93% at Ny 64; delta falls with Ny 0.453/0.377/0.322); physics claim UNVERIFIED.
 - [ ] Proposed to the Bridge (not run): P2-lite with y INFINITE by quadrature (~1 h code, minutes run); P1 shares the machinery. Awaiting go.
+- [x] EXP-101 (1b5a877): P1 PASS (0.960504 / 1.003165); P2-yinf PARK (delta 0.330) -> FIRM STOP triggered: programme parks with the write-up. Caveat: T_sad-pair IR growth could cancel vs t0/C[g] (untested; rescue only with Sumit).
+- [ ] Offered: EXP-101 section in the write-up + STATUS "PARKED pending Sumit". Awaiting the Bridge.
