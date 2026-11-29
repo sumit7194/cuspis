@@ -810,3 +810,5 @@ Everything is committed and pushed. Nothing is running. Where things stand:
 - [x] EXP-102 G1 rerun (A4d): B0W2 PASS; B0W4 4.3e-6 FAIL = sigma3d.inner npt-40 alpha-quadrature at large s (not poles, not tail) (204efe2). My e^{-s} tail claim corrected.
 - [ ] WAITING: Bridge on A4e (R2 = Term B + 1/2 C[g] avoiding large-s Tr M; n=12 cross-check), then G2 -> G3 -> G4 (2 workers).
 - [ ] OWED (flagged): production npt sweep on stored g nodes (npt-40 error weighted <= 5.9e-8/node at B0W4; not in the stated sigma).
+- [x] EXP-102 A4e: inner_path converges (<= 1e-9); G1 run 3 at B0W4 FAIL e 5.5e-6 (63efdba): the sum rule is in question at W4 (W2 8.7e-10). STOP; G4 suspended.
+- [ ] WAITING: Bridge on testing inner()'s "anchored second-factor tails (equal) 2x2" shortcut at W4 (a production-relevant suspect), or G4 via 1/2 C[g - Tr M] with inner_path.
