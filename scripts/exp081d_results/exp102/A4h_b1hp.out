@@ -1,0 +1,4 @@
+HP setup 10 s
+s +7.0: HP [55483696376984621.685 +/- 3.55e-4] (rad 3.7e-27, 29 s) | float64 low-rank +5.548369666710e+16 (rel 5.2e-09) | inner_path +5.548369674332e+16 (rel 6.6e-09)
+s -7.0: HP [55483696916716847.344 +/- 1.34e-4] (rad 1.8e-30, 29 s) | float64 low-rank +5.548369692209e+16 (rel 9.7e-11) | inner_path +5.548369707963e+16 (rel 2.9e-09)
+HP reflection |TrM(1/2-7i) - TrM(1/2+7i)|/|TrM| = 9.7e-09 (float64 inner_path: 6.1e-9)

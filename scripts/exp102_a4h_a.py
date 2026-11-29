@@ -187,3 +187,15 @@ if mode == "B1HP":          # diagnostic of the A4h(b1) fire: Tr M(1/2 +- 7i) in
         print(f"s {7.0 * sg:+.1f}: HP {vh.real.mid().str(20)} (rad {float(vh.real.rad()):.1e}, {time.time() - t:.0f} s) | float64 low-rank {vf.real:+.12e} (rel {abs(vf.real - h) / abs(h):.1e}) | inner_path {bc[key][0]:+.12e} (rel {abs(bc[key][0] - h) / abs(h):.1e})", flush=True)
     print(f"HP reflection |TrM(1/2-7i) - TrM(1/2+7i)|/|TrM| = {abs(o[-1]['hp'] - o[1]['hp']) / abs(o[1]['hp']):.1e} (float64 inner_path: 6.1e-9)", flush=True)
     json.dump(o, open(os.path.join(D, "A4h_b1hp.json"), "w"), indent=1)
+if mode == "B1SYM":         # diagnostic of the B1HP result: input asymmetry (float64 G0, M, Ainv not exactly symmetric) vs construction
+    for c in C9: print(f"class {c}: |G0 - G0^T| {np.abs(G0[c] - G0[c].T).max():.1e}  |M - M^T| {np.abs(Mc[c] - Mc[c].T).max():.1e} (max|M| {np.abs(Mc[c]).max():.1e})", flush=True)
+    print(f"max_k |Ainv - Ainv^T| / max|Ainv| {max(np.abs(Ainv[k] - Ainv[k].T).max() / np.abs(Ainv[k]).max() for k in range(Ny)):.1e}", flush=True)
+    sites = [x for lu in S.sl[0].links for x in lu]
+    for c in C9: g = 0.5 * (G0[c] + G0[c].T); G0[c] = g; U[c] = g[:, sites]; Mc[c] = g[np.ix_(sites, sites)]
+    for k in range(Ny): Ainv[k] = 0.5 * (Ainv[k] + Ainv[k].T)
+    for c in C9: S.sl[c].M = Mc[c]
+    t = time.time(); Lam, Tt, Kh, PL = hp_setup(200); print(f"HP setup (symmetrised inputs) {time.time() - t:.0f} s", flush=True); o = {}
+    for sg in (1, -1): o[sg] = trM_hp(7.0 * sg, Lam, Tt, Kh, PL); print(f"s {7.0 * sg:+.1f}: HP (sym inputs) {o[sg].real.mid().str(20)} (rad {float(o[sg].real.rad()):.1e})", flush=True)
+    d = abs(float((o[-1].real - o[1].real).mid())) / abs(float(o[1].real.mid()))
+    print(f"HP reflection with symmetrised inputs: {d:.1e} (HP with raw float64 inputs: 9.7e-9)", flush=True)
+    json.dump(dict(sym_reflection=d, p=float(o[1].real.mid()), m=float(o[-1].real.mid())), open(os.path.join(D, "A4h_b1sym.json"), "w"), indent=1)

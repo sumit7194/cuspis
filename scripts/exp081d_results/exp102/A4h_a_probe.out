@@ -1,0 +1,3 @@
+HP 200 bits: setup 10 s, node s 7.6879 36 s; Re Tr M = [612861326755544452.5123667 +/- 9.08e-9] (radius 7.3e-26)
+HP 256 bits: setup 12 s, node s 7.6879 37 s; Re Tr M = [612861326755544452.5123667 +/- 9.08e-9] (radius 9.7e-43)
+A4h(a) control 2 (HP noise): |HP200 - HP256|/|TrM| = 6.3e-52; HP vs run 4 (float64): 3.0e-08 rel

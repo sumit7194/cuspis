@@ -1,0 +1,14 @@
+class 0: |G0 - G0^T| 1.7e-16  |M - M^T| 1.1e-16 (max|M| 5.3e-01)
+class 1: |G0 - G0^T| 1.1e-16  |M - M^T| 8.3e-17 (max|M| 4.1e-01)
+class 2: |G0 - G0^T| 6.9e-17  |M - M^T| 2.8e-17 (max|M| 3.0e-01)
+class 3: |G0 - G0^T| 3.5e-17  |M - M^T| 2.1e-17 (max|M| 2.4e-01)
+class 4: |G0 - G0^T| 2.8e-17  |M - M^T| 1.4e-17 (max|M| 1.9e-01)
+class 5: |G0 - G0^T| 1.7e-17  |M - M^T| 1.7e-17 (max|M| 1.6e-01)
+class 6: |G0 - G0^T| 1.7e-17  |M - M^T| 1.4e-17 (max|M| 1.5e-01)
+class 7: |G0 - G0^T| 1.7e-17  |M - M^T| 6.9e-18 (max|M| 1.4e-01)
+class 8: |G0 - G0^T| 1.4e-17  |M - M^T| 6.9e-18 (max|M| 1.3e-01)
+max_k |Ainv - Ainv^T| / max|Ainv| 2.3e-16
+HP setup (symmetrised inputs) 11 s
+s +7.0: HP (sym inputs) [55483696913511291.871 +/- 2.73e-4] (rad 3.7e-27)
+s -7.0: HP (sym inputs) [55483696913511291.871 +/- 2.73e-4] (rad 1.8e-30)
+HP reflection with symmetrised inputs: 2.1e-53 (HP with raw float64 inputs: 9.7e-9)

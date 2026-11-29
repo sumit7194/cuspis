@@ -488,3 +488,17 @@
   - **Plant:** dB of the sector with the largest |Tr(Ainv_k C[dB_k])| (by impact) x (1 + 1e-6). E must change in THAT sector only, by 1e-6 ||C[dB_k]|| (within 10%), and be bitwise unchanged elsewhere.
   - One process. About 30 min for the 120 inner calls (run-4 per-node times), plus minutes for Qdot.
 - **Order:** (a) PROBE -> B1HP -> PANEL; then (d0), then (d), whatever (a) shows. Reports: after (a) plus the HP reflection, then after (d).
+
+### Record: A4h(a) and the HP reflection (2026-11-29 ~20:45). The gap STAYS; float64 cancellation is ruled out; the (b1) fire is input conditioning, not construction
+- **Control 2 (HP noise; A4h_a_probe.out):** HP200 vs HP256 at s 7.69 differ by 6.3e-52 rel, and the arb radius is <= 1e-25. HP vs float64 run 4 there: 3.0e-8 rel.
+- **The panel (A4h_a_panel.out):** HP [6, 9] = 0.14462907164292724 (radius 1.4e-44), float64 0.14462907240934889, so HP - float64 = -7.7e-10.
+  - Per node, float64 is HIGH by 2.6e-9 (s 6.0) rising to 5.9e-8 (s 9.0), with the same sign at every node.
+  - **C[Tr M] with the HP panel = 14.548157507738, against the target 14.548237454576: e 5.495e-6. The gap stays (my prediction); the cancellation prediction (gap <= 1e-8) FAILS.**
+- **Plant:** HP planted - unplanted +9.255e-15 against the predicted +9.255e-15. PASS; the ratio to the HP noise is > 1e30.
+- **Cancellation ratios (control 1):** Sum|term|/|Tr M| <= 3.1. The float64 summation bound is 4.4e-17 abs on the panel. Neon's picture, residues of 1e10-1e11 cancelling against the path, does not occur in the exact reformulation.
+- **HP reflection at s = 7 (A4h_b1hp.out):** HP raw = 5.5483696376985e16 (+7i) vs 5.5483696916717e16 (-7i), so 9.7e-9, radius <= 4e-27. By the registered binary rule that reads "construction".
+  - **That rule was incomplete:** it left out a third cause, the asymmetry of the float64 INPUTS.
+  - **Diagnostic (A4h_b1sym.out):** |G0 - G0^T| <= 1.7e-16, |M - M^T| <= 1.1e-16, |Ainv - Ainv^T|/max <= 2.3e-16. With the inputs symmetrised exactly, the HP reflection = 2.1e-53.
+  - So the construction is exactly reflection-symmetric. The 6-10e-9 asymmetry is input rounding (about 2e-16) amplified by about 4e7: the conditioning of Tr M at s = 7, W4. **Cause of the (b1) fire: numerics (input conditioning).** Graded verified, by the symmetrised control.
+  - That conditioning moves the panel by <= 1e-9 abs (above), so it cannot carry 8e-5.
+- **Status:** the [6, 9] panel is exact to 1e-9; the gap is not float64. Next: (d0), then (d).
