@@ -815,3 +815,15 @@
   - "Neon's full identity A_trace + Term B == 1/2 (t0 + T_sad) - Y_A holds at W4 on the periodic zero-mode-excluded L = 64 torus" is VERIFIED to 8.1e-9 rel (tol 1e-8; controls c1, c3, c4 pass; c2 a recorded tolerance misdesign).
   - At W2 it is verified to 4.7e-11 (n = 64) and 7.4e-11 (n = 12, windowed).
 - With G1 (A4h(e)), G2 (this) and G3 (PROCEED on n >= 64) in, the next step is the G4 re-cost for R2 = Term B + 1/2 C[g] (A5).
+- **Bridge notes on A8 (2026-11-30 ~04:20):**
+  - (1) The "derived tolerance" 6.2e-12 equals the observed c2 value BY CONSTRUCTION. It is recorded as an EXPLANATION of the c2 fire (rounding amplification, measured), NOT as a tolerance that c2 passes. c2 stays FAIL verbatim.
+  - (2) The W4 PASS is labelled NARROW (0.78-0.81 of tol; 1.8e-8 abs residual undecomposed). One DESCRIPTIVE follow-up, one variable: the residue radius of the K residues used INSIDE the low-rank t0 only (1e-6 / 1e-5 / 1e-4; M 32), with T_sad and Y_A held at their run values, at W4 L = 64, cpts 24. Nothing is re-graded from it.
+  - (3) The R_D k = 2-3 shifts are noted for Sumit's packet; no public edits.
+- **A8 follow-up result (descriptive; A8_t0rad.out, A8_t0rad_ext.out).** One variable: the residue radius of K's residues inside the low-rank t0 only (M 32), with T_sad, Y_A, A_trace and Term B held at their run values (cpts 24).
+  - Control: t0 with production residues == the run value (PASS).
+  - t0 shift vs the run (production residues): 0 (rad 1e-6), -2.06e-8 (1e-5), -4.98e-8 (1e-4), -3.39e-9 (3e-4), -2.18e-8 (1e-3). e_identity: 7.85e-9 / 1.23e-8 / 1.86e-8 / 8.58e-9 / 1.25e-8.
+  - **The 3e-4 and 1e-3 rungs were ADDED after the registered three**, because e did not drop. They are the same variable, labelled.
+  - The smallest within-sector pole gap is 3.3e-3, so every contour encloses one pole, and aliasing (r/d)^32 is negligible up to 1e-3.
+  - **Reading (descriptive):** t0 does NOT converge in the residue radius. It wanders non-monotonically in a band of about +-5e-8 abs (7e-11 rel on t0 = -755). e does NOT drop, so the residual is not explained as rounding that a larger radius removes.
+  - **The W4 identity residual sits INSIDE t0's residue-noise band, and e straddles the 1e-8 tolerance across radii (7.8e-9 ... 1.9e-8).**
+  - Not re-graded (Bridge). The label "NARROW" stands, plus this: the W4 pass at the production radius is not robust to this one discretisation. The identity is verified at W4 to about 2e-8 (the t0 noise floor), not to 1e-8 robustly.

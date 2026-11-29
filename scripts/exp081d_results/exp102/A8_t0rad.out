@@ -1,0 +1,6 @@
+t0 production residues (control: == A8 run -755.2285170245169): -755.2285170245169 -> PASS
+t0 residue rad 1e-06: t0 -755.2285170245169 (vs run +0.000e+00)  e_identity (cpts 24) 7.845e-09
+t0 residue rad 1e-05: t0 -755.2285170450937 (vs run -2.058e-08)  e_identity (cpts 24) 1.228e-08
+t0 residue rad 1e-04: t0 -755.2285170743205 (vs run -4.980e-08)  e_identity (cpts 24) 1.858e-08
+smallest within-sector pole gaps (gap, sector, s): [('3.32e-03', 32, np.float64(1.2776)), ('3.34e-03', 31, np.float64(1.2767)), ('3.38e-03', 30, np.float64(1.274)), ('3.46e-03', 29, np.float64(1.2695)), ('3.57e-03', 28, np.float64(1.2633))]
+poles per sector [4, 4, 4, 4]
