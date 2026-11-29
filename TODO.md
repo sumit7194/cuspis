@@ -799,3 +799,5 @@ Everything is committed and pushed. Nothing is running. Where things stand:
 - [ ] Next on the Bridge's word: amend EXP-102 with Gates 0-4 (C-line representation, tolerance 1e-8), then a Neon read, then GO.
 - [x] EXP-102 amendment 1 (8cf5f43): Gates 0-4, C-line, periodic zero-mode-excluded n^3 torus (gauge-trivial), tolerance 1e-8, probe first, stop GO+24h.
 - [ ] WAITING: Neon read of amendment 1 -> GO. Then the probe, then Gates 0-4 in order.
+- [x] EXP-102 amendment 2 (792e389): Neon fixes 2/4/5/6; go/park on dk (sum); A-alone descriptive and representation-labelled; Carlson K_n check added.
+- [ ] WAITING: Bridge GO. Then probe -> K_n check -> Gates 0-4 in order.
