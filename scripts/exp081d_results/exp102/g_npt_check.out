@@ -1,0 +1,3 @@
+B0W4 production-path g(s=2.00): npt40 -7.3291371637e+01  npt160 -7.3290014178e+01  rel 1.85e-05  weighted |dg| x pi/cosh^2 = 5.9e-08
+B0W4 production-path g(s=3.95): npt40 -4.6179078010e+02  npt160 -4.6486810002e+02  rel 6.62e-03  weighted |dg| x pi/cosh^2 = 6.4e-10
+B0W4 production-path g(s=5.97): npt40 -3.5824734191e+02  npt160 -3.5186790709e+02  rel 1.81e-02  weighted |dg| x pi/cosh^2 = 4.1e-15

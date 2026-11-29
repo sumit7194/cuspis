@@ -312,3 +312,15 @@
   - jobs on the A4d line (120 nodes per arm, 240 for the doubling arm);
   - READ applies the A4d tail rule and the < 2e-4 decision bound.
   - Measured probes: an R2 node at L64/R12 takes 143.2 s, and at L128/R8 100.6 s (W4).
+- **G1 B0W4 4.3e-6, diagnosed (descriptive; G1diag_*_ext.out, G1_npt_check.out, g_npt_check.out):**
+  - NOT poles or s_cut. Arm (b), the exact install at s_cut inf, gives 14.548174815; arm (c), fixed filter and refined residues, gives 14.548174809. Both match run 2.
+  - The cause is **sigma3d.inner's fixed npt = 40 alpha-quadrature at large s.** The straight-segment Gauss rule from 0 to beta = 1/2 + is loses accuracy as s grows. Tr M relative change, npt 40 -> 80:
+    - B0W2: 1.3e-12 / 1.6e-3 / 4.7e-3 / 5.7e-2 at s = 1 / 4 / 6.5 / 8;
+    - B0W4: 3.7e-13 / 3.0e-3 / 1.1e-4 / 3.6e-6 at s = 1 / 4 / 6.5 / 8;
+    - still not converged at npt 160.
+  - At W2 it is harmless (Tr M about 4e4, killed by the weight). At W4, Tr M reaches 1e15-1e18 at s = 6.5-8, so the large [6, 9] panel carries the error. That fits the 6.3e-5 absolute gap.
+  - **Fable's sum rule therefore holds** up to this quadrature error. That is partially verified, because the npt-converged C[Tr M] at W4 was not obtained.
+- **Consequence for G4:** R2 = 1/2 C[g - Tr M] needs exactly the large-s Tr M, so it is NOT reliable at W >= 4 with the current inner(). Proposal (A4e): use the sum rule to write **R2 = Term B + 1/2 C[g]** (Neon's original form).
+  - Term B = Tr(B1^-1 Qdot) is a C-line of exact Woodbury Delta products, with no inner() (gate (a): converged by s about 9).
+  - C[g] is a log det, slowly growing and suppressed by the weight at large s.
+- **Production finding (flag):** production g also carries the npt-40 error. At B0W4: g relative error 1.9e-5 / 6.6e-3 / 1.8e-2 at s = 2 / 3.95 / 5.97, weighted |dg| pi/cosh^2 = 5.9e-8 / 6.4e-10 / 4e-15. That is below the production per-node impact tolerance (1e-7), but NOT included in the stated numerical sigma of the production R values. A production npt sweep on stored nodes is owed (not run).

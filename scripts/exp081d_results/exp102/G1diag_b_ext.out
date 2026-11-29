@@ -1,0 +1,2 @@
+G1 diag arm b: C[Tr M] = np.float64(14.548174814736413); target 14.54823745457646; rel 4.306e-06
+   tail info {'s_max': 28.0, 'last_rel': np.float64(7.864725795233184e-49), 'remainder_rel': np.float64(9.539087269872702e-60), 'panels': 10}
