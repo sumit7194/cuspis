@@ -1,0 +1,13 @@
+# cmd: ../.venv/bin/python -I -u -W ignore exp101_yinf.py P2RUN
+# caps: tree <= 5.0 GB, disk >= 5.0 GB, free swap >= 512.0 MB
+# memory trigger: system free < 10.0%, or free swap < 512.0 MB together with system free < 20%
+# disk mode: NO-KILL (Sumit 2026-11-25): disk inform < 10 GB, pause < 5, resume > 6, CRITICAL < 2; memory pause-on-red; caps/kill flags are accepted but ignored; caller pid 71484
+# pressure trigger: off
+# TREE_GB = MEM_GB (phys_footprint; CMPRS_GB is part of it; fixed 2026-11-26, older logs: TREE = MEM + CMPRS, a double count)
+# t_s  nproc  MEM_GB  CMPRS_GB  TREE_GB  disk_free_GB  swap_free_MB  sys_free_pct  pressure_level
+     0.5     1   0.053    0.000   0.053        31.73       1062.2           65              1
+    11.0     1   0.243    0.000   0.243        31.80       1062.2           66              1
+    21.6     1   0.248    0.000   0.248        31.83       1062.2           66              1
+    32.1     1   0.251    0.000   0.251        31.92       1062.2           66              1
+    42.6     1   0.210    0.000   0.210        31.98       1062.2           67              1
+# exit 0; wall 53 s; PEAK tree footprint 0.251 GB (MEM = phys_footprint; CMPRS 0.000 GB of it compressed)

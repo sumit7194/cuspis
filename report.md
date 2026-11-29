@@ -13533,3 +13533,50 @@ Test whether EXP-100 part B's IR shift of raw dk(2, 4) at k = 1 (Delta_B = +0.36
   - "The PARK is driven by the compact-y low-momentum sectors": partially verified (the p = 0 shares and the Ny trend; not taken to Ny -> infinity).
   - "The walled-box counterterm residual does not converge in infinite volume": UNVERIFIED. P2-lite at these Ny does not represent infinite y.
 - **What would settle it (not run, needs a registration):** the same P2-lite with y INFINITE by momentum quadrature (as in sigma3d.FreeStripK: nodes clustered at q = 0; the small-q sectors are 2D with mass |q|, so their contribution is integrable). Inferred cost: minutes. This is the geometry the original P2 (section 3) had. Ny = 64 periodic was the P2-lite simplification, and it carries the artefact.
+
+## EXP-101 RESULTS: P1 PASS at k = 1 and 2; P2-yinf (y infinite) reads PARK (delta(16 -> 32) = 0.330), so the registered FIRM STOP is triggered (2026-11-29 13:40) [model: Opus 5.5]
+- **Registration:** notes/EXP-101_registration.md, amendment 2 (a225a94, POST-RESULT) and A2.9 (5bf2a5a). Every value was produced after its text was committed.
+- **Failed runs kept:**
+  - P1CONTROLS run 1 returned NaN: m2 = 2 - 2 cos q underflowed, and arccosh lost precision at q ~ 1e-9. Fixed with exact forms before any P1 value.
+  - The P2 plant run 1 sat at a weight-1e-6 node and could not fire. Moved to the largest-weight node.
+
+### P1: free side, infinite x, t, y (p1.out, p1.json): PASS
+| k | widths | kappa_lat(inf)/kappa_free | registered band | quadrature drift (nq 32-64, c 2/3) |
+|---|---|---|---|---|
+| 1 | 2, 4 | **0.960504** | [0.9521, 0.9663] | 7.7e-9 |
+| 2 | 4, 8 | **1.003165** | [0.9950, 1.0090] | 1.6e-8 |
+
+- **Controls PASS:**
+  - KA-box (a plumbing check: the same FreeStrip gk path; weak as a control);
+  - the lattice identity at m2 = 1e-18 ... 2.8 (<= 1.8e-15);
+  - the plant (2.4e-6 against a drift of 6e-13).
+- The values sit near the p = 1.5 tail predictions (0.9598 / 1.0026) and the Bridge's Richardson estimate (0.9599). So the part-A chain-tail inference holds.
+- The infinite-volume twist machinery reproduces the free known answer.
+- Grade: verified. k = 1 still shows a 4% lattice deficit; k = 2 is within 0.3% of kappa_free.
+
+### P2-yinf: the counterterm-subtracted T_sad pair, y infinite (p2yinf.out, p2_yinf.json): PARK
+- **Controls PASS:**
+  - known answer: the y-quadrature == the periodic Ny = 512 window sums at L 64 (5.0e-11 / 4.8e-11), and Bhat1_0 (4.3e-10);
+  - the plant at 1.17e-3 against its 1e-3 threshold. It fires, but MARGINALLY.
+
+| arm | P(4) | P(16) | P(32) | P(64) | delta(16 -> 32) |
+|---|---|---|---|---|---|
+| **L 512, nq 64, c 3 (PRIMARY)** | 0.2662 | 0.6624 | 0.9887 | 1.4264 | **0.330** |
+| L 256 | 0.2629 | 0.6413 | 0.9268 | 1.2446 | 0.308 |
+| L 256, nq 96 / c 2 / s_cut inf | identical to 1e-7 | | | | 0.308 |
+| L 128 | 0.2562 | 0.5974 | 0.8045 | n/a | 0.2575 |
+
+- Primary delta(R -> 2R) = 0.381, 0.350, 0.330, 0.307, 0.259.
+- **Registered reading: PARK** (0.330 > 0.25). No arm crosses a band edge, and the quadrature sweep is far inside tolerance.
+- **Firm stop (A2.3):** the delta-kappa programme PARKS with the write-up. No further rescue test on this line without Sumit.
+- **Why it fired (asked before acting; descriptive):**
+  - **Not a finite-torus artefact in the favourable direction.** delta(16 -> 32) grows with L (0.258 -> 0.308 -> 0.330), and P(32) is still moving with L (0.805 / 0.927 / 0.989).
+  - **P(R) does not converge at all.** Its increments GROW (0.164, 0.232, 0.326, 0.438, 0.497), roughly like R^0.4-0.5, until finite L flattens them near R ~ L/4.
+  - **A structural reading (argued, unverified).** At distances r >> W a strip looks like a line defect in the (x, t) plane, so d ~ W/r². Its 2D window sum then grows at least like log R, with a coefficient set by W, which does not cancel in the (2, 4) pair. So the counterterm-subtracted T_sad pair alone looks IR-divergent in infinite volume. Neon's expected 1/R to 1/R² convergence (and its 1/ln² for the Sum sigma-dot pair) is not seen.
+  - **Caveat on the inference, important.** The registration treated convergence of the T_sad pair as NECESSARY for the rebuild (A1.6). A divergent piece could still cancel against the t0 and C[g] pieces, which P2 does not compute. So "PARK" is the registered outcome, but "the full O(N^0) dk diverges in infinite volume" is NOT shown (unverified). This should be carried into the write-up as an open item.
+- **Single-W Sum sigma-dot per layer (descriptive):** W = 2: -1.521 / -1.328 / -1.168 at L 128 / 256 / 512; W = 4: -1.828 / -1.570 / -1.356. Still falling with L, no plateau. Neon's -8/3 stays a GUESS and is not approached.
+- **Grades:**
+  - P1 PASS: verified.
+  - P2-yinf PARK as the registered outcome: verified.
+  - "The T_sad pair grows without bound in infinite volume": partially verified (finite L <= 512; the trend is clear).
+  - "Full dk is IR-divergent": unverified.
