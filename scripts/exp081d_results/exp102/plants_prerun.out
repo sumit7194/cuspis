@@ -1,0 +1,7 @@
+PRE-RUN G0a plant (n = 8): ratio = 2.3e+05 (registered threshold 1e3)
+PRE-RUN G2 plant (dense n = 8, W 2): |dA|/|A| = 1.00e-05 -> about 1.0e+03 x the 1e-8 tolerance (relative to A; the registered ratio is relative to the identity's lhs, the same order)
+PRE-RUN G1 plant: Tr M x (1 + 1e-5) on the total -> 1e-5 / 1e-8 = 1e3 x the tolerance, 10 x its 1e-6 threshold (analytic)
+band self-test dyadic 1/n -> PROCEED                                                       PASS  PROCEED
+band self-test dyadic c ln n (plant) -> PARK                                               PASS  PARK
+band self-test R2 1/R -> PROCEED                                                           PASS  PROCEED
+band self-test R2 c ln R (plant) -> PARK                                                   PASS  PARK

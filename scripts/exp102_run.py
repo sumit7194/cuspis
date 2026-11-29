@@ -44,13 +44,14 @@ if mode == "G0":                          # (a) Neon's delta(1/g_c) == stored c 
     def neon(n, plant=False):
         Gt = Gk(n); Gx = np.real(np.fft.ifftn(Gt)); Bx = 2 * Gx ** 2; Binv = np.real(np.fft.ifftn(1.0 / np.fft.fftn(Bx)))
         St = np.fft.fftn(4 * Binv * Gx).real
-        if plant: St = St.copy(); St[1, 2, 3] *= (1 + 1e-6)
+        if plant: St = St.copy(); m0 = St[0, 0, 0]; St *= (1 + 1e-6); St[0, 0, 0] = m0      # A4c: every momentum but 0 (by impact)
         return float(-np.mean(Gt ** 2 * (St - St[0, 0, 0])))
     res = {}
     for n in (16, 24, 32):
         a, b = c_of_n(n), neon(n); e = abs(a - b) / abs(a); res[n] = dict(c=a, neon=b, e=e)
         check(f"G0a n = {n}: Neon delta(1/g_c) == stored c formula c_of_n (1e-10 rel)", e <= 1e-10, f"{b!r} vs {a!r}")
-    bp = neon(16, plant=True); check("G0a plant: Sigma~ x (1 + 1e-6) at one momentum moves delta(1/g_c)", bp != res[16]["neon"], f"{abs(bp - res[16]['neon']):.1e}")
+    bp = neon(16, plant=True); rp = abs(bp - res[16]["neon"]) / (1e-10 * abs(res[16]["neon"]))
+    check("G0a plant: Sigma~ x (1 + 1e-6) at every momentum moves delta(1/g_c) by > 1e3 x the 1e-10 tolerance", rp > 1e3, f"ratio {rp:.1e}")
     # (b) dense n = 12 torus with a strip: c_A uniform == c_of_n(12); Lambda uniform == kernel Sigma~1(0)/4; identity
     T = X.PTorus(12, 12, 2, dense=True); Ny = T.Ny
     d = S3.coincident_dn(T); B1 = T.B1(); sig = np.linalg.solve(B1[0], 2 * d)
@@ -77,7 +78,7 @@ if mode == "G1":                          # Fable's sum rule in the box: C[Tr M_
         q = json.load(open(os.path.join(HERE, "exp081d_results", "exp102a", f"Q_{nm}.json")))["rhs"]; target = -q
         e = abs(tot - target) / abs(target); res[nm] = dict(CTrM=tot, target=target, e=e)
         check(f"G1 {nm}: C[Tr M_beta] == -2 Tr(B1^-1 Qdot) (1e-8 rel)", e <= 1e-8, f"{tot!r} vs {target!r} (e {e:.1e})")
-        tp = tot * (1 + 1e-6); check(f"G1 {nm} plant: Tr M x (1 + 1e-6) is seen by the comparator", abs(tp - target) / abs(target) > 5e-7, f"{abs(tp - target) / abs(target):.1e}")
+        tp = tot * (1 + 1e-5); check(f"G1 {nm} plant: Tr M x (1 + 1e-5) moves e above 1e2 x the 1e-8 tolerance", abs(tp - target) / abs(target) > 1e-6, f"{abs(tp - target) / abs(target):.1e}")
     dump("G1.json", dict(res=res, failed=FAIL)); sys.exit(1 if FAIL else 0)
 
 if mode == "G2":                          # Neon's full identity on the dense n = 12 torus; A_local (unwindowed) == A_trace
@@ -99,8 +100,12 @@ if mode == "G2":                          # Neon's full identity on the dense n 
         e1 = abs(lhs - rhs) / abs(lhs); e2 = abs(Al - At) / abs(At); res[W] = dict(t0=t0, Tsad=Tsad, YA=YA, lhs=lhs, A_trace=At, A_local=Al, TermB=TB, e_identity=e1, e_A=e2)
         check(f"G2 W{W}: A_trace + Term B == 1/2 (t0 + T_sad) - Y_A on the dense n = 12 torus (1e-8 rel)", e1 <= 1e-8, f"{rhs!r} vs {lhs!r} (e {e1:.1e})")
         check(f"G2 W{W}: A_local (unwindowed, dense) == A_trace (FFT cut trace) (1e-8 rel)", e2 <= 1e-8, f"{Al!r} vs {At!r} (e {e2:.1e})")
-        sl = T.sl[1]; K0 = sl.K; sl.K = lambda a, K0=K0: K0(a) * (1 + 1e-6); Ap, _ = X.A_trace(T, NODES, kern); sl.K = K0
-        check(f"G2 W{W} plant: Kdot x (1 + 1e-6) in sector 1 moves A_trace (comparator sees it)", abs(Ap - At) > 1e-9 * abs(At), f"{abs(Ap - At) / abs(At):.1e}")
+        saved = [(sl, sl.K) for sl in set(T.sl)]
+        for sl, K0 in saved: sl.K = (lambda a, K0=K0: K0(a) * (1 + 1e-5))
+        Ap, _ = X.A_trace(T, NODES, kern)
+        for sl, K0 in saved: sl.K = K0
+        rp = abs((Ap + TB) - lhs) / abs(lhs) / 1e-8
+        check(f"G2 W{W} plant: K x (1 + 1e-5) in EVERY sector moves the identity residual above 1e2 x the 1e-8 tolerance", rp > 1e2, f"ratio {rp:.1e}")
     dump("G2.json", dict(res=res, failed=FAIL)); sys.exit(1 if FAIL else 0)
 
 if mode == "PROBE":                       # wall times only
@@ -112,3 +117,54 @@ if mode == "PROBE":                       # wall times only
         print(f"PROBE L = Ny = {L}, W 4: kernels {tk:.1f} s; A_trace (54 C-nodes, all sectors) {ta:.1f} s; window R 8 build (N_Omega {TW.N}) {tw:.1f} s; "
               f"one R2 node {tr:.1f} s -> R2 at 54 nodes ~ {54 * tr / 60:.1f} min", flush=True)
     sys.exit(0)
+
+def band_dyadic(seq):                     # A2.2: seq = {n: dk(n)}, n doubling
+    ns = sorted(seq); d1 = seq[ns[-1]] - seq[ns[-2]]; d0 = seq[ns[-2]] - seq[ns[-3]]
+    rel = abs(d1) / abs(seq[ns[-1]]); ratio = abs(d1 / d0) if d0 != 0 else np.inf
+    if rel <= 0.02 and ratio <= 0.65: return "PROCEED", rel, ratio
+    if rel > 0.25 or ratio >= 1.0: return "PARK", rel, ratio
+    return "INCONCLUSIVE", rel, ratio
+def band_R2(seq):                         # A3: R = 4, 8, 12
+    d0 = seq[8] - seq[4]; d1 = seq[12] - seq[8]; rel = abs(d1) / abs(seq[12]); ratio = abs(d1 / d0) if d0 != 0 else np.inf
+    if rel <= 0.02 and ratio <= 0.45: return "PROCEED", rel, ratio
+    if rel > 0.25 or ratio >= 0.585: return "PARK", rel, ratio
+    return "INCONCLUSIVE", rel, ratio
+def band_plants():                        # synthetic sequences: 1/n -> PROCEED; c ln n -> PARK (must fail)
+    ok = []
+    s1 = {n: -0.04 + 0.002 / n * 32 for n in (32, 64, 128, 256)}; s2 = {n: -0.04 + 0.01 * np.log(n) for n in (32, 64, 128, 256)}
+    r1 = {R: -0.04 + 0.002 * 4 / R for R in (4, 8, 12)}; r2 = {R: -0.04 + 0.01 * np.log(R) for R in (4, 8, 12)}
+    for nm, b, want in (("dyadic 1/n", band_dyadic(s1)[0], "PROCEED"), ("dyadic c ln n (plant)", band_dyadic(s2)[0], "PARK"),
+                        ("R2 1/R", band_R2(r1)[0], "PROCEED"), ("R2 c ln R (plant)", band_R2(r2)[0], "PARK")):
+        check(f"band self-test {nm} -> {want}", b == want, b); ok.append(b == want)
+    return all(ok)
+
+if mode == "PLANTS":                      # A4c pre-runs at OFF-GATE configurations (n = 8), so no gate value is exposed
+    def Gk(n):
+        k = 2 * np.pi * np.arange(n) / n; E = sum(np.meshgrid(*(2 - 2 * np.cos(k),) * 3, indexing="ij"))
+        G = np.zeros_like(E); m = E > 1e-14; G[m] = 1.0 / E[m]; return G
+    def neon(n, plant=False):
+        Gt = Gk(n); Gx = np.real(np.fft.ifftn(Gt)); Binv = np.real(np.fft.ifftn(1.0 / np.fft.fftn(2 * Gx ** 2))); St = np.fft.fftn(4 * Binv * Gx).real
+        if plant: m0 = St[0, 0, 0]; St = St * (1 + 1e-6); St[0, 0, 0] = m0
+        return float(-np.mean(Gt ** 2 * (St - St[0, 0, 0])))
+    a, b = neon(8), neon(8, True); print(f"PRE-RUN G0a plant (n = 8): ratio = {abs(b - a) / (1e-10 * abs(a)):.1e} (registered threshold 1e3)", flush=True)
+    T = X.PTorus(8, 8, 2, dense=True); kern = X.kernels_3d(8, 8); At, _ = X.A_trace(T, NODES, kern)
+    saved = [(sl, sl.K) for sl in set(T.sl)]
+    for sl, K0 in saved: sl.K = (lambda a, K0=K0: K0(a) * (1 + 1e-5))
+    Ap, _ = X.A_trace(T, NODES, kern)
+    for sl, K0 in saved: sl.K = K0
+    print(f"PRE-RUN G2 plant (dense n = 8, W 2): |dA|/|A| = {abs(Ap - At) / abs(At):.2e} -> about {abs(Ap - At) / abs(At) / 1e-8:.1e} x the 1e-8 tolerance "
+          f"(relative to A; the registered ratio is relative to the identity's lhs, the same order)", flush=True)
+    print("PRE-RUN G1 plant: Tr M x (1 + 1e-5) on the total -> 1e-5 / 1e-8 = 1e3 x the tolerance, 10 x its 1e-6 threshold (analytic)", flush=True)
+    band_plants(); sys.exit(1 if FAIL else 0)
+
+if mode == "G3":                          # Term A pair, IR convergence in n (A_trace, FFT); dyadic band (A2.2); A-alone is descriptive (A2.3)
+    res = {}; nlist = [32, 64, 128, 256]
+    for n in nlist:
+        kern = X.kernels_3d(n, n); row = {}
+        for W in (2, 4):
+            T = X.PTorus(n, n, W); At, Sig0 = X.A_trace(T, NODES, kern); row[W] = At
+        dkA = -(row[2] - row[4]) / n / (1 / 2 - 1 / 4); res[n] = dict(A2=row[2], A4=row[4], dk_A=dkA)
+        print(f"G3 n = Ny = {n}: A(2) {row[2]:+.10e}  A(4) {row[4]:+.10e}  dk_A (pair, per unit y) {dkA:+.10e}", flush=True)
+    b, rel, ratio = band_dyadic({n: res[n]["dk_A"] for n in nlist})
+    print(f"G3 (DESCRIPTIVE per A2.3; C-line split): dyadic |Delta(128->256)|/|dk| {rel:.3e}, ratio |D(128->256)/D(64->128)| {ratio:.3f} -> {b}", flush=True)
+    band_plants(); dump("G3.json", dict(res=res, band=b, rel=rel, ratio=ratio, failed=FAIL)); sys.exit(1 if FAIL else 0)

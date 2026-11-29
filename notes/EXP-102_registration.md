@@ -255,3 +255,16 @@
   - Placed by impact (the smallest-s sector, n = 2), it fires at 1.8e7x / 2.7e5x / 1.4e6x tol.
   - The control was weak, not the routine. It is the same fixed-placement lesson as EXP-100 (d) amendment 1 and EXP-101 A2.9.
 - **The registered STOP stands.** It goes to the Bridge, with a proposed control-only fix: place the plant at the smallest-s sector and n = 2. That fix is already run as the diagnostic above.
+
+## A4c. Amendment 4c (2026-11-29 ~16:00 IST; Bridge GO; before G0). Plant mechanism; the B0W4 plant record; the A4.3 label.
+- **A4.2' B0W4 plant = FAIL (verbatim):** 21x tol against the registered 1e3x. Cause: a FIXED placement (sector 2, n = 3), where the poles sit at s >= 0.75. It still fired, but below the registered strength, and a narrow miss is a FAIL (control rule 8).
+  - Replacement, labelled POST-RESULT: placement by impact (the smallest-s sector, n = 2). It fires at >= 2.7e5x at every geometry (A42p_plantdiag.out).
+  - It does not touch the target, so A4.2' stands.
+- **A4.3: VERIFIED, labelled post-hoc for the criterion's wording.** The 12% split = "pole-tail numerics (a dropped pole and large-s residues), closed by A4.3 (T0' gap 0.2445 -> 1.4e-7); criterion post-hoc". Predictions (i) and (ii) were committed in A4 before the run.
+- **Plant mechanism, from now on in EXP-102.** Every must-fail plant is (a) placed by impact OR applied in every sector, and (b) PRE-RUN once, at an OFF-GATE configuration, before the registration that uses it, with its firing ratio written here. A plant without a pre-run ratio is not registered.
+- **G0-G4 plants (PRE-RUN, plants_prerun.out):**
+  - **G0a:** Sigma~ x (1 + 1e-6) at EVERY momentum except 0 (it was one momentum, weight about 1/n^3). Pre-run at n = 8: ratio 2.3e5 x the 1e-10 tolerance. Registered threshold 1e3.
+  - **G1:** Tr M x (1 + 1e-5) on the total (it was 1e-6, only 2x its threshold). Ratio 1e3 x the 1e-8 tolerance, analytic. Threshold 1e-6 relative (10x margin).
+  - **G2:** K x (1 + 1e-5) in EVERY sector (it was a fixed sector 1, 1e-6). Pre-run at a dense n = 8 torus: |dA|/|A| = 1.0e-5, i.e. about 1e3 x the 1e-8 tolerance. Threshold 1e2 x (10x margin).
+  - **G3 / G4 / PRIMARY (decision-rule plants):** synthetic sequences through the registered band functions. 1/n -> PROCEED and c ln n -> PARK (dyadic, A2.2); 1/R -> PROCEED and c ln R -> PARK (R2, A3). Pre-run: all four as required. Re-run inside every G3 / G4 call.
+- Order: G0 -> G1 -> G2 -> G3 (A-alone, descriptive) -> G4 under A3 (2 processes, 25% check-in) -> the PRIMARY reading. A PARK or INCONCLUSIVE goes to the Bridge.
