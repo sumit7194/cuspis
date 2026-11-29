@@ -13271,6 +13271,11 @@ WHAT IS OPEN
   - Method: scale by the W6P8 route's full stage mix (`e98_W6P8.out`): (wall − install)/node(1.974) = (11457 − 119)/191 = 59.4 node-units. That mix is t0 at 6.1, 48 production nodes, then the planted, B2b, N1'''c and Woodbury checks.
   - B1 W4 ≈ 291 + 59.4 × 490 ≈ 29,400 s (8.2 h). B1 W2 ≈ 19,050 s (5.3 h). B0 ≈ 1,200 s. KA-route ≈ 200 s.
   - **Total ≈ 49,900 s ≈ 13.9 h single-process. That is over 12 h, so B goes back to the gate (registered rule).**
+  - **Missed items, recorded 2026-11-29 after the run (Bridge ask):**
+    - The probe timed install and ONE g node only, on a lightly loaded box. Every other stage was scaled from that node: route t0 at 6.1 node-units, the `exp100_t0` arms and the checks.
+    - Measured: route t0 at B1 W4 took 6455 s. At the run's own node rate (about 1190 s) that is 5.4 node-units, at or below the 6.1 assumed. So t0 was not untimed in the projection; it was scaled, and the scaling held.
+    - The overrun (11.15 h against about 5 h) came from the node rate itself: 2.4x (W4) to 3x (W2) the probe's, on the shared box (CPU 97% of wall; load 9.7-13.8 on 4 performance + 6 efficiency cores).
+    - For the next probe: time t0 directly, and probe under the fleet load the run will see (or state that it cannot).
 - **Correction:** an earlier in-session projection of about 20 h was not saved with its breakdown, and I cannot reproduce it. This entry's 13.9 h is the figure of record, with the method stated. The conclusion (over 12 h) is the same under both.
 - Grade: **partially verified**. The node and install times are measured; the stage mix is assumed to scale like the node.
 - **Options for the gate (not started):**
@@ -13356,6 +13361,7 @@ Reading Δ_B = [δκ(B1) − δκ(B0)]/δκ(B1), τ = 0.01.
   - Phase 3: 16,883 s against about 7,000. Phase 4: 14,619 s against 6,300. Phase 5: 5,250 s against 4,000.
   - Cause: per-core speed on a shared box. CPU time was 97% of wall; load reached 9.7-13.8 on 10 cores (4 performance + 6 efficiency). Per-core speed, not core share: **partially verified** (the P/E placement itself was not observed).
   - The t0 stages were also not in the probe: route t0 at B1 W4 took 6455 s, and `exp100_t0` B1 W4 took 14,619 s wall.
+    - **[Correction, 2026-11-29]** t0 was in the projection, scaled from the node at 6.1 node-units. Measured: 5.4 at the run's rate. So t0 is not a cause of the overrun; the node rate under load is. See the part-B cost section's missed-items line.
 
 ### Grades
 - Δ_B value and branch: **verified**. All controls PASS; the KA split is bitwise; KAN reproduces the stored value; the plant moves Δ_B to its prediction.
