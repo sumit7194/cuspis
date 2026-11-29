@@ -124,3 +124,39 @@
   - Coding: about 2-4 h (today's measured pace: about 1 h per pilot of similar size).
 - **A1.8 Stop date:** GO + 24 h. Pause at the last checkpoint (never kill) and report. A control FAIL means STOP and ask why it fired.
 - **A1.9 Cannot settle:** everything in section 6, plus the zero-mode exclusion (an IR prescription, shared with the stored c(384)), whose effect is bounded only by the n-checks.
+
+## A2. Amendment 2 (2026-11-29 ~14:55 IST; Neon read of A1, relayed by the Bridge; before any EXP-102 value beyond gate (a)). Fixes 2, 4, 5 and 6.
+- **A2.0 Noted from the read (not changes):**
+  - The torus setting is sound for an IR test.
+  - Zero-mode exclusion is an O(1/n) shift. The thermal (periodic-t) contamination is about W/n^2 per unit y-length; fixing sigma = 0 instead of the true T^3 gap gives O(1/n). So the extrapolation will NOT assume pure 1/n^2.
+  - Expected rates (Neon, UNVERIFIED): the A pair O(1/n); R2 about 1/(n ln^2 n); dyadic increments shrinking about 1.7-2.0 times per doubling.
+- **A2.1 (fix 2) Gate 3 agreement moved.**
+  - The 1e-6 A_local == A_trace agreement is now required UNWINDOWED, on the dense n = 12 torus inside Gate 2 (whole torus as the window), at 1e-8.
+  - At large n, windowed A_local is only checked to approach A_trace like O(1/R) (DESCRIPTIVE: R |A_local(R) - A_trace| reported for R = 4, 8, 16). No 1e-6 test across a window.
+- **A2.2 (fix 4) Bands tightened, with a dyadic-ratio test.** Throughout, Delta(n -> 2n) = dk(2n) - dk(n), with dk = the pair of (A + R2).
+  - **PROCEED:** |Delta(128 -> 256)| / |dk(256)| <= 0.02, AND the dyadic ratio |Delta(128 -> 256) / Delta(64 -> 128)| <= 0.65 (power-law decay, not ln n).
+  - **PARK:** |Delta(128 -> 256)| / |dk(256)| > 0.25, OR a dyadic ratio >= 1 (not shrinking).
+  - **INCONCLUSIVE:** otherwise.
+  - The same rule applies to R2's R-doubling at the largest n (R 8 -> 16 against 4 -> 8).
+  - Absolute increments are reported in dk and in R_D units.
+  - Reading of "0.02": the read's "<= 0.02 in dk units" is taken as a RELATIVE 2%. An absolute 0.02 would exceed the guessed |dk| itself. Stated so the Bridge can correct it.
+- **A2.3 (fix 5) The continuation ambiguity (argued, and tested where cheap).**
+  - **Where it sits.** Gdot = -A Kdot A^T, so the ambiguity is entirely in the 2W x 2W core Kdot. K(a) = (C(z)^-1 + M)^-1 is RATIONAL in z = e^{2 pi i a}.
+  - **The canonical continuation.** (1/n) Sum_k K(e^{2 pi i k/n}) has the closed-form continuation of the pole-tail representation, a finite sum of z_j^n terms. It is bounded for Re n >= 1, so under Carlson's theorem it is the unique continuation with growth below e^{pi |n|}.
+  - **Why the C-line single-factor rule can differ.** K's poles lie ON Re a = 0, the boundary of the strip, where the bare C-rule's derivation is not secured. Argued, not proved.
+  - **dk depends on the SUM, not the split.** S = A + R2 = 1/2 (t0 + T_sad + C[g]) - Y. That is pinned by:
+    - t0 (the canonical pole-tail continuation of the product; integer-n verified to 1.9e-10 at B0W4);
+    - the outer C[g] (production; validated in EXP-079: P3 free scalar, P4' integer n = 2..6, P5 two outer routes);
+    - T_sad and Y.
+    - The gate (a) diagnostic showed that the C-line split ALSO closes to t0 (5.2e-9). So a non-canonical split cannot shift dk, provided A and R2 share one representation, which the A1 design rule enforces.
+  - **Consequences (fixed now):**
+    - (i) **The go/park signal is dk** (the pair of A + R2, A2.2).
+    - (ii) **Gate 3's A-alone convergence is REPRESENTATION-LABELLED and DESCRIPTIVE for go/park.** It is reported in the C-line split, and also in the canonical (pole-tail) split, where the PAIR is cheap enough to run.
+    - (iii) **Independent continuation check (cheap; a 2W x 2W object; must be able to fail):** at B0W2, B0W4 and the n = 12 torus:
+      - the honest integer sums K_n = (1/n) Sum_{k=0}^{n-1} K(k/n) for n = 1..8 must equal the pole-tail closed form at each n, to 1e-12;
+      - the pole-tail form must stay bounded along n = 1 + i tau, tau in [0, 4] (its growth reported against e^{pi |n|});
+      - the difference Kdot_line - Kdot_poles is reported (it is expected to be nonzero off the diagonal, about 12% at B0W4).
+      - If the honest sums do NOT match the pole-tail form, STOP: the canonical continuation is not what we think.
+  - **Neon's Peschel / modular-Hamiltonian alternative:** NOT taken. It needs the lattice Euclidean-time transfer-matrix construction for off-slice points: more code and more conventions to get wrong. And dk depends on the canonical SUM, which is already pinned. Stated so the Bridge can overrule.
+- **A2.4 (fix 6) R2's B1^-1.** CONFIRMED by the A1 text ("the window truncates only dB; Sylvester-exact"): M_beta uses the FULL-torus B1^-1 (FFT), restricted to Omega x Omega, NEVER the inverse of the window-restricted submatrix. Added: a C-node check at the largest n, 48 vs 96 nodes (cpts 12 vs 24). The R2 pair drift must be <= 1e-6 rel; otherwise INCONCLUSIVE (numerics).
+- **A2.5 Unchanged:** the probe first; the identity tolerance 1e-8 (basis as in A1.3); plants in every gate; stop date GO + 24 h; the cannot-settle list.
