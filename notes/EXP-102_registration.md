@@ -1023,3 +1023,31 @@
   - **(c1) FIRED once:** n 12, s 3, k 0, e1 4.5e-10 against 1e-10 (max|lambda| 2.2e3 there). All other c1, c2 and c3 checks passed.
   - The tolerance is NOT changed. A diagnostic is added before the registered run: min|1 + lambda| per sector, so a c1 fire can be traced to eig conditioning (a 1 + lambda near 0, or a large-norm non-normal X) rather than read as a finding. Any c1 fire in the registered run is reported as a FAIL with that diagnostic.
 - **K0 launch check (2026-11-30 05:22 IST):** structural projection 3.09 GiB (W2's measured peak, same dense arrays, plus windowed objects K0 does not build) x (28/32)^5 = 1.58 GiB, so 1.90 GiB with 20%. The 3-point fit comes from the run's own n = 16 / 20 / 24 sizes, which are checked before n = 28. Free 7.65 GiB, leaving 5.75 GiB >= 4: launch. Load 6.6, 1 process, nice 10, 1 BLAS thread.
+
+### Record: K0 spectrum census, n = 16 / 20 / 24 / 28 W2 (G4_K0_a.out, G4_K0_b.out, G4_K0.json; finished 2026-11-30 05:29 IST). GROWTH RULE: PROCEED to K1 (needs the Bridge GO)
+- **Closure count:**
+  - max_k m(1e-10) is FLAT in n: 10 / 11 / 9 / 11 (s 0.25), 10 / 10 / 12 / 10 (s 1), 11 / 11 / 12 / 12 (s 2), 10 / 10 / 11 / 11 (s 3).
+  - Fitted slopes 0.04 / 0.11 / 0.19 / 0.20, far below the 1.8 stop line. m / N falls from about 0.04 (n 16) to 0.014 (n 28).
+  - m(1e-6) = 6 and m(1e-8) = 8 at every n and s (one 6 at n 16 / s 0.25).
+  - Sum_k m(1e-10) grows about linearly in n (112 -> 203 at s 0.25), i.e. about 10 per sector times Ny sectors.
+  - **Reading:** the spectrum of X_k is CUT-LOCALISED. About 12 dominant eigenvalues per sector plus the exact Tr X^2 closure reach 1e-10 of |F|, independent of n over 16-28.
+  - Caveat: m counts the eigenvalues the closure needs. Arnoldi needs more steps than m to converge them; K1 measures that.
+- **Controls:**
+  - (c2) PASS everywhere (max 1.0e-14). (c3) PASS in every sector (none n.a.).
+  - **(c1) FAILED as registered at s = 3 ONLY:** 22 sectors over n = 16 / 20 / 24 / 28 (3 / 8 / 12 / 18... see the .out lists), e1 up to 5.1e-10 against 1e-10. Every fire has min|1 + lambda| about 4-6e-7. Over s, min|1 + lambda| falls about e^{-2 pi s}: 5e-2 at s 1, 2e-4 at s 2, 4e-7 at s 3. A near-null direction of 1 + X that does not cross (det sign stays +, neg 0 everywhere).
+  - **Why c1 fired (exp102_g4_K0_c1diag.py; exact log|det| of the same float64 matrix, python-flint acb_mat at 300 bits; n 16, s 3, k 0 / 1 / 3):**
+    - slogdet matches exact to <= 9e-12 abs; the EIG SUM is off by 7.8e-10 / 3.6e-9 / 2.5e-9 abs.
+    - So the check fired on eig's accuracy for this non-normal X near lambda = -1, not on the closure or the matrix. Verified at 3 sectors.
+    - The u ||X|| / min|1 + lambda| estimate (2-4e-6) is a loose upper bound, not a prediction.
+    - (The diagnostic ran without the 1-thread BLAS env, 7 s; recorded.)
+  - **Consequence for K:**
+    - The Krylov eigenvalues will carry the same kind of error on the near -1 factor. Its C-weight at s = 3 is pi/cosh^2(3 pi) = 8e-8, so about 3e-16 on C[g]: negligible against G4's 2e-4.
+    - But (k2) must compare Krylov against SLOGDET, not against an eig sum. If K needs better, refine the near -1 eigenvalue by inverse iteration on 1 + X (an option, not registered).
+- **RAM:** RSS 0.15 / 0.42 / 1.04 / 1.73 GiB.
+  - My launch-check projection for n = 28 (1.90, scaled from W2's arrays) was WRONG in its base: K0 at n = 24 already used 1.04, more than W2-scaled (0.73).
+  - The registered re-check after n = 24 caught it: max(fit 2.14, structural 2.25) + 20% = 2.70, with 7.67 free -> launched. The rule worked as meant; the measured 1.73 sits under it.
+- **n = 32 (descriptive, Bridge):**
+  - Projection max(4-point fit 3.38, n^5 from n = 28 3.37) + 20% = 4.06 GiB, so it needs free >= 8.06 GiB. Free now 7.67: NOT launched.
+  - Waiting launcher scripts/run_g4_K0_n32_wait.sh (300 s re-check; launches only after TWO consecutive passing checks, so a sister's memory-wait launcher that fired first shows up in the second reading; no kill, no timeout).
+  - The n = 32 2-sigma bands for m(1e-10) from the 16-28 fit: [7, 15] / [8, 15] / [11, 13] / [10, 12] at s 0.25 / 1 / 2 / 3. Outside -> report before K1.
+  - Note: at eps 1e-6 / 1e-8 the bands have zero width (integer m, zero residual). The registered contradiction rule is on m(1e-10) only.

@@ -1,0 +1,36 @@
+n 28 N  784 s 0.25: F -3.460495e+00; max_k m(1e-6/1e-8/1e-10) 6/8/11 (m/N 0.014); sum_k m(1e-10) 203; max|lam| 5.19e-01; neg 0; max e1 5.9e-13 (min|1+lam| 5.5e-01) e2 3.6e-15; c3 28 pass / 0 fail / 0 n.a. (44 s, RSS 1.73 GiB)
+n 28 N  784 s 1.00: F -1.782151e+02; max_k m(1e-6/1e-8/1e-10) 6/8/10 (m/N 0.013); sum_k m(1e-10) 216; max|lam| 7.82e+00; neg 0; max e1 7.0e-13 (min|1+lam| 4.5e-02) e2 1.0e-14; c3 28 pass / 0 fail / 0 n.a. (88 s, RSS 1.73 GiB)
+n 28 N  784 s 2.00: F -1.352418e+04; max_k m(1e-6/1e-8/1e-10) 6/8/12 (m/N 0.015); sum_k m(1e-10) 255; max|lam| 3.21e+02; neg 0; max e1 3.6e-12 (min|1+lam| 1.7e-04) e2 8.4e-15; c3 28 pass / 0 fail / 0 n.a. (132 s, RSS 1.73 GiB)
+n 28 N  784 s 3.00: F -6.942906e+04; max_k m(1e-6/1e-8/1e-10) 6/8/11 (m/N 0.014); sum_k m(1e-10) 239; max|lam| 2.51e+03; neg 0; max e1 5.1e-10 (min|1+lam| 3.7e-07) e2 8.2e-15; c3 28 pass / 0 fail / 0 n.a. (175 s, RSS 1.73 GiB)
+CONTROL FAILS:
+   n 28 s 3.0 k 2 c1: e1 1.2e-10 e2a 2.0e-15 e2b 3.5e-15 E 8.6e-05 T 3.4e-03
+   n 28 s 3.0 k 3 c1: e1 3.2e-10 e2a 1.9e-15 e2b 3.6e-15 E 4.7e-05 T 2.2e-03
+   n 28 s 3.0 k 4 c1: e1 5.1e-10 e2a 2.9e-15 e2b 6.1e-15 E 2.5e-05 T 1.5e-03
+   n 28 s 3.0 k 5 c1: e1 1.1e-10 e2a 3.1e-16 e2b 1.5e-15 E 2.3e-04 T 5.0e-03
+   n 28 s 3.0 k 6 c1: e1 2.0e-10 e2a 3.0e-15 e2b 6.0e-15 E 3.1e-04 T 6.7e-03
+   n 28 s 3.0 k 7 c1: e1 1.1e-10 e2a 2.4e-15 e2b 4.3e-15 E 1.7e-04 T 4.5e-03
+   n 28 s 3.0 k 8 c1: e1 1.0e-10 e2a 1.1e-16 e2b 2.3e-16 E 9.7e-05 T 3.1e-03
+   n 28 s 3.0 k 9 c1: e1 1.4e-10 e2a 5.2e-16 e2b 1.1e-15 E 5.8e-05 T 2.2e-03
+   n 28 s 3.0 k 10 c1: e1 1.6e-10 e2a 1.9e-15 e2b 3.7e-15 E 3.6e-05 T 1.6e-03
+   n 28 s 3.0 k 14 c1: e1 2.7e-10 e2a 1.9e-16 e2b 7.0e-21 E 3.9e-06 T 4.6e-04
+   n 28 s 3.0 k 16 c1: e1 1.5e-10 e2a 3.6e-16 e2b 2.9e-16 E 1.2e-05 T 8.4e-04
+   n 28 s 3.0 k 17 c1: e1 1.2e-10 e2a 2.0e-15 e2b 3.8e-15 E 2.2e-05 T 1.2e-03
+   n 28 s 3.0 k 18 c1: e1 2.5e-10 e2a 8.9e-16 e2b 2.0e-15 E 3.6e-05 T 1.6e-03
+   n 28 s 3.0 k 19 c1: e1 2.5e-10 e2a 1.3e-15 e2b 2.6e-15 E 5.8e-05 T 2.2e-03
+   n 28 s 3.0 k 20 c1: e1 2.3e-10 e2a 2.3e-15 e2b 4.8e-15 E 9.7e-05 T 3.1e-03
+   n 28 s 3.0 k 23 c1: e1 3.4e-10 e2a 3.1e-16 e2b 6.4e-16 E 2.3e-04 T 5.0e-03
+   n 28 s 3.0 k 24 c1: e1 2.3e-10 e2a 3.1e-15 e2b 6.4e-15 E 2.5e-05 T 1.5e-03
+   n 28 s 3.0 k 26 c1: e1 3.0e-10 e2a 1.7e-15 e2b 3.3e-15 E 8.6e-05 T 3.4e-03
+FIT s 0.25 eps 1e-06: n [16, 20, 24, 28] max_k m [6, 6, 6, 6] slope 0.00; n32 predicted 6, 2-sigma [6, 6]
+FIT s 0.25 eps 1e-08: n [16, 20, 24, 28] max_k m [6, 8, 8, 8] slope 0.49; n32 predicted 9, 2-sigma [7, 12]
+FIT s 0.25 eps 1e-10: n [16, 20, 24, 28] max_k m [10, 11, 9, 11] slope 0.04; n32 predicted 10, 2-sigma [7, 15]  <- STOP RULE clear
+FIT s 1.00 eps 1e-06: n [16, 20, 24, 28] max_k m [6, 6, 6, 6] slope 0.00; n32 predicted 6, 2-sigma [6, 6]
+FIT s 1.00 eps 1e-08: n [16, 20, 24, 28] max_k m [8, 8, 8, 8] slope 0.00; n32 predicted 8, 2-sigma [8, 8]
+FIT s 1.00 eps 1e-10: n [16, 20, 24, 28] max_k m [10, 10, 12, 10] slope 0.11; n32 predicted 11, 2-sigma [8, 15]  <- STOP RULE clear
+FIT s 2.00 eps 1e-06: n [16, 20, 24, 28] max_k m [6, 6, 6, 6] slope 0.00; n32 predicted 6, 2-sigma [6, 6]
+FIT s 2.00 eps 1e-08: n [16, 20, 24, 28] max_k m [8, 8, 8, 8] slope 0.00; n32 predicted 8, 2-sigma [8, 8]
+FIT s 2.00 eps 1e-10: n [16, 20, 24, 28] max_k m [11, 11, 12, 12] slope 0.19; n32 predicted 12, 2-sigma [11, 13]  <- STOP RULE clear
+FIT s 3.00 eps 1e-06: n [16, 20, 24, 28] max_k m [6, 6, 6, 6] slope 0.00; n32 predicted 6, 2-sigma [6, 6]
+FIT s 3.00 eps 1e-08: n [16, 20, 24, 28] max_k m [8, 8, 8, 8] slope 0.00; n32 predicted 8, 2-sigma [8, 8]
+FIT s 3.00 eps 1e-10: n [16, 20, 24, 28] max_k m [10, 10, 11, 11] slope 0.20; n32 predicted 11, 2-sigma [10, 12]  <- STOP RULE clear
+GROWTH RULE (slope of max_k m(1e-10) >= 1.8 at any s -> STOP): PROCEED to K1 (needs the Bridge GO)
