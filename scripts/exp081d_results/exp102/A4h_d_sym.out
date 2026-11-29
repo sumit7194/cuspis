@@ -1,0 +1,17 @@
+antisymmetric parts: max|CdB - CdB^T|/max|CdB| 9.77e-01;  max|Q - Q^T|/max|Q| 1.60e-09;  max|Im CdB_sym|/max|CdB| 3.12e-13
+  sector  0: max|E_sym|/max|2Qdot| 1.62e-05  argmax site pair 76,75 (x 9,9 t 4,3); entries > 0.1 max: 12
+  sector  1: max|E_sym|/max|2Qdot| 7.55e-06  argmax site pair 76,75 (x 9,9 t 4,3); entries > 0.1 max: 16
+  sector  2: max|E_sym|/max|2Qdot| 2.60e-06  argmax site pair 76,75 (x 9,9 t 4,3); entries > 0.1 max: 8
+  sector  3: max|E_sym|/max|2Qdot| 6.97e-06  argmax site pair 76,75 (x 9,9 t 4,3); entries > 0.1 max: 8
+  sector  4: max|E_sym|/max|2Qdot| 1.13e-05  argmax site pair 76,75 (x 9,9 t 4,3); entries > 0.1 max: 4
+  sector  5: max|E_sym|/max|2Qdot| 1.79e-05  argmax site pair 76,83 (x 9,10 t 4,3); entries > 0.1 max: 8
+  sector  6: max|E_sym|/max|2Qdot| 5.50e-06  argmax site pair 84,75 (x 10,9 t 4,3); entries > 0.1 max: 12
+  sector  7: max|E_sym|/max|2Qdot| 1.21e-05  argmax site pair 76,83 (x 9,10 t 4,3); entries > 0.1 max: 8
+  sector  8: max|E_sym|/max|2Qdot| 1.30e-05  argmax site pair 76,83 (x 9,10 t 4,3); entries > 0.1 max: 8
+  sector  9: max|E_sym|/max|2Qdot| 1.21e-05  argmax site pair 76,83 (x 9,10 t 4,3); entries > 0.1 max: 8
+  sector 10: max|E_sym|/max|2Qdot| 5.50e-06  argmax site pair 84,75 (x 10,9 t 4,3); entries > 0.1 max: 12
+  sector 11: max|E_sym|/max|2Qdot| 1.79e-05  argmax site pair 76,83 (x 9,10 t 4,3); entries > 0.1 max: 8
+  sector 12: max|E_sym|/max|2Qdot| 1.13e-05  argmax site pair 76,75 (x 9,9 t 4,3); entries > 0.1 max: 4
+  sector 13: max|E_sym|/max|2Qdot| 6.97e-06  argmax site pair 76,75 (x 9,9 t 4,3); entries > 0.1 max: 8
+  sector 14: max|E_sym|/max|2Qdot| 2.60e-06  argmax site pair 76,75 (x 9,9 t 4,3); entries > 0.1 max: 8
+  sector 15: max|E_sym|/max|2Qdot| 7.55e-06  argmax site pair 76,75 (x 9,9 t 4,3); entries > 0.1 max: 16

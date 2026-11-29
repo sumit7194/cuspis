@@ -502,3 +502,21 @@
   - So the construction is exactly reflection-symmetric. The 6-10e-9 asymmetry is input rounding (about 2e-16) amplified by about 4e7: the conditioning of Tr M at s = 7, W4. **Cause of the (b1) fire: numerics (input conditioning).** Graded verified, by the symmetrised control.
   - That conditioning moves the panel by <= 1e-9 abs (above), so it cannot carry 8e-5.
 - **Status:** the [6, 9] panel is exact to 1e-9; the gap is not float64. Next: (d0), then (d).
+- **Bridge note (2026-11-29 ~20:55):** the binary reflection rule, as the Bridge wrote it, was incomplete; input asymmetry was a third cause. The symmetrised-input control settles the (b1) fire as conditioning (VERIFIED). (d0) runs to the end as registered, with no reading of its first line; then (d); both are reported together.
+
+### Record: A4h(d0) + (d) (2026-11-29 ~21:40; A4h_d0.out, A4h_d.out, A4h_d_sym.out)
+- **(d0) the target's convergence:**
+  - (i) the 48-node control reproduces the stored rhs exactly (rel 0). PASS.
+  - (ii) the extended line at cpts 12 moves rhs by -6.9e-8. The tail beyond 6 is only [6, 9] = -6.9e-8; the rest is <= 4e-16.
+  - (iii) cpts 24 moves rhs by -1.53e-6 against (i), from the [1.5, 3] and [3, 6] panels.
+  - **Both predictions FAIL:** (d0-A) the target moves about 8e-5 toward closing: it moves 1.5e-6, AWAY (G1 e 5.50e-6 -> 5.60e-6). (d0-B) converged to <= 1e-9 rel: the cpts drift is 1.0e-7 rel.
+  - In every line, T0'_line and rhs move by exactly opposite amounts (+-1.530e-6), so t0 - T0'_line - rhs = +1.118e-5 is line-independent. That number is recorded and NOT read (Bridge ruling).
+- **(d) run 1, verbatim:** max|E|/max|2 Qdot| = 0.91-0.96 in every sector, with the argmax at the cut-link entry (84, 83) = (x 10, t 4 / 3). Tr(Ainv E) total -8.001e-5 on Q120 and -8.147e-5 on Q240. The plant PASSES (sector 0: 6.166e-7 as predicted, 0 elsewhere). C[dB] traces back to the G1 run-4 C[Tr M] to 3.3e-14. PASS.
+  - The normalisation control 2 Sum Tr(Ainv Qdot) (Woodbury, sector-conv) == stored (installed G, real-space) gives 3.2e-10 against the 1e-10 tolerance: **FAIL verbatim.** Cause: two implementations of G (exp081c installed exact vs plain Woodbury), which differ at about 1e-12 per entry. It is 1e5 below the effect read here.
+- **Why run 1 fired at 0.9 (MY SCRIPT ERROR; the two-sided C-line was not respected):** the registered C[dB] is the two-sided line Int_R (pi/2)/cosh^2 dB(1/2 + is) ds = Int_0^inf pi/cosh^2 1/2 [dB(1/2 + is) + dB(1/2 - is)], and dB(1/2 - is) = dB(1/2 + is)^T. exp102_a4h_d.py accumulated dB(1/2 + is) alone, which is exact for traces and not for matrices.
+  - Check: max|CdB - CdB^T|/max|CdB| = 0.98 (the twist's antisymmetric part on the cut links), against max|Qdot - Qdot^T|/max = 1.6e-9.
+  - Corrected by post-processing the saved CdB: C[dB]_sym = 1/2 (CdB + CdB^T). No new inner call.
+- **(d) corrected, E_sym = C[dB]_sym + 2 Qdot (Q120):** max|E|/max|2 Qdot| = 2.6e-6 ... 1.8e-5 per sector. **Prediction (ii) (matrix disagreement about 5e-6) HOLDS; (i) (amplification, ||E|| at rounding) FAILS.**
+  - **Pattern:** E is concentrated on the (l, u) entries of the two MIDDLE cut links, x = 9 and 10 (sector 0: 16.2e-6; cross entries 0.4e-6). It is about 0 on the edge links x = 8 and 11. Off the cut-site block it is <= 1.7e-6, which is the size of Qdot's own cpts 12 -> 24 matrix drift (1.9e-6).
+  - Grade: the matrix-level disagreement is VERIFIED at the stated quadrature (cpts 12 on both sides). Its cause is NOT decided.
+  - Untested on the C[dB] side: G1 / (d) used cpts 12 only, and C[dB] has never been doubled. The Tr M integrand spans 1 ... 1e18 on the line, and Qdot alone drifts 1.5e-6 (trace) / 1.9e-6 (matrix) under doubling.
