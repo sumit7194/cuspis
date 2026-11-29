@@ -448,3 +448,15 @@
   - If ||E|| / ||Qdot|| is about 5e-6, the matrices themselves disagree, and E's sector and entry pattern localises the error.
   - Cost: one C-line pass storing the weighted dB sum, about 1 h single process.
 - **Order (1 process under the reserve):** (b) and (c) first (minutes), then (a): the reformulation control, then the HP probe, then the panel.
+- **A4h(c) plant amended before any (c) code runs:** "drop the largest-s pole" was a FIXED placement, and at n = 2 that pole has the SMALLEST impact (f_j R_j ~ e^{-2 pi s_j}), which is the same mistake as the four earlier plant misfires. Replaced by placement by impact: drop, in one sector, the pole with the largest |f_j(n = 2)| x max|Rfull_j|. Its predicted impact and its ratio to the unplanted error are printed before the comparison.
+
+### Record: A4h (b) + (c) (A4h_bc.out/.json; 2026-11-29 ~19:55). (b1) FAILED at B0W4 s = 7 -> the registered STOP; reported
+- **(b1) reflection** |Tr M(1/2 - is) - Tr M(1/2 + is)|/|Tr M| (tolerance 1e-9):
+  - B0W4: 4.4e-13 (s = 2), 7.7e-10 (s = 4), **6.1e-9 (s = 7): FAIL** against 1e-9;
+  - B0W2: 1.4e-15 / 4.5e-15 / 3.1e-15.
+- **(b2) reality:** <= 1.2e-17 everywhere. PASS.
+- **(c) integer n:** inner(n, q/n) == the honest Hadamard sums at n = 2 (q 1) and n = 3 (q 1, 2), every sector, at B0W4 and B0W2. Both inner npt 40 and inner_path give <= 2.2e-15. PASS. The by-impact plant (sector 0, pole s 0.43 / 0.41 dropped) fires at 1.4e-3 / 2.2e-3, against an unplanted 2e-15.
+- **Why (b1) fired (descriptive; not yet decided):** at W4 the asymmetry grows with s, about 10x per unit of s between 2 and 4 and slower after. At W2 it sits at rounding. That is the signature of float64 error growing with the W4 magnitudes (Tr M about 5.5e16 at s = 7), and also of a W4-only construction asymmetry.
+  - Size: 6e-9 rel at s = 7 is about 1e4 below the about 1e-4 rel per node that the 8e-5 gap would need at s about 6-7 (argued), so it cannot by itself carry the gap.
+  - The integer-n construction (c) is exact at W4.
+  - The A4h(a) HP code decides between float64 noise and a construction defect. It is the GO'd (a) test, extended to beta = 1/2 - 7i as a DIAGNOSTIC of this fire.
