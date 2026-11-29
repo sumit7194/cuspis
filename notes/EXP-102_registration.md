@@ -345,3 +345,21 @@
 - **Ruled out:** quadrature (the converged path; convergence table <= 1e-9); truncation (tail 1e-49); pole residues and s_cut (G1 diag arms a, b, c); the target (Qdot is an exact-G line integral; t0 - T0'_line == 2 Tr(B1^-1 Qdot) to 5.2e-9, so t0^inter is consistent).
 - **Status (as registered): Fable's sum rule C[Tr M_beta] = -t0^inter is IN QUESTION at W = 4.** It holds to 8.7e-10 at W = 2. Per the Bridge, STOP and report. G4 is NOT launched. The R2 = Term B + 1/2 C[g] route rests on this rule and is suspended.
 - **The one untested inner() component that could carry a W-dependent difference (not run):** the "anchored second-factor tails". inner() adds 4 f (Rp o G^(beta - is_j) - Rm o G^(beta + is_j)), and its comment says "first-factor + anchored second-factor tails (equal): 2 x 2". If the second-factor tail set equals the first-factor set only under a symmetry that holds at W = 2 but not exactly at W = 4, then inner()'s B^(beta) is off at W = 4. That would bear on production g as well.
+
+## A4f. Amendment 4f (2026-11-29 ~17:55 IST; Bridge GO; before running): the tail-shortcut test, and the residual-pole confound
+- **Record (verbatim): G1 run 3 = FAIL** (14.548157508 vs 14.548237455, e 5.5e-6). Sum rule: holds at W2 (8.7e-10), fails at W4 (5.5e-6), with quadrature, truncation, residues/s_cut (under the OLD inner) and the target ruled out. The R2 = Term B + 1/2 C[g] route is SUSPENDED.
+- **(a) The anchored second-factor tail kernel (derivation).**
+  - Poisson (EXP-079 engine): (1/n) Sum_{k=0}^{n-1} f(k/n) = Int_0^1 f + Sum_{Im a_p < 0} (-2 pi i) Res[f/(e^{2 pi i n a} - 1)] + Sum_{Im a_p > 0} (2 pi i) Res[f/(e^{-2 pi i n a} - 1)].
+  - For f(a) = 2 G^(a) o G^(beta - a) with beta = q/n (ANCHORED), the first-factor poles are a = +- i s_j, with residues R_j^+-. Together they give 2 pi i x 2 [R^+ o G^(beta - is) - R^- o G^(beta + is)] / (e^{2 pi n s} - 1).
+  - The second-factor poles are a = beta -+ i s_j, where G^(beta - a) has residue -R_j^+- in a. The kernel is e^{2 pi i n (q/n - is)} = e^{2 pi n s}, using e^{2 pi i q} = 1, so it equals 1/(e^{2 pi n s} - 1) again. They give 2 pi i x 2 [G^(beta - is) o R^+ - G^(beta + is) o R^-] / (e^{2 pi n s} - 1).
+  - Because the Hadamard product o is commutative, the two sums are IDENTICAL for any geometry. So inner()'s "2 x 2" is exact by construction, under anchoring.
+- **(c) The symmetry.** It is NOT a geometric mirror. It is the relabelling a -> beta - a (k -> q - k), under which F(beta - a) = F(a), together with the commutativity of o.
+- **Predictions (written now):**
+  - (b) The explicit second-factor tails == the 2 x 2 shortcut to rounding (<= 1e-13 rel) at BOTH W2 and W4, at s = 2, 4, 6.5, 8. So the shortcut is NOT the culprit.
+  - (c) F(beta - a) == F(a) to rounding at W2 and W4 (a test that is nearly a tautology, recorded as such).
+- **(d) Plant:** one second-factor residue x (1 + 1e-6). The comparison must see it (> 1e3 x the observed rounding).
+- **A4f.2 (the residual confound, added):** G1 run 3 used plain slices with the ORIGINAL pole list. At B0W4 that list misses one pole in sector 6 and carries inaccurate large-s residues (A4.3).
+  - The earlier "residues/s_cut ruled out" arms (G1diag a, b, c) ran with the OLD straight-segment inner, whose own error (about 6e-5 abs) masks a 1e-5 effect.
+  - So: G1 run 4 at B0W4 = inner_path (as in run 3) WITH the A4.3-fixed pole list (relaxed filter) and refined residues (r = 1e-3, M = 64). Tol 1e-8. Plant as in run 3.
+  - Prediction (a guess): if the missing pole or the residues carry the 5.5e-6, run 4 PASSES. Otherwise the sum rule itself is in question.
+- **(4) For the non-author read:** Fable's sum-rule derivation and the Term A/B rewrite are NOT in the repo as derivations. They reached Cuspis as Bridge relays, and the repo records only the formulas, in notes/EXP-102_registration.md A1.2 (8cf5f43) and A2.3 (792e389). The source text sits in the Bridge's Fable / Neon threads.
