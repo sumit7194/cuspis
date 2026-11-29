@@ -284,3 +284,20 @@
   - Every C-line object that contains Tr M (G1, R2), and Kdot (Term A, currently panels to 9), needs an extended line with a tail-convergence check.
   - Production C[g] (log det) is not affected by this: its integrand decays fast (EXP-081 impact rule).
 - **The registered STOP stands.** It goes to the Bridge.
+
+## A4d. Amendment 4d (2026-11-29 ~16:45 IST; Bridge GO; before any rerun). An extended C-line with a tail rule.
+- **Record:** G1 run 1 at B0W4 = FAIL verbatim (C[Tr M] 14.403530811 vs 14.548237455). Cause: C-line truncation at s = 6 (the sum rule holds to the tail; G1_tail.out). The G1 run-1 plant result is MEANINGLESS: it measured |plant - target|, so it inherited the base error.
+- **(1) Extended C-line** for every object that contains Tr M, and for the other C-line objects in G2 / G3:
+  - Tr M_beta: G1 C[Tr M]; G4 R2 = 1/2 C[g - Tr M];
+  - Kdot = 1/2 C[K(a) + K(-a)]: G2 A_trace and A_local; G3 A_trace;
+  - Qdot = C[Delta^(a) o Delta^(-a)]: G2 Term B.
+  - (G0 has no C-line object. The production C[g] is not used by any gate.)
+  - Initial panels 0-0.5-1.5-3-6-9-12-16-20-24-28 at cpts 12 (120 nodes). Extend in steps of 4 in s if needed.
+- **(2) Tail rule (per quantity):**
+  - (a) Extend until the LAST panel's contribution is <= 1e-9 relative to the quantity's total (max-abs entry for matrices).
+  - (b) Report a remainder bound beyond s_max from the decay ratio r = |last| / |previous panel|: bound = |last| r / (1 - r). It is an error bar ONLY, never added as a correction.
+  - (c) The G4 PROCEED / PARK decision requires that bound on dk < 2e-4 relative (1% of the 2% band).
+  - The per-quantity s_max and remainder are written in every result.
+- **(3) G1 plant comparator fixed** to |plant - unplanted| / |unplanted|, with Tr M x (1 + 1e-5) on the total. PRE-RUN ratio (analytic, since it is a post-multiplication): 1e-5 against the 1e-8 tolerance, 1e3x. Threshold 1e-6 (10x margin).
+- **(4) Order:** G1 rerun (W2, W4) -> G2 -> G3 -> G4 (node count from the extended line; re-probed, and the projected wall reported before launch). Any FAIL: STOP.
+- **G4 processes:** start with 2 (A3). Go to 3 only if the 1-minute load stays < 8 for 10 minutes, and tell the Bridge when it happens. 4 needs the Bridge's word. 25% check-in.
