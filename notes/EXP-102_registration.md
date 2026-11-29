@@ -268,3 +268,19 @@
   - **G2:** K x (1 + 1e-5) in EVERY sector (it was a fixed sector 1, 1e-6). Pre-run at a dense n = 8 torus: |dA|/|A| = 1.0e-5, i.e. about 1e3 x the 1e-8 tolerance. Threshold 1e2 x (10x margin).
   - **G3 / G4 / PRIMARY (decision-rule plants):** synthetic sequences through the registered band functions. 1/n -> PROCEED and c ln n -> PARK (dyadic, A2.2); 1/R -> PROCEED and c ln R -> PARK (R2, A3). Pre-run: all four as required. Re-run inside every G3 / G4 call.
 - Order: G0 -> G1 -> G2 -> G3 (A-alone, descriptive) -> G4 under A3 (2 processes, 25% check-in) -> the PRIMARY reading. A PARK or INCONCLUSIVE goes to the Bridge.
+
+### Record: G0 PASS; G1 FAILED at B0W4 -> STOP (2026-11-29 ~16:30)
+- **G0 (G0.out): PASS.**
+  - Neon's delta(1/g_c) == the stored c formula c_of_n at n = 16, 24, 32 (to <= 2e-15 rel), which fixes the N-convention: Neon's Sigma = 4 B^-1 G is ours.
+  - On the n = 12 torus, Lambda is uniform (4.9e-15) and equals the FFT-kernel Sigma~1(0)/4; c_A is uniform and == c_of_n(12); (1/2 T_sad - Y_A)/Sum d == -2 Sum B1^-1 G1, bitwise.
+  - The plant fires at 2.2e5x.
+- **G1 (G1_run1.out): B0W2 PASS (C[Tr M] = 2.712452948 against 2.712452946, e 8.7e-10); B0W4 FAIL** (14.403530811 against 14.548237455, e 9.9e-3).
+  - My own flaw: the G1 plant check measured |plant - target|, so at B0W4 it inherited the 1% base error and "passed". That is meaningless. It must measure |plant - unplanted|.
+- **Why B0W4 fired (descriptive; G1diag_*.out, G1_tail.out):**
+  - **NOT pole numerics.** Production install at s_cut 3 gives 14.403530273, and the A4.3-fixed plain slices (fixed filter, refined residues) give 14.403530812. Both are the same as run 1.
+  - **C-LINE TRUNCATION at s_max = 6.** The per-panel C[Tr M] at B0W4 is 2.195 / 5.476 / 4.118 / 2.614 for s in [0, 0.5] / [0.5, 1.5] / [1.5, 3] / [3, 6]. The panel [6, 9] adds +0.1446, giving 14.548174228 against the target 14.548237455 (4.3e-6), and the tail is still decaying slowly (about e^{-s} per unit s).
+  - Tr M(1/2 + is) grows nearly as fast as pi/cosh^2 decays. The production 48 nodes (to s = 6) were built for g = log det, which grows slowly. So Fable's sum rule HOLDS (to the tail), and the 1% was the truncation.
+- **CONSEQUENCE, before G4:** R2 = 1/2 C[g - Tr M] contains -Tr M, so as registered (48 / 96 nodes to s = 6) G4 would carry a percent-level truncation error at W = 4.
+  - Every C-line object that contains Tr M (G1, R2), and Kdot (Term A, currently panels to 9), needs an extended line with a tail-convergence check.
+  - Production C[g] (log det) is not affected by this: its integrand decays fast (EXP-081 impact rule).
+- **The registered STOP stands.** It goes to the Bridge.

@@ -1,0 +1,9 @@
+G0a n = 16: Neon delta(1/g_c) == stored c formula c_of_n (1e-10 rel)                       PASS  -0.06440978247464221 vs -0.06440978247464221
+G0a n = 24: Neon delta(1/g_c) == stored c formula c_of_n (1e-10 rel)                       PASS  -0.07776473875391156 vs -0.07776473875391102
+G0a n = 32: Neon delta(1/g_c) == stored c formula c_of_n (1e-10 rel)                       PASS  -0.08552909565634875 vs -0.08552909565634895
+G0a plant: Sigma~ x (1 + 1e-6) at every momentum moves delta(1/g_c) by > 1e3 x the 1e-10 tolerance PASS  ratio 2.2e+05
+G0b: Lambda uniform on the torus (1e-10 rel spread)                                        PASS  4.9e-15
+G0b: Lambda == kernel Sigma~1(0)/4 (FFT path; 1e-10 rel)                                   PASS  np.float64(1.9039494696891113) vs 1.9039494696891128
+G0b: c_A uniform (1e-10 rel spread)                                                        PASS  2.2e-15
+G0b: c_A(n = 12 torus) == c_of_n(12) (1e-10 rel)                                           PASS  np.float64(-0.0532253124455235) vs -0.0532253124455222
+G0b: (1/2 T_sad - Y_A) / Sum_3D d == -2 Sum_r B1^-1 G1 (1e-10 rel)                         PASS  np.float64(-3.8078989393782225) vs np.float64(-3.8078989393782225)

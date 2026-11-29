@@ -1,0 +1,5 @@
+panel [0.0, 0.5]: C[Tr M] part +2.194671e+00; cumulative +2.194671336 (target 14.548237455)
+panel [0.5, 1.5]: C[Tr M] part +5.476419e+00; cumulative +7.671090157 (target 14.548237455)
+panel [1.5, 3.0]: C[Tr M] part +4.118156e+00; cumulative +11.789245960 (target 14.548237455)
+panel [3.0, 6.0]: C[Tr M] part +2.614285e+00; cumulative +14.403530811 (target 14.548237455)
+panel [6.0, 9.0]: C[Tr M] part +1.446434e-01; cumulative +14.548174228 (target 14.548237455)
