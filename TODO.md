@@ -785,3 +785,5 @@ Everything is committed and pushed. Nothing is running. Where things stand:
 - [ ] Bridge add-on (DESCRIPTIVE, registration unchanged): bulk-c-corrected Delta (both stored c ends) + Sum sigma-dot per geometry -> scripts/exp100_d_desc.py (KA vs stored 085c bulk R_corr(1) PASS); run after run_100d READ, report beside the primary.
 - [x] EXP-100 (d) LANDED 12:34 (run 2): PARTLY EXPLAINS + OVERSHOOT (Delta_corr -0.0504, rho -0.138); dY_A/dk = 0.97/1.03; bulk-c residual -0.04 (rho +0.13/+0.20); c_A +30%, pair(Sigma sigdot) +27%. Report entry written.
 - [ ] Bridge 2026-11-29 ~12:40: (d) accepted. After purity + line 2 land, send (no runs): (a) cost of T(4) counterterm-only GEOM at k=1 + can/cannot; (b) first-pass wall-free rebuild cost + first kill pilot; (c) my view: rebuild / park / one more cheap test. Package goes to Sumit.
+- [x] Write-up notes/WRITEUP_EXP100_walled_box.md + STATUS pointer (0b2898e). (a) T(4) GEOM: NOT run (Bridge).
+- [ ] WAITING: outside view (Neon) on P2 value + checklist 1-3; then the Bridge takes park-vs-P2 to Sumit. Nothing starts on P1/P2; registering them is allowed (offered).
