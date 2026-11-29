@@ -793,3 +793,5 @@ Everything is committed and pushed. Nothing is running. Where things stand:
 - [ ] Offered: EXP-101 section in the write-up + STATUS "PARKED pending Sumit". Awaiting the Bridge.
 - [x] 2026-11-29: Sumit chose to CONTINUE (not park). Write-up addendum + STATUS line (b44c240). EXP-102 full-sum registration DRAFT (7c571a9), not run.
 - [ ] WAITING: Neon + Fable answers (one-off, Sumit-authorised Fable) on dk finiteness / cancellation / IR-convergent rewrite -> amend EXP-102 -> Neon read -> GO. Don't build t0/C[g] before the answers.
+- [x] EXP-102 gate (a) (7e1b9f9): NOT passed (A2 PASS 5.2e-10; B0W2 3.5e-9 INCONCLUSIVE; B0W4 FAIL 0.37 -> 0.017 with all poles; 1.7% unexplained). Gate-1 code fact: inner() is the full continued sum (Fable's worry does not apply).
+- [ ] WAITING on the Bridge: proposed a t0 cross-check at s_cut inf against a line-only d_n B^(0) (~30 min), or a W=4 geometry with all poles in-cut. Nothing running.
