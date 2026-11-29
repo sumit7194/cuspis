@@ -827,3 +827,33 @@
   - **Reading (descriptive):** t0 does NOT converge in the residue radius. It wanders non-monotonically in a band of about +-5e-8 abs (7e-11 rel on t0 = -755). e does NOT drop, so the residual is not explained as rounding that a larger radius removes.
   - **The W4 identity residual sits INSIDE t0's residue-noise band, and e straddles the 1e-8 tolerance across radii (7.8e-9 ... 1.9e-8).**
   - Not re-graded (Bridge). The label "NARROW" stands, plus this: the W4 pass at the production radius is not robust to this one discretisation. The identity is verified at W4 to about 2e-8 (the t0 noise floor), not to 1e-8 robustly.
+
+## G4 re-cost and value-gate packet (2026-11-30 ~04:45; prep only, for Sumit via the Bridge; nothing launched)
+- **Measured probe (G4_reprobe.out; wall times only).** inner_path h 0.125: L64 R8 W4 = 80.5 / 188.3 / 288.2 s at s = 2 / 6 / 10, about 28.6 + 25.9 s.
+  - At s = 6, relative to L64 R8: R4 16.4 s (x0.087), R12 738 s (x3.92), L128 R8 433 s (x2.30).
+  - M + logdet and TB_node: <= 1.4 s. Original inner (s < 1.5): about 30 s (L64 R8, earlier probe).
+  - Some probe calls overlapped other jobs (the A8 follow-ups), which may inflate times by about 10-30% (argued).
+- **Projection at cpts 24 (SEG to 12, 144 nodes per (L, R, W); inner_path for s >= 1.5):**
+  - L64 R8 = 5.4 h per W, so 10.9 h for the pair. L64 R4 = 0.95 h. L64 R12 = 42.7 h. L128 R8 = 25.0 h. **Total 79.6 h single-process; about 27 h on 3 processes.**
+  - The 24 -> 48 doubling (Bridge rule) adds +159 h on every row, or +21.8 h on the L64 R8 row only.
+  - Cutting option: inner_path h 0.5, which the convergence table shows within <= 5.6e-9 rel of h 0.25. It needs its own G4-geometry check. It would cut inner_path cost about 2-4x, to about 25-40 h total. Not measured.
+- **PRE-LAUNCH FINDING (prep diagnostics; descriptive; G4_slogdet.out, G4_detsign.out, G4_window.out):**
+  - The numpy slogdet warnings are SPURIOUS: slogdet == scipy LU log|det| exactly.
+  - **The WINDOWED g is not the full-torus g at large s.**
+    - At L64 R8, det(1 + M_window) < 0 in 4-6 sectors at s = 2.3, at both W2 and W4; the smallest |eig(1 + M)| is 7e-6. That means zero crossings, i.e. log singularities of the windowed C[g] integrand on the line.
+    - The FULL dense n = 12 W2 torus has no negative det up to s = 6.
+    - On n = 16 W2 (clean), windowed vs full g at R = 2 / 3 / 4: 1.5e-2 / 1.8e-4 / 1.3e-3 (s 0.3); 0.16 / 0.016 / 4e-3 (s 1); 0.39 / 0.071 / 4.9e-3 (s 2.3); 0.87 / 0.59 / 0.33 (s 4). The windowed versions carry negative-det sectors that the full torus does not.
+  - So the window-truncation assumption ("Sylvester-exact", A1.2) fails once dB is large. dB is not supported in Omega, and Tr M reaches 4e4 at s = 2.3.
+  - **G4 as designed (windowed R2 = Term B + 1/2 C[g] at R 4 / 8 / 12) would integrate log-singular, window-biased g over s up to 12.** Grade: verified on n = 16 W2 and observed at L64 R8. Its weighted impact on C[g] is NOT measured. The proposed measurement: windowed vs full C[g] at n = 16, all R, about 20 min.
+- **Value-gate items (fleet practice, runs > 12 h):**
+  - **Why it matters:** G4 is the last gate. With G1, G2 and G3 in, G4 PROCEED would make dk(2, 4) at k = 1 the first IR-convergent full O(N^0) number in this formulation (A1.5 PASS). PARK would say that the derivation or the far-field claim is wrong.
+  - **Outside view:** this programme's long-run estimates have slipped 2-5x (EXP-081 / 084 memory slips; G4's own 12-18 h estimate is now 80+ h). Every gate so far hit at least one numerical trap first (outer cpts, on-line poles, contour radius).
+  - **Premortem, most likely first:**
+    - (1) **the windowed-g defect above makes R-convergence meaningless at large s.** Most likely; already observed;
+    - (2) the A4d decision bound (2e-4) is missed at L128 because of the tail;
+    - (3) the R-sequence is not monotone, giving INCONCLUSIVE;
+    - (4) node times exceed the probe by 1.5x;
+    - (5) RAM: <= 1.5 GiB per process (L64 R12 arrays), safe.
+  - **Kill / pause criteria (pause, never kill):** at any registered control FAIL; at any non-finite g, or any det(1 + M) < 0 at a node (this must be decided BEFORE launch, given the finding); at the 25% check-in if node times exceed 1.5x the projection. Stop date: launch + 1.5 x the projected wall.
+  - **25% check-in:** after 25% of the nodes of the first row, report the node times against projection, the per-panel R2 parts, and the det signs.
+- **Recommendation (mine, for the Bridge and Sumit):** do NOT launch G4 as designed. First measure the windowed-vs-full C[g] at n = 16, all R (about 20 min). Then redesign the R2 piece: for example, compute g on the full torus by an FFT / low-rank route (as A8 did for Term B and t0), or restrict the window method to s where the window error is measured to be small. Re-cost after the redesign.

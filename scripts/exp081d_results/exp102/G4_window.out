@@ -1,0 +1,4 @@
+s 0.3: FULL g -1.34333602 (neg-det sectors 0) | R 2 (N 24): g -1.36403763 (rel 1.5e-02; neg 0) | R 3 (N 48): g -1.34357919 (rel 1.8e-04; neg 0) | R 4 (N 80): g -1.34157806 (rel 1.3e-03; neg 0)
+s 1.0: FULL g -5.43149521 (neg-det sectors 0) | R 2 (N 24): g -6.28673529 (rel 1.6e-01; neg 0) | R 3 (N 48): g -5.51834289 (rel 1.6e-02; neg 0) | R 4 (N 80): g -5.45374113 (rel 4.1e-03; neg 0)
+s 2.3: FULL g -105.77371306 (neg-det sectors 0) | R 2 (N 24): g -64.16722610 (rel 3.9e-01; neg 4) | R 3 (N 48): g -98.28017931 (rel 7.1e-02; neg 4) | R 4 (N 80): g -106.28693615 (rel 4.9e-03; neg 5)
+s 4.0: FULL g -433.51613170 (neg-det sectors 0) | R 2 (N 24): g -58.14581266 (rel 8.7e-01; neg 0) | R 3 (N 48): g -178.62970794 (rel 5.9e-01; neg 0) | R 4 (N 80): g -288.87942559 (rel 3.3e-01; neg 2)
