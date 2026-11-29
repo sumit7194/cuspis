@@ -1,0 +1,6 @@
+PROBE d_of L 128 Ny 32 W 2: 0.3 s
+PROBE d_of L 128 Ny 32 W 4: 0.3 s
+PROBE B1hat0 L 128 Ny 32: 0.0 s
+PROBE d_of L 256 Ny 32 W 2: 0.6 s
+PROBE d_of L 256 Ny 32 W 4: 0.9 s
+PROBE B1hat0 L 256 Ny 32: 0.0 s

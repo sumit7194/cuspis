@@ -78,3 +78,48 @@
 - P2 tests T_sad and Σσ̇, not t0 or g(s), and not δκ itself. A PASS is necessary, not sufficient, for the rebuild.
 - P1's band rests on the part-A chain tail (graded partially verified there), so a P1 PASS also checks that inference.
 - Neither tests whether the walls' large-N saddle matters for the walled-box numbers; it removes the walls instead.
+
+## A1. Amendment 1 (2026-11-29 13:50 IST; Bridge ruling after Neon's value read). P2 is REPLACED by P2-lite. No P2 or P2-lite value existed when this was written.
+- **A1.0 Why.** Neon's read (UNVERIFIED; its own derivation):
+  - At a single W, Sum sigma-dot does NOT vanish in infinite volume. It is 0 x infinity, with a W-independent per-layer plateau (Neon: -8/3 in continuum normalisation, graded GUESS).
+  - Only the WIDTH-PAIR difference -> 0, and slowly.
+  - So the registered C2 ("Sum sigma-dot -> 0 at W = 2") could falsely kill working code. C2 is WITHDRAWN.
+  - The windowed P2 design (section 3) is replaced by the cheaper P2-lite. Section 3 is superseded; P1 (section 2) is unchanged.
+- **A1.1 Geometry.**
+  - A periodic-x, ANTIPERIODIC-t torus of L x L sites; y periodic with Ny sectors; massless; no circle mass (optional in Neon's read, not used).
+  - Antiperiodic t keeps the massless p = 0 sector finite (no zero mode). Control K1b checks this.
+  - The strip is W sites at x0 = L/2 - W/2; the cut is the t-links tcut = L/2 - 1 -> L/2.
+  - The twist is the production rank-2W Woodbury (sigma3d.Slice._poles, residue_K, coincident_dn). The cut-site columns A = G0 P come from an FFT torus kernel.
+  - **(iii) State note:** a torus in t prepares a MIXED state on the cut slice, not the pure Dirichlet-slab state (purity, EXP-100p, does not hold here). That is acceptable for these counterterm and saddle-response diagnostics. It is NOT acceptable for dk itself, so no dk is computed here.
+- **A1.2 Reduction (argued by algebra; checked by K3).**
+  - In a translation-invariant background, T(z) = -4 term1(z) is uniform. So T_sad = Ny T_c Sum sigma-dot, and with a uniform bulk c, (T_sad - 2 Y_bulk) = Ny (T_c - c) Sum sigma-dot.
+  - Also Sum sigma-dot = 2 Sum_X d(X) / Bhat1_0(0).
+  - So the counterterm-subtracted T_sad on the (2, 4) pair is a W-independent constant times P = Sum d(W = 2) - Sum d(W = 4).
+  - The prefactor is not needed for the convergence test, so it is not computed. On an antiperiodic torus, Lambda = Sum_y B^-1 G is gauge-dependent, because G(x, y) is not sign-invariant. Only coincident and closed-loop objects are used: d, term1, B1 = 2G^2.
+- **A1.3 Readings (fixed now).**
+  - **(a) Single-W plateau, REPORTED, no pass/fail:** Sum sigma-dot per layer = 2 Sum_torus d_W / Bhat1_0(0), for W = 2 and 4, at L = 32 ... 512. Neon's -8/3 is a GUESS until its normalisation is checked; it is reported beside ours.
+  - **(b) The KILL test (PRIMARY: L = 512, Ny = 64, s_cut = 3.0):**
+    - P(R) = Sum_{X in Omega_R} [d_2(X) - d_4(X)], where Omega_R holds the sites within Chebyshev distance R of the cut links, for R = 4, 8, 16, 32, 64, 128.
+    - The per-doubling change is delta(R) = |P(2R) - P(R)| / |P(2R)|.
+    - **PROCEED** (to the rebuild's value gate): delta(16 -> 32) <= 0.05 AND delta(32 -> 64) <= delta(16 -> 32).
+    - **PARK:** delta(16 -> 32) > 0.25.
+    - **INCONCLUSIVE:** anything else. Goes to Sumit with the numbers.
+    - Basis: the Bridge's ruling ("better than about 5% per doubling by R = 16-32; park if the tail still moves the residual by more than 20-30% there"), with 0.25 taken as the middle of 20-30%.
+  - **Nuisance arms, which must not change the band:** L 256 vs 512 (Ny 64); Ny 32 vs 64 (L 512); s_cut inf vs 3.0 (L 256, Ny 64); L = 32-128 (descriptive L-scan); and P_full (the whole-torus pair sum) at every L.
+    - If an arm moves delta(16 -> 32) across a band edge, the reading is INCONCLUSIVE (numerics or finite torus).
+    - Stated in advance: windows with R >~ Ny/2 feel the compact y-circle. The Ny arm shows how much.
+- **A1.4 Controls (each able to fail; RUN before this amendment was committed: all PASS, scripts/exp081d_results/exp101/controls_pre.out):**
+  - **K1:** the FFT antiperiodic kernel == the dense inverse of the torus H0 (L = 12), every entry. 1.3e-15. **K1b:** the massless p = 0 sector, 2.2e-15.
+  - **K2:** torus d through the FFT-column path == through the dense-G0 path (L 12, Ny 8, W 2 and 4). 1.3e-11 and 1.5e-11.
+  - **K2c (the Bridge's "Woodbury d against the stored B0 d"):** the plain sigma3d d assembly == the production exp081c d at B0 W2 (Dirichlet). 7.2e-12. The B0 d is not stored, so it was recomputed through production (as in EXP-100p).
+  - **K3:** the reduction on a dense small torus (L 12, Ny 8, W 2): T(z) uniform (spread 4.0e-15); the production saddle_term T_sad == Ny T_c Sum sigma-dot (45.093125844873750 vs ...796); Sum sigma-dot == 2 Sum d / Bhat1_0(0) (1.3e-16); the kernel Bhat1_0(0) == the dense B1 row sum (3e-15).
+  - **K4 (plant):** dropping the largest-residue pole of sector 0 (W = 2) moves P(R = 4) at L 32 by 6.5e-2 relative (> 1e-3). It fires.
+  - The Bridge's "FFT G0 against your box G0 in the box limit": a periodic FFT has no Dirichlet limit, so K1 (FFT vs dense on the same torus) plus K2c (the d assembly vs production in the box) replace it. Stated, not hidden.
+- **A1.5 Cost (MEASURED, probe.out, wall times only):** d at L = 128, Ny 32: 0.3 s per W. At L = 256: 0.6 s (W 2) and 0.9 s (W 4). Bhat1_0: under 0.1 s. Inferred: L = 512, Ny = 64 is about 8 s per W. The whole RUN takes about a minute.
+- **A1.6 What P2-lite cannot settle.**
+  - It is the counterterm-subtracted T_sad pair only: not t0, not g(s), not dk. It is on a mixed-state torus, and at k = 1 only.
+  - PROCEED is necessary, not sufficient, for the rebuild.
+  - A PARK says the walled-box programme's counterterm residual does not converge even without walls, at k = 1.
+- **A1.7 Kill criteria.**
+  - P2-lite is under 1 h by the measured probe, so the day-2 / day-4 dates of section 5 apply only to P1 and any rebuild.
+  - Any control FAIL in RUN: STOP and report.
