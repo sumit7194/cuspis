@@ -1,0 +1,6 @@
+(c1) A_trace                windowed 1.3484604046909092  dense 1.3484604046909103  rel 8.2e-16 -> PASS
+(c1) Term B                 windowed -0.9678917146744468  dense -0.9678917146744395  rel 7.6e-15 -> PASS
+(c1) t0 (rad 1e-3, M 64)    windowed -22.05704903608198  dense -22.057049036183354  rel 4.6e-12 -> PASS
+(c1) T_sad                  windowed 23.972275992292754  dense 23.972275992334406  rel 1.7e-12 -> PASS
+(c1) Y_A                    windowed 0.5770447880609643  dense 0.577044788061978  rel 1.8e-12 -> PASS
+(c2) d(x) windowed == dense: 6.2e-12 -> FAIL; dense gap check 9.8e-16; windowed identity e (cpts 24) 7.35e-11; precompute 0 s

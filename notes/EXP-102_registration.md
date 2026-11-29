@@ -764,3 +764,23 @@
   - (c4) plant: K x (1 + 1e-5) in EVERY sector at n = 64 W4. It must move the identity residual > 1e2 x tol (pre-run ratio per A4c: A_trace moves about 1e-5 rel, so about 1e3 expected).
 - **Reading:** G2 W4 PASS if the identity holds to 1e-8 rel at n = 64, at cpts 24 AND 48, with (c1)-(c4) passing. A FAIL is reported verbatim with its cause, if found.
 - **RAM and cost (measured-pace estimates):** RAM 1-2 GiB (Ttil class pairs about 70 MB; kernels at L 64 tiny). Code 3-4 h. Compute <= 2 h on 1 process. Under 12 h: the Bridge's word (given).
+
+### Record: Bridge 4 (lean kernels, G3 n = 512) and A8 (c1, c2), 2026-11-30 ~03:30
+- **Lean kernels (scripts/exp102_kern_lean.py), ONE (Ny, L, L) array stored:**
+  - lean == the current blocked code BITWISE (Sig and g) at n = 128 and 256. PASS.
+  - Peak RSS (kernels only) 0.06 / 0.23 GiB.
+  - Run 1 of the control kept slice VIEWS, so every full kernel stayed alive: 0.53 GiB at 256. Fixed by copying rows (A7_kern_lean_ctrl_run1_views.out kept).
+  - G3 mode builds the tori first and strips their unused per-slice .g (never read; grep), then builds the kernels.
+  - n = 256 G3: dk_A == A5 naive EXACTLY (0.0) at cpts 12 / 24 / 48.
+  - n = 384: peak 0.92 GiB. That run was killed by SIGPIPE after its cpts-24 line (my `| head -2`); it was a peak measurement only.
+- **G3 n = 512 (A7_G3_n512_lean.out):** dk_A = 1.769292880253 / 1.769293764426 / 1.769293765045 at cpts 12 / 24 / 48. Wall 145 s.
+  - **Peak RSS 2.09 GiB, ABOVE the fitted projection of 1.72 GiB.** At launch 5.94 GiB was free, so about 3.85 GiB stayed free at peak: **0.15 GiB under the 4 GiB guard. A guard breach by misprojection, recorded.** The a + b n^3 fit from two points underestimated the base term.
+- **G3 band on four sizes, n >= 64 (A7_G3_band.out):** 64 / 128 / 256 / 512 = 1.6974386 / 1.7382404 / 1.7589918 / 1.7692938 (cpts 24).
+  - |Delta(256 -> 512)|/|dk| = 5.82e-3; ratio Delta(256 -> 512)/Delta(128 -> 256) = 0.496. **PROCEED** at cpts 12, 24 and 48 alike.
+  - Ladder: the 24 -> 48 drift at 512 is 6.2e-10, against 1e-3 x |Delta| = 1.0e-5. MET.
+  - **Label (Bridge, verbatim form): "UNSETTLED as registered; PROCEED on n >= 64 (post-registration, n = 32 excluded by root)".** DESCRIPTIVE per A2.3. The ratio 0.496 is close to 1/2, i.e. 1/n convergence of the Term A pair (argued).
+- **A8 (c1) at n = 12 W2, windowed vs dense:** A_trace 8.2e-16, Term B 7.6e-15, t0 (rad 1e-3, M 64) 4.6e-12, T_sad 1.7e-12, Y_A 1.8e-12. All <= 1e-11. **PASS.** The windowed identity there: e 7.35e-11 (cpts 24).
+- **A8 (c2): d(x) windowed vs dense = 6.2e-12 against the registered 1e-12. FAIL verbatim -> the registered STOP; reported.** The dense gap check is 9.8e-16.
+  - Why it fired (descriptive): the FFT kernel and the dense pseudo-inverse G0 differ by about 2.7e-15 (A7 dense scan), and d is built from contour residues of K (rad 1e-6), which amplify input rounding. My 1e-12 was not derived from that amplification.
+  - The integrated downstream uses of d (T_sad, Y_A) agree to <= 1.8e-12 under c1.
+  - Not decided whether a defect hides here. RUN64 waits for the Bridge.
