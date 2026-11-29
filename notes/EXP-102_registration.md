@@ -795,3 +795,23 @@
   - c1 stays the binding check on d's integrated effect.
   - Proceeding under (i): L = 64, with the c3 W2 control, the W4 reading and the c4 plant.
 - **Peak projection for RUN 64 (Bridge rule: >= 3 points + 20%):** not needed at this size. The kernels at L = 64 are < 0.02 GiB, and Ttil for 33 x 33 class pairs x 64 x 64 is about 0.03 GiB. Bounded well below 1 GiB (argued from array sizes).
+- **Bridge (3): the k = 2-3 R_D mapping, CLOSED (A7_RD_map.out).**
+  - EXP-090's R^c_T0(k) = -(S(W1) - S(W2)) norm(k), with norm = 1/(4P)/(1/W1 - 1/W2)/kappa_lat (exp090_reread.py, read at source). So R^c kappa_lat = dk on the convention-A pair (2k, 4k) at P = 4k, box 4k, and delta R_D = delta dk / kappa_free, using the A7 table rows.
+  - EXP-087's cluster fix does not interact: none of the ten geometries has a pole cluster (gap < 1e-5) involving a pole above s = 3.
+  - **R^c_T0 (4 dec):** 2.2552 -> 2.2551; 4.2334 -> 4.2333; 6.5877 -> 6.5873; 9.0902 -> 9.0901; 11.7582 unchanged.
+  - **R_D (4 dec):** 1.0045 unchanged; 1.9440 -> 1.9439; 2.9481 -> 2.9479; 4.0049 -> 4.0048; 5.0854 unchanged.
+  - **The 081d PRIMARY r:** 1.7368 -> 1.7370 (R^c); 1.6163 -> 1.6165 (R_D). The power-divergent reading (r >= 1.33) is unchanged.
+  - **Public files touched at 4 decimals:** notes/NORMALISER_AUDIT_EXP100.md (rows 12-15, line 22) and report.md (e.g. 13026, 13249). STATUS.md's series (1.0045 / 1.944 / 2.948 / 4.005 / 5.085) is unchanged. No public text prints 1.005.
+  - kappa_lat(3) = 0.017147713 was typed from the audit table (9 digits; not a stored JSON value). It affects only the absolute R_D(3), not the shift. Labelled.
+  - **No public file is edited before Sumit rules (Bridge).**
+
+### Record: A8 windowed G2 on L = 64 (A8_run64.out/.json; 2026-11-30 ~04:10). G2 W4 PASSES (narrow margin)
+- **(c3) W2 control, n = 64:** lhs 2.0106756683527 vs rhs 2.0106756684480 (cpts 24 and 48 alike): e 4.74e-11. PASS.
+- **READING W4, n = 64:** lhs 2.3207455184913. rhs 2.3207455366974 (cpts 24) / 2.3207455372389 (cpts 48): e 7.84e-9 / 8.08e-9, against tol 1e-8. **PASS at both. The margin is narrow: 0.78-0.81 of tol.**
+  - Pieces: A_trace 35.3213991 (drift 24 -> 48 +8.9e-9); Term B -33.0006535 (-8.3e-9); t0 -755.2285170; T_sad 776.1714163; Y_A 8.1507041.
+  - The 1.8e-8 abs residual is NOT decomposed. Candidates, none tested: t0's residues (rad 1e-6 production residues inside the low-rank t0), the conditioning at W4, the outer lines. That gives an error bar, not a value.
+- **(c4) plant K x (1 + 1e-5) in every sector, W4:** residual ratio to tol 1.3e4 (> 1e2). PASS.
+- **Grades:**
+  - "Neon's full identity A_trace + Term B == 1/2 (t0 + T_sad) - Y_A holds at W4 on the periodic zero-mode-excluded L = 64 torus" is VERIFIED to 8.1e-9 rel (tol 1e-8; controls c1, c3, c4 pass; c2 a recorded tolerance misdesign).
+  - At W2 it is verified to 4.7e-11 (n = 64) and 7.4e-11 (n = 12, windowed).
+- With G1 (A4h(e)), G2 (this) and G3 (PROCEED on n >= 64) in, the next step is the G4 re-cost for R2 = Term B + 1/2 C[g] (A5).
