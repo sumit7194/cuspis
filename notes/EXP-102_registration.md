@@ -870,3 +870,21 @@
   - **How it feeds the redesign:**
     - if the windowed C[g] error at the largest R is small against the G4 decision scale (A4d: 2e-4 rel on dk) and falls fast with R, a window restricted to s <= s* (with s* from the profile) plus a measured bound beyond s* is viable;
     - if it is large or slow in R, the full-torus FFT / low-rank route for g is required.
+
+### Record: G4 prep W1 (G4_W1.out/.json; 2026-11-30 ~05:25; descriptive)
+- **Ordering, corrected:** I told the Bridge that W1 "launched anyway" before its notes commit. That was WRONG: the blocked commit stopped the && chain, and only my trailing `echo launched` ran. W1 ran AFTER the notes commit (e067851).
+- **Totals (n = 16, W2, production inner npt 40 on both sides, cpts 12, SEG to 12):**
+  - C[g]: full -1.3432283; windowed R2 / R3 / R4 rel 2.60e-2 / 1.83e-3 / 7.00e-4.
+  - C[Tr M]: full +2.6853895; rel 4.25e-3 / 3.77e-4 / 7.27e-4.
+- **s-profile (C-weighted g_R - g_full):**
+  - [0, 0.5]: -1.59e-2 / +9.6e-5 / +1.67e-3. NON-monotone in R.
+  - [0.5, 1.5]: -1.91e-2 / -1.91e-3 / -3.75e-4.
+  - [1.5, 3]: +1.5e-4 / -6.4e-4 / -3.6e-4, against a full part of -5.7e-3.
+  - [3, 6]: <= 2.7e-6; [6, 9]: <= 7e-14; [9, 12]: <= 5e-22.
+  - **The weighted window error sits at SMALL s.** The per-node O(1) error at large s (s 3-12: windowed g off by 18-71% at R 4) carries C-weight <= 3.4e-6 abs in total.
+- **Negative-det nodes:** in the WINDOWED g, at s 1.5-3 (R2: 5 sectors at s 1.51; R3 / R4: 2-5 sectors at s 2.3-3.0), i.e. in the weight-relevant [1.5, 3] panel. In the FULL g, at s >= 7.7 (5-10 sectors), which none of the earlier full-torus checks reached (n = 12 went to s 6). So det(B^beta B1^-1) itself crosses zero at large s; its C-weight is <= 1e-13.
+- **Feeding the redesign (my reading, descriptive):**
+  - (1) The large-s window defect is real but weight-negligible (<= 3e-6 abs on C[g] at n = 16). That supports a window restricted to s <= s* = 3 plus a measured bound beyond.
+  - (2) The binding issues are the small-s window error (7e-4 at R 4, non-monotone in R) and the negative-det (log-singular) nodes inside [1.5, 3].
+  - (3) n = 16 is small against the window (2R = 8 = n/2 at R 4), so R-convergence here is confounded by the torus size.
+  - **The next prep measurement (W2):** the same comparison on the clean dense n = 32 W2 torus at R = 4 / 6 / 8, which separates the window from the torus size and shows whether the [1.5, 3] negative-det nodes vanish as R grows. Measured-pace estimate: about 1-1.5 h on 1 process (dense N = 1024 x Ny 32, about 0.5 GiB per array, peak about 2 GiB with margin; RAM checked at launch).
