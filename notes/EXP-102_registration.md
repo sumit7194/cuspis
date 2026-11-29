@@ -1001,3 +1001,25 @@
   - (k5) Plant: g x (1 + 1e-6) at the largest-impact node; ratio stated before the run (A4c).
 - **Then:** a one-node timing probe at L64 and L128 (W2 and W4, root-scanned), a re-cost, and, if over 3 days, the value-gate packet to Sumit ("pause, never kill").
 - **Code:** about 4-6 h at today's pace. It reuses A8's pre-combined tensors.
+
+### G4-K.1a Bridge ruling on K0 (received 2026-11-30 ~05:21 IST by `date`; written before any K0 value)
+- **RAM rule ADOPTED (fleet):** projection = max(3-point fit, structural byte count of the dominant arrays at its exponent) + 20%.
+- **K0 GO, sized to the free memory now** (about 7.6 GiB; DeepStrain's K1 is queued behind a memory-wait launcher):
+  - n = 16 / 20 / 24 / 28 W2 now, with the same s, eps, controls (c1)-(c3) and growth rule. Four sizes fit the exponent better than three.
+  - n = 32 later, descriptive, whenever memory allows (waiting launcher). **Fixed now:** if n = 32's m lies outside the 2-sigma prediction band of the 16-28 fit, report it before K1.
+  - The n^1.8 stop rule stands. If it triggers, report before any cloud talk; a 43 GiB cloud job goes to Sumit under the cloud policy.
+  - K1 needs the Bridge's GO after K0.
+- **Implementation details, fixed before running (scripts/exp102_g4_K0.py):**
+  - Per (n, s, k): F_k = Sum_j [log|1 + lambda_j| - Re lambda_j]; F = Sum_k F_k.
+  - Eigenvalues sorted by |lambda| descending. Closure error E_m = |Sum_{j>m} [log|1 + lambda_j| - Re lambda_j + 1/2 Re lambda_j^2]|, which equals the -1/2 (Tr X^2 - Sum_{j<=m} lambda_j^2) closure because Tr X^2 = Sum lambda^2. Plain truncation T_m = |Sum_{j>m} [log|1 + lambda_j| - Re lambda_j]|.
+  - m_k(eps) = the smallest m with E_m' <= eps |F| for EVERY m' >= m, so a chance cancellation cannot pass it.
+  - (c1) |Sum log|1 + lambda| - slogdet| <= 1e-10 max(1, |slogdet|).
+  - (c2) |Sum lambda - Tr X| <= 1e-10 max(1, |Tr X|), and the same for lambda^2 against Tr X^2 = Sum_ij X_ij X_ji.
+  - (c3) At m* (the first m whose largest tail |lambda| < 0.1): E_m* <= T_m* / 10. Applied in sectors with T_m* > 1e-13 |F|, below which both are roundoff.
+  - Growth: per s, an OLS fit of log max_k m_k(1e-10) against log n over n = 16..28, giving slope b and a 2-sigma prediction band at n = 32. **STOP if b >= 1.8 at any of the 4 s.** Saturation (m = N) is reported; it is bulk-like by itself.
+  - The eps 1e-6 / 1e-8 slopes, Sum_k m_k and m / N are descriptive.
+- **Smoke (Tier 1, n = 12 W2, scratchpad output, not a registered size):**
+  - It runs. max_k m(1e-10) is 10-11 of N = 144 at all 4 s.
+  - **(c1) FIRED once:** n 12, s 3, k 0, e1 4.5e-10 against 1e-10 (max|lambda| 2.2e3 there). All other c1, c2 and c3 checks passed.
+  - The tolerance is NOT changed. A diagnostic is added before the registered run: min|1 + lambda| per sector, so a c1 fire can be traced to eig conditioning (a 1 + lambda near 0, or a large-norm non-normal X) rather than read as a finding. Any c1 fire in the registered run is reported as a FAIL with that diagnostic.
+- **K0 launch check (2026-11-30 05:22 IST):** structural projection 3.09 GiB (W2's measured peak, same dense arrays, plus windowed objects K0 does not build) x (28/32)^5 = 1.58 GiB, so 1.90 GiB with 20%. The 3-point fit comes from the run's own n = 16 / 20 / 24 sizes, which are checked before n = 28. Free 7.65 GiB, leaving 5.75 GiB >= 4: launch. Load 6.6, 1 process, nice 10, 1 BLAS thread.
