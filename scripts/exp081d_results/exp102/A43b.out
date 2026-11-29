@@ -1,0 +1,10 @@
+p 0: |Kdot_poles(fixed, refined) - Kdot_line| / |Kdot_line| = 5.30e-08
+p 1: |Kdot_poles(fixed, refined) - Kdot_line| / |Kdot_line| = 7.51e-08
+p 2: |Kdot_poles(fixed, refined) - Kdot_line| / |Kdot_line| = 6.66e-08
+p 3: |Kdot_poles(fixed, refined) - Kdot_line| / |Kdot_line| = 2.07e-09
+p 4: |Kdot_poles(fixed, refined) - Kdot_line| / |Kdot_line| = 2.66e-06
+p 5: |Kdot_poles(fixed, refined) - Kdot_line| / |Kdot_line| = 1.33e-05
+p 6: |Kdot_poles(fixed, refined) - Kdot_line| / |Kdot_line| = 3.85e-05
+p 7: |Kdot_poles(fixed, refined) - Kdot_line| / |Kdot_line| = 5.52e-06
+p 8: |Kdot_poles(fixed, refined) - Kdot_line| / |Kdot_line| = 4.21e-05
+T0' from the fixed, refined pole-tail D = -38.778818586282966; T0'_line = -38.778818446557516; T0'_poles (old) = -39.023291127950706; rel diff to line 3.60e-09

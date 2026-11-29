@@ -225,3 +225,24 @@
   - The C-line family is a residue-free continuation of the integer sums (n >= 2), and Kdot_line is its derivative at n = 1.
   - Both it and the pole-tail form match the integers and are bounded (growth about 2x along n = 1 + i tau, KN_diag). By Carlson they are the same function (argued). That makes the 12% split difference a pole-tail numerical error, which is MORE likely but still not verified until A4.3 runs.
 - **The registered STOP stands.** It goes to the Bridge.
+
+## A4b. Amendment 4b (2026-11-29 ~15:45 IST; Bridge A4.2' ruling). POST-RESULT: the diagnostic had already run A4.2' at B0W2 and B0W4.
+- **Why A4.2 is replaced.** The A4.2 n = 1 requirement (as the Bridge ruled it, and as I registered it) asks for a value that the 4-term C-line form gives as 0 for ANY f. That is a check that cannot fail, which breaks control rule 2. A4.2 run 1 = FAIL verbatim (A42_run1_symmetricformula.*). The cause was my use of route (ii)'s 2-term tail, which relies on g(beta) = g(1 - beta); that holds for route (ii)'s g, not for K (K(1 - a) = K(a)^T). **The n = 1 point is untestable in this representation.**
+- **A4.2' (replaces A4.2):** the 4-term C-line family == the honest integer sums Sum_{q=1}^{n-1} K(q/n) at n = 2 ... 6, at B0W2, B0W4 and the n = 12 torus, every unique sector.
+  - Tolerance: max(10 x the quadrature-doubling estimate (Mx, Mt) = (36, 64) vs (72, 128), 1e-12), relative to max|K| on the line.
+  - Plant: K(a + 1/2), which must FAIL (> 1e3 x tolerance).
+- **A4.2c (NEW): Carlson growth check.** The C-line continuation K_line(n) = (1/n) AP4[K](n), at complex n = 1 + i tau.
+  - Normalised by max_{n=2..8} |honest K_n|, per sector, at B0W2, B0W4 and the n = 12 torus.
+  - tau in [0, 6] (fixed now). Fit log max|K_line(1 + i tau)| against tau, linearly over tau in [2, 6]; the slope is the exponential type.
+  - **PASS:** slope <= 1.0 in every sector (margin pi - 1 = 2.14 below Carlson's pi).
+  - **Plant:** K + c sin(pi n), with c = 1e-3 x the normalisation (zero at every integer, type exactly pi). The fit must report a slope >= 2.5 at one sector per geometry.
+  - **FAIL:** STOP.
+- **A4.3: disclosure and closure criterion.**
+  - A4.3 (i) and (ii) ran (A43.out) AFTER their predictions were committed (A4, 9de3491). Results:
+    - (i) HOLDS: p = 6 regains its 4th pole, and its n = 1 error goes 0.486 -> 1.56e-3, the level of its neighbours.
+    - (ii) HOLDS at r = 1e-3, M = 64: the n = 1 errors fall 1e3-1e4 fold (for example p = 8: 3.05e-3 -> 2.24e-6) and track the residue change for p <= 3. r = 1e-2 is invalid for p >= 4, because it encloses the neighbouring pole at spacing about 0.01.
+  - **A4.3b (the derivative-level test) was RUN BEFORE this closure criterion existed** (A43b.out): the per-sector Kdot_poles (fixed filter, refined residues) against Kdot_line, and the rebuilt T0'.
+  - **The closure criterion, written now and after that run (flagged):** "the split closes" iff the T0' gap (pole-tail vs line) falls by >= 10x from the gate (a) value (0.2445, i.e. 0.63% relative) AND the per-sector Kdot gap falls with the residue error.
+  - Observed: T0' gap 0.2445 -> 1.4e-7 (3.6e-9 relative), so it fell about 2e6 x. Kdot per sector: 2e-9 ... 4e-5 (larger where the residues are larger). Reading: the split CLOSES, graded verified but post-hoc with respect to the criterion's wording.
+  - So the gate (a) "12% split" was pole-tail numerical error: a dropped pole (reciprocal filter) plus inaccurate large-s residues.
+- **Order (Bridge):** A4.2' and A4.2c, with their plants firing; then G0-G3, then G4 under A3. No G4 result is interpreted until A4.3 has run, and it now has (A43.out, A43b.out).
