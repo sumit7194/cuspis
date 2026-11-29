@@ -1,0 +1,2 @@
+n 128: blocked == naive: {'g': 0.0, 'Binv': 0.0, 'Sig': 0.0} -> PASS (<= 1e-14); blocked 0 s, peak RSS after blocked 0.09 GiB; naive 0 s, peak after naive 0.36 GiB
+n 256: blocked == naive: {'g': 0.0, 'Binv': 0.0, 'Sig': 0.0} -> PASS (<= 1e-14); blocked 2 s, peak RSS after blocked 0.48 GiB; naive 2 s, peak after naive 2.23 GiB

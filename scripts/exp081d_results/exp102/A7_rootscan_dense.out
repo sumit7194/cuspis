@@ -1,0 +1,9 @@
+M dense vs FFT at n 24 W4: max diff 2.7e-15
+T24W2: candidates 0; genuine on-line poles: none
+T24W4: candidates 2; genuine on-line poles: [(0, 1.1109)]
+T40W2: candidates 0; genuine on-line poles: none
+T40W4: candidates 2; genuine on-line poles: [(0, 1.4147)]
+T48W2: candidates 0; genuine on-line poles: none
+T48W4: candidates 2; genuine on-line poles: [(0, 1.7037)]
+T64W2: candidates 0; genuine on-line poles: none
+T64W4: candidates 0; genuine on-line poles: none

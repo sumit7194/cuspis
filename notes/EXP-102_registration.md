@@ -725,3 +725,18 @@
   - e_identity = 4.69e-8 (rad 1e-5) / 2.36e-10 (1e-4) / 7.68e-12 (1e-3). t0(1e-4) vs t0(1e-3): 1.7e-10.
   - **The residual was round-off in t0's radius-1e-5 residue contour. G2 W2 PASSES at rad >= 1e-4 (post-registration discretisation change; label).**
   - Production t0 uses rad 1e-5, so it carries about 1e-8 of this noise. That is about 1e-9 in dk, 1e3 below the s_cut effect.
+- **6(c) CORRECTION (the Bridge caught it):** "README and STATUS quote no dk" was WRONG. My grep searched for "dk" and "0.05307" and missed the "δκ" spelling. A check that could not find the target.
+  - README.md line 3 and STATUS.md line 9 quote δκ(2, 4) 0.0531 -> 0.0838, 37%, Delta_B = +0.366 and "0.0398 in the small box". All are unchanged at printed precision: the small box (12, 8, 16) (2, 4) goes 0.039827310 -> 0.039825929.
+  - STATUS.md line 8 quotes R_D = 1.0045 / 1.944 / 2.948 / 4.005 / 5.085 (k = 1 ... 3):
+    - k = 1: unrounded 0.039827310 / kappa_free = 1.004520 -> 1.004485, which still prints 1.0045. Verified.
+    - k = 1.5: (3, 6) box6, 1.943965 -> 1.943903; STATUS's 1.944 is unchanged, but **notes/NORMALISER_AUDIT_EXP100.md (in the public repo) prints 1.9440, which becomes 1.9439 at its 5th significant figure.** Verified.
+    - k = 2, 2.5, 3: R_D comes from EXP-090's R^c_T0 (a T0-tail construction), which I did not map one-to-one onto these stored S values (k = 2.5's (5, 10) S_all ratio gives 3.621, not 4.005). Estimated relative shifts are <= 1e-4, below the printed digits, but UNVERIFIED.
+  - The repo is public and there is no Zenodo record (Bridge).
+- **Bridge 3, dense-torus scan for G2 W4 (A7_rootscan_dense.out; A6.1 rule):** M from the FFT kernel equals the dense cut block to 2.7e-15 (n 24).
+  - W4: n = 24 / 40 / 48 have GENUINE sector-0 on-line poles at s = 1.111 / 1.415 / 1.704. n = 64 is clean (0 candidates). W2 is clean at every n.
+  - Dense memory is Ny x N^2 x 16 B per array: 0.13 / 1.6 / 4.1 / 17 GiB at n = 24 / 40 / 48 / 64. So the only clean dense W4 torus (n = 64) does NOT fit in 16 GiB. **No affordable clean dense n.** Per the Bridge: scope the windowed form (b) next; the massive variant stays last.
+- **Bridge 4, blocked kernels_3d (scripts/exp102_kern_blocked.py; A7_kern_ctrl.out):**
+  - blocked == naive for g, Binv and Sig to 0.0 (bitwise) at n = 128 and 256. PASS.
+  - Peak RSS: blocked 0.09 / 0.48 GiB, naive 0.36 / 2.23 GiB.
+  - Projected n = 512 blocked peak: about 3.8 GiB (x8 scaling; argued).
+  - **RAM guard:** 5.87 GiB free now (a sister's job holds 2.8 GiB). Keeping >= 4 GiB free leaves about 1.9 GiB, so **n = 512 is NOT launched.** It runs when free RAM >= 8 GiB, or after a leaner variant (Sig-only storage, g recomputed per block: about 2 GiB; about 1 h of code).
