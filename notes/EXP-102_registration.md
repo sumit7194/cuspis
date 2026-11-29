@@ -363,3 +363,14 @@
   - So: G1 run 4 at B0W4 = inner_path (as in run 3) WITH the A4.3-fixed pole list (relaxed filter) and refined residues (r = 1e-3, M = 64). Tol 1e-8. Plant as in run 3.
   - Prediction (a guess): if the missing pole or the residues carry the 5.5e-6, run 4 PASSES. Otherwise the sum rule itself is in question.
 - **(4) For the non-author read:** Fable's sum-rule derivation and the Term A/B rewrite are NOT in the repo as derivations. They reached Cuspis as Bridge relays, and the repo records only the formulas, in notes/EXP-102_registration.md A1.2 (8cf5f43) and A2.3 (792e389). The source text sits in the Bridge's Fable / Neon threads.
+
+### Record: G1 run 4 (A4f.2) at B0W4 = FAIL -> STOP (2026-11-29 ~18:35)
+- **Result:** C[Tr M] = 14.548157508504 against the target 14.548237455 (e 5.5e-6, tol 1e-8). The plant passes; the tail is converged (4.7e-49).
+- Identical to run 3 within 9e-10. So the A4.3-fixed pole list (sector 6 restored) and the refined residues do NOT move C[Tr M]: the per-sector pole errors cancel in this sum.
+- **Every numerical confound is now ruled out:** quadrature (converged path), truncation (tail), the pole list and residues (run 4), s_cut (arms a, b), the 2 x 2 tail shortcut (A4f, exact by derivation), and the target (exact-G line, consistent with t0 to 5e-9).
+- **Status:** Fable's sum rule FAILS at W = 4 by 5.5e-6 (8.0e-5 absolute) and holds at W = 2 (8.7e-10). It is a statement about continuations, so the open question is now which continuation step breaks at W4.
+- **The Bridge's named hypothesis (continuation of f = Tr M_beta through C):**
+  - (i) Growth: from the run-3/4 panels, the weighted Tr M at W4 is 0.1446 on [6, 9], 5.8e-7 on [9, 12], 3.8e-15 on [12, 16]. The product decays fast past s about 9, so (i) holds (descriptive).
+  - (ii) Boundary poles: Tr M_beta inherits poles on Re beta = 0 and 1 at beta = i(s_j +- s_k) (from G^(beta -+ i s_j) in inner's tails). At W4 the high-s poles (s about 3-4, residues about e^{2 pi s}) put i(s_j + s_k) near s about 6-8, inside the [6, 9] panel. W2's poles (all s <= 1.33) give only small residues.
+  - **Prediction (written before any test):** the boundary-pole correction Sum_poles 2 pi i Res_beta[Tr M] x the n = 1 kernel is about +8.0e-5 at B0W4 (closing the gap to <= 1e-8) and < 1e-9 at B0W2.
+- Not run: it needs the beta-residues of Tr M_beta at the boundary poles, which means evaluating inner near Re beta = 0. That waits for the Bridge's word and a registration.
