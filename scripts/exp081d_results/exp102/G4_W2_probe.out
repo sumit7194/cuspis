@@ -1,0 +1,4 @@
+PROBE n 16: setup 0 s; full node 2.0 s; windowed R4 node 0.2 s; peak RSS 0.16 GiB
+PROBE n 24: setup 0 s; full node 18.2 s; windowed R4 node 0.4 s; peak RSS 0.75 GiB
+PROBE n 20: setup 0 s; full node 5.2 s; windowed R4 node 0.2 s; peak RSS 0.35 GiB
+RSS slope 3.80 -> n32 2.18 GiB (+20% = 2.62); time slope 5.40 -> full node 78 s; 36 nodes ~ 52 min

@@ -901,3 +901,8 @@
   - Otherwise: the full-torus Krylov route.
 - **RAM:** peak projected from >= 3 sizes (one-node probes at n = 16, 24, 32) + 20%, checked against free RAM at launch, keeping >= 4 GiB free. Time from the same probe.
 - **For the redesign, whichever route (Bridge):** the FULL g has genuine negative-det sectors at s >= 7.7 (W1, n = 16). G4's pause rule must not fire on real crossings. The redesign states the s-range, or an explicit treatment of the log singularity with a weight bound, so that "det(1 + M) < 0 at a node -> pause" catches only defects.
+- **W2 launch check (G4_W2_probe.out):** one-node probes at n = 16 / 20 / 24: full node 2.0 / 5.2 / 18.2 s; peak RSS 0.16 / 0.35 / 0.75 GiB.
+  - 3-point fit: RSS ~ n^3.80, so n = 32 = 2.18 GiB, **2.62 GiB with the 20% margin**. Time ~ n^5.4, so 78 s per full node and about 52 min for the 36 nodes.
+  - Free RAM at check: 5.48 GiB, which would leave about 2.9 GiB, **under the 4 GiB guard. W2 is NOT launched.**
+  - A smaller n does not serve: R = 8 needs n >= 32 (R <= n/4), and smaller tori confound the window with the torus size (W1).
+  - Options to the Bridge: run when free RAM >= 6.7 GiB (a sister's job holds about 2.8 GiB now), or reduce memory (B1 kept real saves about 0.25 GiB; not enough alone).
