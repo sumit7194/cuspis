@@ -906,3 +906,25 @@
   - Free RAM at check: 5.48 GiB, which would leave about 2.9 GiB, **under the 4 GiB guard. W2 is NOT launched.**
   - A smaller n does not serve: R = 8 needs n >= 32 (R <= n/4), and smaller tori confound the window with the torus size (W1).
   - Options to the Bridge: run when free RAM >= 6.7 GiB (a sister's job holds about 2.8 GiB now), or reduce memory (B1 kept real saves about 0.25 GiB; not enough alone).
+- **W2 waiting launcher (Bridge):** scripts/run_g4_W2_wait.sh, started 2026-11-30 03:42:50 (pid 9868). It re-checks free RAM every 300 s and launches W2 RUN the first time free - 2.62 GiB >= 4 GiB. Launch time and free RAM go to G4_W2_wait.log. A wait, not a cap: no kill, no timeout.
+
+## G4 redesign SKELETONS (doc only, 2026-11-30 ~05:50; whichever W2 picks gets filled in and registered before code)
+- **Common to both:**
+  - **Term B comes from A8's full-torus low-rank FFT contraction** (exact on the torus; no window). G4's windowed TB_node is RETIRED. Only g (equivalently g - Tr M) needs a new route.
+  - A_trace as in G3 (FFT).
+  - Outer line: cpts 24 with a recorded 24 -> 48 doubling (Bridge rule); every geometry root-scanned (A6.1); L 32 excluded.
+  - **Real det crossings:** the FULL g has genuine negative-det sectors at s >= 7.7 (W1, n = 16). Both routes compute g only on s <= s_max, with s_max BELOW the first real crossing found by a full-g scan of that geometry. Beyond it, a C-weight bound: |Int_{s_max}^inf pi/cosh^2(pi s) g ds| <= (measured max|g| on [s_max, s_max + 3]) x 4 e^{-2 pi s_max}, plus a check that the tail is smooth.
+  - The pause rule then reads: "det(1 + M) < 0 at a computed node (s <= s_max) -> pause". By construction it fires only on defects (or on a crossing the scan missed, which is itself a finding).
+- **(RW) Restricted window (if W2 passes (a)-(c)):**
+  - g windowed at R in {4, 8, 12} for s <= s* (s* = 3 from W1, confirmed by W2); the full-g tail bound for s > s*.
+  - Window-error bound at the largest R: W2's measured R = 8 relative error, carried to L64 as an error bar (argued; the L64 and n32 window errors are not equal).
+  - Controls that can fail: (i) windowed g at R 4 / 8 / 12 monotone at every s <= s* node; (ii) the n = 32 W2 R = 8 window error <= 2e-5 rel (W2's own number); (iii) no negative det at s <= s*; (iv) plant g x (1 + 1e-6) at the largest-impact node, ratio pre-run (A4c).
+  - Reading as A3 (R 4 / 8 / 12) plus the n-check, with the window error bar alongside.
+- **(K) Full-torus Krylov (if W2 fails any of (a)-(c)):**
+  - g - Tr M = Sum_k Sum_i [log(1 + lambda_i) - lambda_i] over the eigenvalues of X_k = B1_k^-1 dB_k on the FULL torus (N = L^2).
+  - The matvec is FFT-based: dB_k's pieces are Hadamard products of a circulant G0 with rank-2W U K U^T (= D_u C_G0 D_v, so (2W)^2 FFT convolutions per sector pair), plus a rank-(2W)^2 part. The path integral is pre-combined into effective 2W x 2W coefficient matrices per sector pair. B1_k^-1 is the FFT inverse kernel.
+  - Spectrum: localised near the cut, so Arnoldi or Lanczos gives the dominant eigenvalues. The small-|lambda| tail is closed by -1/2 (Tr X^2 - Sum_dominant lambda^2), with Tr X^2 computed exactly in the low-rank / FFT form (as A8's Ttil).
+  - Branch: log(1 + lambda) phase tracked continuously in s; only s <= s_max is used (above).
+  - Controls that can fail: (i) Krylov g == dense g at n = 12 and 16 W2 (<= 1e-10 rel); (ii) convergence in the Krylov dimension (doubling the dimension changes g by <= 1e-11 rel); (iii) the tail closure checked against dense at n = 16; (iv) plant as above.
+  - Cost: code about 4-6 h (pace-based). Compute UNKNOWN until a prototype: a guess of 200 Arnoldi steps x 0.1 s x Ny 64 sectors = about 20 min per node, i.e. about 50 h per row at 144 nodes. That is likely over 3 days in total, so it goes to Sumit. A prototype timing comes first.
+- **Either way:** re-cost from a measured probe; launch over 3 days goes to Sumit with the value-gate items ("pause, never kill").
