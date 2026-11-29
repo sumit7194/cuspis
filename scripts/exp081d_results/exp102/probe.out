@@ -1,0 +1,2 @@
+PROBE L = Ny = 32, W 4: kernels 0.0 s; A_trace (54 C-nodes, all sectors) 0.3 s; window R 8 build (N_Omega 320) 0.1 s; one R2 node 11.3 s -> R2 at 54 nodes ~ 10.2 min
+PROBE L = Ny = 64, W 4: kernels 0.0 s; A_trace (54 C-nodes, all sectors) 0.2 s; window R 8 build (N_Omega 320) 0.2 s; one R2 node 34.3 s -> R2 at 54 nodes ~ 30.9 min
