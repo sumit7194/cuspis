@@ -1,0 +1,41 @@
+S_T convA W2P4: not void                                                             PASS 
+KA-t0 convA W2P4: exp100_t0 OFF == route t0 (1e-10 rel)                              PASS +0.0e+00
+S_T convA W4P4: not void                                                             PASS 
+KA-t0 convA W4P4: exp100_t0 OFF == route t0 (1e-10 rel)                              PASS +0.0e+00
+KAN: dk code on stored convention-A k = 1 / kappa_A(1) == stored R^c_T0(1) (1e-12 rel) PASS +0.0e+00
+guards B0 W2: 48 nodes, t0, tsad, summary present                                    PASS 
+guards B0 W2: planted must-fire FIRES and matches its prediction                     PASS impact 1.0e-06
+guards B0 W2: B2b converged+1 (<= 1e-12 rel)                                         PASS rel 0.0e+00
+guards B0 W2: t0 refined vs unrefined (<= 2e-6) and residue impact (<= 1e-7)         PASS 
+   B0 W2: Woodbury must-fire does not fire (reported only, as in the route)
+guards B0 W4: 48 nodes, t0, tsad, summary present                                    PASS 
+guards B0 W4: planted must-fire FIRES and matches its prediction                     PASS impact 1.0e-06
+guards B0 W4: B2b converged+1 (<= 1e-12 rel)                                         PASS rel 0.0e+00
+guards B0 W4: t0 refined vs unrefined (<= 2e-6) and residue impact (<= 1e-7)         PASS 
+   B0 W4: Woodbury must-fire does not fire (reported only, as in the route)
+guards B1 W2: 48 nodes, t0, tsad, summary present                                    PASS 
+guards B1 W2: planted must-fire FIRES and matches its prediction                     PASS impact 1.0e-06
+guards B1 W2: B2b converged+1 (<= 1e-12 rel)                                         PASS rel 0.0e+00
+guards B1 W2: t0 refined vs unrefined (<= 2e-6) and residue impact (<= 1e-7)         PASS 
+   B1 W2: Woodbury must-fire does not fire (reported only, as in the route)
+guards B1 W4: 48 nodes, t0, tsad, summary present                                    PASS 
+guards B1 W4: planted must-fire FIRES and matches its prediction                     PASS impact 1.0e-06
+guards B1 W4: B2b converged+1 (<= 1e-12 rel)                                         PASS rel 0.0e+00
+guards B1 W4: t0 refined vs unrefined (<= 2e-6) and residue impact (<= 1e-7)         PASS 
+   B1 W4: Woodbury must-fire does not fire (reported only, as in the route)
+S_T B0 W2: not void                                                                  PASS 
+KA-t0 B0 W2: exp100_t0 OFF == route t0 (1e-10 rel)                                   PASS +0.0e+00
+S_T B0 W4: not void                                                                  PASS 
+KA-t0 B0 W4: exp100_t0 OFF == route t0 (1e-10 rel)                                   PASS +0.0e+00
+S_T B1 W2: not void                                                                  PASS 
+KA-t0 B1 W2: exp100_t0 OFF == route t0 (1e-10 rel)                                   PASS +0.0e+00
+S_T B1 W4: not void                                                                  PASS 
+KA-t0 B1 W4: exp100_t0 OFF == route t0 (1e-10 rel)                                   PASS +0.0e+00
+plant: dk(B1) x 1.02 via S_T0(B1, W2) moves Delta_B to its prediction (1e-9 abs)     PASS +0.0e+00
+free kappa_lat(2, 4; B0) == part-A chain T(1) kappa12 (bitwise)                      PASS 0.022821442255482882
+free kappa_lat(2, 4; B1) == part-A chain T(2) kappa12 (bitwise)                      PASS 0.031553727791786224
+B0: dk(2, 4) +0.053077658 +- 1.9e-11; R_D = dk/kappa_free 1.338719; bracket dk/kappa_lat 2.325780 (kappa_lat 0.022821)
+B1: dk(2, 4) +0.083760845 +- 1.8e-11; R_D = dk/kappa_free 2.112607; bracket dk/kappa_lat 2.654547 (kappa_lat 0.031554)
+Delta_B = [dk(B1) - dk(B0)]/dk(B1) = +0.366319 +- 2.7e-10; tau 0.01 -> sigma side has an IR (Lt) bias at k = 1
+for comparison (convention A, IR-unconverged): dk(2, 4) +0.039827310, R_D 1.004520
+all controls PASS

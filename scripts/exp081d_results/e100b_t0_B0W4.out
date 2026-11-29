@@ -1,0 +1,5 @@
+W4P4: installed + B1 (12s)
+t0 flag OFF: -53.327044785549  (94s)
+KA OFF vs stored -53.32704478554899: diff +0.0e+00 -> PASS
+t0 flag ON : -53.327044785549  (86s)
+fixed - unfixed = +0.000000

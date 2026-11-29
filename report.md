@@ -13290,3 +13290,85 @@ WHAT IS OPEN
 ### Next steps
 - The Bridge rules on B: (a), (b) or (c).
 - If the Bridge wants the free side finished: one more chain point, k = 2, m = 32, would settle (i). It would take about 16 × 1007 s ≈ 4.5 h for the chain alone, plus about 4 × that with the arms. That is over the registered 15-min rule, so it needs a new registration.
+
+### EXP-100 part B: split-vs-whole KA PASS, and the scope of the split's bitwise claim (2026-11-29 00:02) [model: Opus 5.5]
+- **KA (b8906f1 code; run_100b.txt):**
+  - W2P4 at the convention-A geometry, passed explicitly, split 0:6 | 6:20 | 20:34 | 34:48 into per-part checkpoints. Merged by `exp100_merge.py`; check stage run unsplit.
+  - Against the stored whole checkpoint: t0, tsad, 48 nodes and the n1c arms, **50 keys plus the arms, bitwise, 0 mismatches**. The 1-ulp comparator plant fires.
+- **Scope (the Bridge's checklist item 1):** split = whole bitwise is **shown at W2P4** and **argued in general**.
+  - The argument: each part is a separate process. It does its own install with the same deterministic code, and computes each node independently from that install with no shared state between nodes: no RNG, no cross-node cache carried between processes, BLAS pinned to 1 thread so reductions do not depend on the thread count. The merge copies values and never recomputes them.
+  - The argument fails if any of those conditions fails, e.g. thread-count-dependent reductions, a state-dependent cache, or install ordering that depends on prior nodes. Only the W2P4 measurement rules that out, and only there.
+
+## EXP-100 part B RESULT: δκ(2, 4) at k = 1 moves 37% when the box doubles; the σ side has an IR (Lt) bias (2026-11-29 11:01) [model: Opus 5.5]
+**Normaliser: R_D uses κ_free (EXP-100 part D); the convention-A value is shown for comparison only, labelled IR-unconverged.**
+
+### Goal
+Test, at the one pair the machine can afford (k = 1, widths 2 and 4), whether δκ carries an Lt bias. Measure δκ(2, 4) at the box-chain points B0 = T(1) and B1 = T(2), where every IR length doubles: hT 4 → 8, both gaps 8 → 16, Ny 16 → 32.
+
+### Hypothesis (registered, notes/EXP-100_registration.md §3-4 and amendment 2)
+Reading Δ_B = [δκ(B1) − δκ(B0)]/δκ(B1), τ = 0.01.
+- If |Δ_B| > τ, the σ side has an IR bias at the stage-0 geometry. The stage-1 budget is reallocated to width pairs at the converged geometry G*, under a new registration.
+- If |Δ_B| ≤ τ, a third width at G*.
+- Either branch goes to the Bridge before any route-hours are spent on it.
+
+### Method and implementation
+- `run_100b.sh` (b8906f1), Bridge ruling (a): node split across 4 single-thread processes, each with its own checkpoint, merged by `exp100_merge.py`, check stage unsplit.
+- Phases: KA split-vs-whole (PASS, 00:02) → B0 whole routes + `exp100_t0` → B1 W4 parts → B1 W2 parts + t0 B1 W4 → merges, unsplit checks, t0 B1 W2 → `exp100_B.py READ`.
+- Run 2026-11-28 23:52 → 2026-11-29 11:01 (11.15 h). nice 10, 1 BLAS thread, freepct guard (never fired), no pause, no kill.
+
+### Controls (e100b_read.out): all PASS
+- KAN: the δκ code on the stored convention-A W2P4/W4P4 checkpoints reproduces the stored R^c_T0(1) = 2.2552242844155943, diff 0.0.
+- KA-t0, at all four new geometries and at convention A: `exp100_t0` OFF equals the route t0, diff 0.0. Δ_t0 = t0_on − t0_off = 0 at all four (W ≤ 4, as registered).
+- The route's own guards at B0 W2, B0 W4, B1 W2, B1 W4:
+  - 48 nodes, t0, tsad, summary present;
+  - planted must-fire FIRES and matches its prediction (impact 1.0e-06);
+  - B2b rel 0.0;
+  - t0 refined vs unrefined and residue impact within bounds.
+  - Woodbury does not fire (reported only, as in the route).
+- Every node at B1: 0 unconverged G calls.
+- Plant: δκ(B1) × 1.02 moves Δ_B to its prediction, diff 0.0.
+- Free κ_lat(2, 4) at B0 and B1 equals part A's chain T(1) and T(2) kappa12, bitwise.
+- Stale-file guards PASS. Merge refusals self-tested in preflight.
+
+### Results (exp081d_results/exp100_B.json)
+| geometry | δκ(2, 4) | σ | R_D = δκ/κ_free | bracket δκ/κ_lat | κ_lat(2, 4) |
+|---|---|---|---|---|---|
+| convention A (gaps 5/4, hT 4, Ny 16), IR-unconverged | 0.039827310 | — | 1.0045 | 2.2552 | 0.017660 |
+| B0 = T(1) (gaps 8, hT 4, Ny 16) | 0.053077658 | 1.9e-11 | 1.3387 | 2.3258 | 0.022821 |
+| B1 = T(2) (gaps 16, hT 8, Ny 32) | 0.083760845 | 1.8e-11 | 2.1126 | 2.6545 | 0.031554 |
+
+- **Δ_B = +0.366319 ± 2.7e-10, against τ = 0.01. Registered branch: the σ side has an IR (Lt) bias at k = 1.**
+
+### Analysis
+- **The registered rule.** |Δ_B| exceeds τ by a factor of 37, so the branch is "IR bias". The numerical error (2.7e-10) is irrelevant at this size.
+- **Registered "cannot" (iv) applies.** δκ(B1) is not a converged value either, since a single σ step gives no tail. So no absolute δκ at k = 1 is determined, and R_D(1) is not determined.
+- **Descriptive comparisons (no fit, k = 1 only):**
+  - B0 → B1: δκ rises 57.8% and the free κ_lat rises 38.3%. So at k = 1, δκ is more IR-sensitive than the free strip coefficient, not less.
+  - The bracket δκ/κ_lat moves 2.326 → 2.655 (+14%). So the σ-side bias is not just inherited from the normaliser.
+  - Convention A → B0 changes only the gaps (4-5 → 8; hT and Ny unchanged). δκ rises 33% and κ_lat 29%.
+  - So at these sizes δκ is sensitive to the x-gaps as well as Lt.
+- **Consequence for the stored series.** The convention-A R_D series (1.00, 1.94, 2.95, 4.00, 5.09 for k = 1 … 3) is IR-unconverged on the σ side as well as in the normaliser.
+  - At k = 1 the B1 value is already 2.1× the convention-A value, and still moving.
+  - Nothing here measures the bias at k ≥ 2, so whether the k-trend (r = 1.616 under R_D) survives is unknown.
+  - That trend statistic is now **unverified**, not just "under re-check".
+- **The registered branch action cannot be executed as written.** It names "width pairs at the converged geometry G*", but part A found no G*: the free chain is not converged at 1% within the affordable boxes. So the next step is the Bridge's call, as registered.
+- **Cost against the estimate:** 11.15 h against about 5 h.
+  - Phase 3: 16,883 s against about 7,000. Phase 4: 14,619 s against 6,300. Phase 5: 5,250 s against 4,000.
+  - Cause: per-core speed on a shared box. CPU time was 97% of wall; load reached 9.7-13.8 on 10 cores (4 performance + 6 efficiency). Per-core speed, not core share: **partially verified** (the P/E placement itself was not observed).
+  - The t0 stages were also not in the probe: route t0 at B1 W4 took 6455 s, and `exp100_t0` B1 W4 took 14,619 s wall.
+
+### Grades
+- Δ_B value and branch: **verified**. All controls PASS; the KA split is bitwise; KAN reproduces the stored value; the plant moves Δ_B to its prediction.
+  - The δκ pipeline is the established `exp081d_analyze.S_T`, used verbatim. There is no second, independent implementation of S_T here.
+- "δκ is more IR-sensitive than κ_free at k = 1": **partially verified** (one doubling, one k).
+- "The σ-side bias is not just the normaliser's": **partially verified** (the bracket moves 14% on one step).
+- Anything at k ≥ 2: **not measured**.
+
+### Next steps
+- To the Bridge, nothing started:
+  - Registered branch "IR bias", but G* does not exist (part A).
+  - Possible directions, each needing a new registration:
+    - (1) a box chain on the σ side at k = 1 (T(4) is over the envelope; at least needs a cost probe);
+    - (2) an IR extrapolation ansatz, with its own control;
+    - (3) record δκ at k = 1 as IR-undetermined and stop the R(k) programme at the current geometry.
+  - Whether the top-level correction notice (e8c3db9) should now say that the σ side is IR-biased too.

@@ -1,0 +1,71 @@
+=== run_100b start 2026-11-28 23:52:08 PID 1563; freepct_guard 1567; venv 3.14.5 2.4.3 1.17.1
+selftest good split: merged 48 nodes + t0 -> PASS
+selftest planted 'overlap': REFUSED -> PASS (node g|0.000000000000000 in parts 0 and 1)
+selftest planted 'missing node': REFUSED -> PASS (node union is not the 48 C-nodes (47 present))
+selftest planted 't0 in part 2': REFUSED -> PASS (part 2 carries t0/tsad (only part 0 may))
+selftest planted 'ranks differ': REFUSED -> PASS (part 1 install ranks differ from part 0)
+selftest planted 'check key in part': REFUSED -> PASS (part 0 carries check-stage keys ['n1c'])
+selftest planted 'part 0 without tsad': REFUSED -> PASS (part 0 lacks tsad)
+=== preflight PASS (merge selftest, exp100_B DRY)
+=== GATE KA 2026-11-28 23:52:09: free 67% -> LAUNCH (pgate next)
+=== e100b_ka_p1 start 2026-11-28 23:52:09 args: exp100_route.py 2 4 4 --gL 5 --gR 5 --hT 4 --Ny 16 --production-only --nodes 0:6 --tag-suffix _kap0
+=== e100b_ka_p3 start 2026-11-28 23:52:09 args: exp100_route.py 2 4 4 --gL 5 --gR 5 --hT 4 --Ny 16 --production-only --nodes 20:34 --tag-suffix _kap2
+=== e100b_ka_p2 start 2026-11-28 23:52:09 args: exp100_route.py 2 4 4 --gL 5 --gR 5 --hT 4 --Ny 16 --production-only --nodes 6:20 --tag-suffix _kap1
+=== e100b_ka_p4 start 2026-11-28 23:52:09 args: exp100_route.py 2 4 4 --gL 5 --gR 5 --hT 4 --Ny 16 --production-only --nodes 34:48 --tag-suffix _kap3
+=== e100b_ka_p1 rc 0 2026-11-28 23:57:32 # exit 0; wall 53 s; PEAK tree footprint 0.065 GB (MEM = phys_footprint; CMPRS 0.000 GB of it compressed)
+=== e100b_ka_p2 rc 0 2026-11-28 23:57:43 # exit 0; wall 64 s; PEAK tree footprint 0.065 GB (MEM = phys_footprint; CMPRS 0.000 GB of it compressed)
+=== e100b_ka_p3 rc 0 2026-11-28 23:57:43 # exit 0; wall 64 s; PEAK tree footprint 0.066 GB (MEM = phys_footprint; CMPRS 0.000 GB of it compressed)
+=== e100b_ka_p4 rc 0 2026-11-28 23:57:53 # exit 0; wall 75 s; PEAK tree footprint 0.065 GB (MEM = phys_footprint; CMPRS 0.000 GB of it compressed)
+merged 4 parts -> exp081d_results/sigma_W2_P4_box4_c2_cp12_sc3.0_dd0_gL5_gR5_hT4_Ny16_ka100_ckpt.json: 48 nodes + t0 + tsad
+=== e100b_ka_chk start 2026-11-28 23:57:53 args: exp100_route.py 2 4 4 --gL 5 --gR 5 --hT 4 --Ny 16 --tag-suffix _ka100
+=== e100b_ka_chk rc 0 2026-11-29 00:02:44 # exit 0; wall 21 s; PEAK tree footprint 0.062 GB (MEM = phys_footprint; CMPRS 0.000 GB of it compressed)
+=== stale-file guard PASS: exp081d_results/sigma_W2_P4_box4_c2_cp12_sc3.0_dd0_gL5_gR5_hT4_Ny16_ka100_ckpt.json (d2994281496d38a1)
+KA comparator plant: one node moved by one ulp is reported                           PASS ['g|0.004609841438320']
+KA split-vs-whole: 50 keys + n1c arms BITWISE                                        PASS mismatches 0 []
+all controls PASS
+=== KA PASS 2026-11-29 00:02:44
+=== GATE B0 2026-11-29 00:02:45: free 68% -> LAUNCH (pgate next)
+=== e100b_B0W4 start 2026-11-29 00:02:45 args: exp100_route.py 4 4 4 --gL 8 --gR 8 --hT 4 --Ny 16
+=== e100b_B0W2 start 2026-11-29 00:02:45 args: exp100_route.py 2 4 4 --gL 8 --gR 8 --hT 4 --Ny 16
+=== e100b_B0W2 rc 0 2026-11-29 00:16:59 # exit 0; wall 584 s; PEAK tree footprint 0.096 GB (MEM = phys_footprint; CMPRS 0.000 GB of it compressed)
+=== e100b_B0W4 rc 0 2026-11-29 00:22:28 # exit 0; wall 913 s; PEAK tree footprint 0.116 GB (MEM = phys_footprint; CMPRS 0.027 GB of it compressed)
+=== stale-file guard PASS: exp081d_results/sigma_W4_P4_box4_c2_cp12_sc3.0_dd0_gL8_gR8_hT4_Ny16_ckpt.json (6c3b29dcdd98a746)
+=== stale-file guard PASS: exp081d_results/sigma_W2_P4_box4_c2_cp12_sc3.0_dd0_gL8_gR8_hT4_Ny16_ckpt.json (e88a8d4a482a8aa5)
+=== e100b_t0_B0W4 start 2026-11-29 00:22:28 args: exp100_t0.py 4 4 -53.32704478554899 8 8 4 16
+=== e100b_t0_B0W2 start 2026-11-29 00:22:28 args: exp100_t0.py 2 4 -45.04508847786637 8 8 4 16
+=== e100b_t0_B0W2 rc 0 2026-11-29 00:28:55 # exit 0; wall 117 s; PEAK tree footprint 0.079 GB (MEM = phys_footprint; CMPRS 0.000 GB of it compressed)
+=== e100b_t0_B0W4 rc 0 2026-11-29 00:30:19 # exit 0; wall 201 s; PEAK tree footprint 0.094 GB (MEM = phys_footprint; CMPRS 0.000 GB of it compressed)
+=== GATE B1W4 2026-11-29 00:30:19: free 68% -> LAUNCH (pgate next)
+=== e100b_B1W4_p1 start 2026-11-29 00:30:19 args: exp100_route.py 4 4 4 --gL 16 --gR 16 --hT 8 --Ny 32 --production-only --nodes 0:6 --tag-suffix _bp0
+=== e100b_B1W4_p2 start 2026-11-29 00:30:19 args: exp100_route.py 4 4 4 --gL 16 --gR 16 --hT 8 --Ny 32 --production-only --nodes 6:20 --tag-suffix _bp1
+=== e100b_B1W4_p3 start 2026-11-29 00:30:19 args: exp100_route.py 4 4 4 --gL 16 --gR 16 --hT 8 --Ny 32 --production-only --nodes 20:34 --tag-suffix _bp2
+=== e100b_B1W4_p4 start 2026-11-29 00:30:19 args: exp100_route.py 4 4 4 --gL 16 --gR 16 --hT 8 --Ny 32 --production-only --nodes 34:48 --tag-suffix _bp3
+=== e100b_B1W4_p1 rc 0 2026-11-29 04:29:39 # exit 0; wall 14089 s; PEAK tree footprint 1.546 GB (MEM = phys_footprint; CMPRS 0.920 GB of it compressed)
+=== e100b_B1W4_p2 rc 0 2026-11-29 05:01:55 # exit 0; wall 16026 s; PEAK tree footprint 1.464 GB (MEM = phys_footprint; CMPRS 0.877 GB of it compressed)
+=== e100b_B1W4_p3 rc 0 2026-11-29 05:11:54 # exit 0; wall 16624 s; PEAK tree footprint 1.491 GB (MEM = phys_footprint; CMPRS 0.537 GB of it compressed)
+=== e100b_B1W4_p4 rc 0 2026-11-29 05:16:12 # exit 0; wall 16883 s; PEAK tree footprint 1.491 GB (MEM = phys_footprint; CMPRS 0.563 GB of it compressed)
+=== GATE B1W2 2026-11-29 05:16:12: free 74% -> LAUNCH (pgate next)
+=== e100b_B1W2_p1 start 2026-11-29 05:16:12 args: exp100_route.py 2 4 4 --gL 16 --gR 16 --hT 8 --Ny 32 --production-only --nodes 0:6 --tag-suffix _bp0
+=== e100b_B1W2_p2 start 2026-11-29 05:16:12 args: exp100_route.py 2 4 4 --gL 16 --gR 16 --hT 8 --Ny 32 --production-only --nodes 6:20 --tag-suffix _bp1
+=== e100b_B1W2_p3 start 2026-11-29 05:16:12 args: exp100_route.py 2 4 4 --gL 16 --gR 16 --hT 8 --Ny 32 --production-only --nodes 20:34 --tag-suffix _bp2
+=== e100b_B1W2_p4 start 2026-11-29 05:16:12 args: exp100_route.py 2 4 4 --gL 16 --gR 16 --hT 8 --Ny 32 --production-only --nodes 34:48 --tag-suffix _bp3
+=== e100b_t0_B1W4 start 2026-11-29 05:16:12 args: exp100_t0.py 4 4 -202.43343633880664 16 16 8 32
+=== e100b_B1W2_p1 rc 0 2026-11-29 08:33:23 # exit 0; wall 11560 s; PEAK tree footprint 1.327 GB (MEM = phys_footprint; CMPRS 0.371 GB of it compressed)
+=== e100b_B1W2_p2 rc 0 2026-11-29 08:56:23 # exit 0; wall 12941 s; PEAK tree footprint 1.211 GB (MEM = phys_footprint; CMPRS 0.348 GB of it compressed)
+=== e100b_B1W2_p3 rc 0 2026-11-29 09:05:31 # exit 0; wall 13488 s; PEAK tree footprint 1.211 GB (MEM = phys_footprint; CMPRS 0.260 GB of it compressed)
+=== e100b_B1W2_p4 rc 0 2026-11-29 09:08:40 # exit 0; wall 13678 s; PEAK tree footprint 1.212 GB (MEM = phys_footprint; CMPRS 0.406 GB of it compressed)
+=== e100b_t0_B1W4 rc 0 2026-11-29 09:24:22 # exit 0; wall 14619 s; PEAK tree footprint 1.175 GB (MEM = phys_footprint; CMPRS 1.041 GB of it compressed)
+merged 4 parts -> exp081d_results/sigma_W4_P4_box4_c2_cp12_sc3.0_dd0_gL16_gR16_hT8_Ny32_100B_ckpt.json: 48 nodes + t0 + tsad
+merged 4 parts -> exp081d_results/sigma_W2_P4_box4_c2_cp12_sc3.0_dd0_gL16_gR16_hT8_Ny32_100B_ckpt.json: 48 nodes + t0 + tsad
+=== GATE checks 2026-11-29 09:24:22: free 75% -> LAUNCH (pgate next)
+=== e100b_B1W4_chk start 2026-11-29 09:24:22 args: exp100_route.py 4 4 4 --gL 16 --gR 16 --hT 8 --Ny 32 --tag-suffix _100B
+=== e100b_B1W2_chk start 2026-11-29 09:24:22 args: exp100_route.py 2 4 4 --gL 16 --gR 16 --hT 8 --Ny 32 --tag-suffix _100B
+=== e100b_t0_B1W2 start 2026-11-29 09:24:22 args: exp100_t0.py 2 4 -164.76732933270668 16 16 8 32
+=== e100b_B1W2_chk rc 0 2026-11-29 10:25:49 # exit 0; wall 3417 s; PEAK tree footprint 1.336 GB (MEM = phys_footprint; CMPRS 0.324 GB of it compressed)
+=== e100b_t0_B1W2 rc 0 2026-11-29 10:56:11 # exit 0; wall 5239 s; PEAK tree footprint 0.890 GB (MEM = phys_footprint; CMPRS 0.646 GB of it compressed)
+=== e100b_B1W4_chk rc 0 2026-11-29 10:56:23 # exit 0; wall 5250 s; PEAK tree footprint 1.626 GB (MEM = phys_footprint; CMPRS 0.433 GB of it compressed)
+=== stale-file guard PASS: exp081d_results/sigma_W4_P4_box4_c2_cp12_sc3.0_dd0_gL16_gR16_hT8_Ny32_100B_ckpt.json (841ce7ad16b4c0ba)
+=== stale-file guard PASS: exp081d_results/sigma_W2_P4_box4_c2_cp12_sc3.0_dd0_gL16_gR16_hT8_Ny32_100B_ckpt.json (6a0f0a7ebf494af7)
+=== e100b_read start 2026-11-29 10:56:23 args: exp100_B.py READ
+=== e100b_read rc 0 2026-11-29 11:01:03 # exit 0; wall 10 s; PEAK tree footprint 0.038 GB (MEM = phys_footprint; CMPRS 0.000 GB of it compressed)
+=== run_100b complete 2026-11-29 11:01:03

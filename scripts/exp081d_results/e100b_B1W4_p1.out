@@ -1,0 +1,10 @@
+[    769s] sigma_W4_P4_box4_c2_cp12_sc3.0_dd0_gL16_gR16_hT8_Ny32_bp0: N 576 Ny 32; 081c numerics installed (17 unique slices, low-rank residues; ranks {'max': 1, 'hist': {'1': 96}}) 3072 G, unconverged 0 (769s)
+[   7225s] t0 -202.433436338807  G calls 33096 unconverged 0 (6455s)
+[   7228s] tsad +212.423126249876  G calls 0 unconverged 0 (3s)
+[   8373s] g(0.0046) done: 5780 G, steps hist {'2': 4344, '1': 1436}, unconverged 0 (1146s)
+[   9419s] g(0.0240) done: 5780 G, steps hist {'2': 4333, '1': 1447}, unconverged 0 (1046s)
+[  10560s] g(0.0575) done: 5780 G, steps hist {'2': 4383, '1': 1397}, unconverged 0 (1141s)
+[  11703s] g(0.1032) done: 5780 G, steps hist {'2': 4420, '1': 1360}, unconverged 0 (1142s)
+[  12931s] g(0.1580) done: 5780 G, steps hist {'2': 4354, '1': 1426}, unconverged 0 (1228s)
+[  14087s] g(0.2187) done: 5780 G, steps hist {'2': 4217, '1': 1563}, unconverged 0 (1156s)
+[  14087s] production part done
