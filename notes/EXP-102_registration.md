@@ -888,3 +888,16 @@
   - (2) The binding issues are the small-s window error (7e-4 at R 4, non-monotone in R) and the negative-det (log-singular) nodes inside [1.5, 3].
   - (3) n = 16 is small against the window (2R = 8 = n/2 at R 4), so R-convergence here is confounded by the torus size.
   - **The next prep measurement (W2):** the same comparison on the clean dense n = 32 W2 torus at R = 4 / 6 / 8, which separates the window from the torus size and shows whether the [1.5, 3] negative-det nodes vanish as R grows. Measured-pace estimate: about 1-1.5 h on 1 process (dense N = 1024 x Ny 32, about 0.5 GiB per array, peak about 2 GiB with margin; RAM checked at launch).
+
+## G4 prep W2 (written BEFORE running; Bridge GO as prep, 2026-11-30 ~05:40): windowed vs full g on the clean dense n = 32 W2 torus, R = 4 / 6 / 8
+- **Measured:** (i) the C-weighted g_R - g_full over the panels 0-0.5-1.5-3 (cpts 12, 36 nodes). Both sides use the production inner npt 40, so only the window varies. (ii) Per node, the number of sectors with det(1 + M) < 0, windowed and full. (iii) The same for Tr M.
+  - s > 3 is not computed: W1 showed its C-weight is <= 3.4e-6 abs at n = 16; carried as a bound, not re-measured.
+- **The bound G4 uses:** A4d, "G4 decision bound: remainder on dk < 2e-4 rel" (exp102_g4.py READ). Following the Bridge, the window test is (b) <= 1/10 of it, i.e. **<= 2e-5 relative on C[g] over s <= 3.**
+  - Caveat: dk is a width-pair difference, so a C[g] error could be amplified in dk by |C[g]| / |Delta_W C[g]|. That factor is not measured at n = 32 W2 alone; this is a proxy, stated.
+- **Decision rule (numeric, fixed now). The restricted-window route ONLY IF ALL hold:**
+  - (a) the C-weighted window error over s <= 3 falls MONOTONICALLY across R = 4 / 6 / 8 (in absolute value);
+  - (b) at R = 8 it is <= 2e-5 relative to the full C[g] over s <= 3;
+  - (c) no node at s <= 3 has a negative det(1 + M_window) in any sector for R >= 6.
+  - Otherwise: the full-torus Krylov route.
+- **RAM:** peak projected from >= 3 sizes (one-node probes at n = 16, 24, 32) + 20%, checked against free RAM at launch, keeping >= 4 GiB free. Time from the same probe.
+- **For the redesign, whichever route (Bridge):** the FULL g has genuine negative-det sectors at s >= 7.7 (W1, n = 16). G4's pause rule must not fire on real crossings. The redesign states the s-range, or an explicit treatment of the log singularity with a weight bound, so that "det(1 + M) < 0 at a node -> pause" catches only defects.
