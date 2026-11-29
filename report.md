@@ -13378,3 +13378,88 @@ Reading Δ_B = [δκ(B1) − δκ(B0)]/δκ(B1), τ = 0.01.
     - (2) an IR extrapolation ansatz, with its own control;
     - (3) record δκ at k = 1 as IR-undetermined and stop the R(k) programme at the current geometry.
   - Whether the top-level correction notice (e8c3db9) should now say that the σ side is IR-biased too.
+
+## EXP-100 step (d) RESULT: the prescription-A counterterm carries the IR shift and over-corrects it: PARTLY EXPLAINS, OVERSHOOT (2026-11-29 12:34) [model: Opus 5.5]
+**Units: dk (pair slope, S per Ny per unit 1/W); R_D values over kappa_free.**
+
+### Goal
+Test whether EXP-100 part B's IR shift of raw dk(2, 4) at k = 1 (Delta_B = +0.366) is the box integral of the prescription-A counterterm (T54's mechanism). Registration: notes/EXP-100d_registration.md (3b18f04), amendment 1 (2bd2ebc).
+
+### Method
+- `exp100_d.py` (a geometry copy of exp085c_run.py; pieces() verbatim): X_cA = 1/2 Sum_3D c_A sigma-dot per geometry.
+- dY = the pair slope of X_cA; dk_corr = dk - dY.
+- PRIMARY Delta_corr = [dk_corr(B1) - dk_corr(B0)]/dk(B1); rho = Delta_corr/Delta_B; tau = 0.01.
+- Run 1 STOPPED on a control: the fixed-index plant at site 18 could not fire at B1, where it sits at the wall. Amendment 1 moved the plant to argmax |c_A sigma-dot|. Run 2 (run_100d2.txt) 11:58-12:34, rc 0 throughout.
+
+### Controls: all PASS (e100d2_*.out)
+- KA at convention A: 10 rows bitwise vs stored exp085c.
+- Per GEOM:
+  - T_sad two ways;
+  - **saddle_term_c == the EXP-100 route's stored tsad, bitwise**;
+  - identity KA <= 1.1e-13;
+  - amended plant fires on prediction (ratio 1.0000);
+  - **run 2 == run 1 bitwise** (X_cA, X_Lam, Tsad, Sigma3D, c_A) at the three geometries run 1 reached.
+- READ:
+  - KAN-Y and KAN-corr reproduce the stored Y(1) and R_corr^A(1) to 1e-12;
+  - zero control bitwise;
+  - the 1.02 plant on prediction;
+  - band self-tests.
+
+### Results (exp081d_results/exp100d.json)
+| | dk | dY_A | dk_corr = dk - dY_A | R_D | R_D,corr |
+|---|---|---|---|---|---|
+| B0 = T(1) | +0.053077658 | +0.051283580 | +0.001794078 | 1.3387 | +0.0453 |
+| B1 = T(2) | +0.083760845 | +0.086191426 | -0.002430581 | 2.1126 | -0.0613 |
+
+- Raw Delta_B = +0.366319. **PRIMARY Delta_corr = -0.050437, so rho = -0.1377. Registered reading: PARTLY EXPLAINS, with the OVERSHOOT flag.**
+- Secondary (self-normalised): +1.738, flagged ILL-CONDITIONED (|dk_corr(B1)| is 3% of |dk(B1)|). Descriptive only.
+
+### Descriptive additions (Bridge ask; not in the registered reading; exp100d_desc.json, e100d_desc.out; KA vs stored 085c bulk R_corr(1) PASS)
+| geometry | Sigma3D W2 / W4 | per y-layer W2 / W4 | <c_A> (sigma-dot weighted) W2 / W4 |
+|---|---|---|---|
+| convention A | -34.11 / -39.65 | -2.132 / -2.478 | -0.0643 / -0.0624 |
+| B0 | -34.41 / -40.78 | -2.151 / -2.549 | -0.0662 / -0.0659 |
+| B1 | -70.04 / -86.22 | -2.189 / -2.694 | -0.0862 / -0.0860 |
+
+- **Both factors carry box dependence.**
+  - <c_A> grows 30% in magnitude from B0 to B1 (c_A/c_bulk 0.58 -> 0.76, toward bulk).
+  - The pair slope of Sigma3D grows 27% (-1.593 -> -2.023).
+  - Their product matches dY_A's +68% change (1.30 x 1.27 = 1.65).
+- **Sum sigma-dot per y-layer does NOT fall with box size** at this step: +1.8% (W2) and +5.7% (W4) from B0 to B1. The outside reader's "falls like 1/X" is not seen here (one step).
+- **Bulk c** (the torus value, both stored ends):
+
+| c end | dY B0 / B1 | dk_corr B0 / B1 | Delta_corr | rho |
+|---|---|---|---|---|
+| hi c(384) = -0.11411 | +0.09090 / +0.11539 | -0.03782 / -0.03163 | +0.0739 | +0.20 |
+| lo c(384) + 3 Delta = -0.12458 | +0.09924 / +0.12598 | -0.04617 / -0.04222 | +0.0471 | +0.13 |
+
+  - The same sign as raw (undershoot). Bulk-corrected dk is NEGATIVE at both boxes. It still moves 20% (hi) or 9% (lo) of its own value per doubling.
+
+### Analysis
+- **At k = 1, raw dk is almost entirely the A counterterm's box integral:** dY_A/dk = 0.966 (B0) and 1.029 (B1). dY_A also moves more than dk (+68% against +58%).
+- So the 37% IR shift of raw dk is mostly the counterterm piece. This is T54's mechanism: a coupling counterterm times a box-integrated sigma-dot whose W-dependence is IR. The registered reading is PARTLY EXPLAINS (OVERSHOOT): A removes 114% of the shift.
+- **The residual after any counterterm is small against raw dk, but not small against itself.**
+  - Under A, dk_corr crosses zero (+0.0018 -> -0.0024).
+  - Under bulk c, dk_corr is about -0.03 to -0.05 and still moving 9-20% per doubling.
+  - The corrected O(N^0) strip coefficient at k = 1 is a small difference of IR-sensitive pieces. Its value and even its sign under A are not determined by these two boxes.
+- **Where the box dependence sits.** In BOTH c_A (+30%, by construction, as the second-round reader said) and the sigma-dot box integral (+27%). Neither alone carries it.
+- **Not used as evidence:** the bulk-corrected dk is negative, as both outside readers guessed by analogy with dF. That is descriptive, one k, IR-unconverged, and it is not a test of the guess.
+
+### Grades
+- Registered reading (PARTLY EXPLAINS, OVERSHOOT): **verified**. All controls PASS; run 2 reproduces run 1 bitwise.
+- "Raw dk at k = 1 is about 97-103% dY_A": **verified** (the values above).
+- "The box dependence sits in both c_A and sigma-dot": **partially verified** (one step, k = 1).
+- "Sum sigma-dot does not fall like 1/X": **partially verified** (one step; per-layer values rise slightly).
+- Any statement about the corrected dk's sign or limit: **unverified**.
+
+### What (d) cannot settle (as registered)
+- k = 1 only (lattice scale).
+- One IR step, so no convergence.
+- Prescription A itself is open (a457622). The bulk numbers here are descriptive.
+- It is not a direct test of the non-saddle background.
+
+### Next steps
+- Purity (EXP-100p) is running. Then line 2 (EXP-100L2).
+- To the Bridge:
+  - The IR question is now mostly a COUNTERTERM question at k = 1. Is the bulk c (a true constant) the right subtraction? Then the residual is about -0.04 and still moving 9-20%. A fails to be IR-stable by over-correcting.
+  - Is a third box (T(4)) on the counterterm pieces affordable? GEOM is cheap relative to routes, but dk itself at T(4) is not.

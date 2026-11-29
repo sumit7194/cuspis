@@ -1,0 +1,15 @@
+KA bulk [hi c(384)]: convention-A (dk - dY_bulk)/kappa_A(1) == stored 085c READ R_corr(1) (5e-6 abs) PASS  -2.218492 vs -2.21849
+KA bulk [lo c(384)+3Delta]: convention-A (dk - dY_bulk)/kappa_A(1) == stored 085c READ R_corr(1) (5e-6 abs) PASS  -2.629095 vs -2.62910
+per geometry (DESCRIPTIVE): Sigma3D = Sum_3D sigdot; per-layer = Sigma3D/Ny; <c_A> = 2 X_cA/Sigma3D
+  A  W2: Sigma3D -3.411312e+01  per-layer -2.132070e+00  X_cA +1.096194625  <c_A> -0.064268
+  A  W4: Sigma3D -3.965227e+01  per-layer -2.478267e+00  X_cA +1.236183678  <c_A> -0.062351
+  B0 W2: Sigma3D -3.441160e+01  per-layer -2.150725e+00  X_cA +1.139006702  <c_A> -0.066199
+  B0 W4: Sigma3D -4.078467e+01  per-layer -2.549042e+00  X_cA +1.344141022  <c_A> -0.065914
+  B1 W2: Sigma3D -7.004324e+01  per-layer -2.188851e+00  X_cA +3.019804993  <c_A> -0.086227
+  B1 W4: Sigma3D -8.622386e+01  per-layer -2.694496e+00  X_cA +3.709336398  <c_A> -0.086040
+  pair slope of Sigma3D at B0: -1.593267e+00
+  pair slope of Sigma3D at B1: -2.022578e+00
+A (as registered, repeated for comparison): Delta_corr -0.050437, rho -0.1377
+bulk [hi c(384)] c = -0.11410551: dY B0 +0.090900267 B1 +0.115393639; dk_corr B0 -0.037822609 B1 -0.031632794; Delta_corr +0.073899, rho +0.2017
+bulk [lo c(384)+3Delta] c = -0.12457826: dY B0 +0.099243216 B1 +0.125984622; dk_corr B0 -0.046165558 B1 -0.042223778; Delta_corr +0.047060, rho +0.1285
+DESCRIPTIVE: controls PASS

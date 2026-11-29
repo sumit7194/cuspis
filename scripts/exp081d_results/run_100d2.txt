@@ -1,0 +1,17 @@
+=== run_100d start 2026-11-29 11:58:16 PID 30423; freepct_guard 30436; venv 3.14.5 2.4.3 1.17.1
+=== GATE KA 2026-11-29 11:58:16: free 80% -> LAUNCH (pgate next)
+=== e100d2_KA start 2026-11-29 11:58:16 args: exp100_d.py KA
+=== e100d2_KA rc 0 2026-11-29 12:02:56 # exit 0; wall 10 s; PEAK tree footprint 0.043 GB (MEM = phys_footprint; CMPRS 0.000 GB of it compressed)
+=== GATE GEOM 2026-11-29 12:02:56: free 72% -> LAUNCH (pgate next)
+=== e100d2_G2B0 start 2026-11-29 12:02:56 args: exp100_d.py GEOM 2 B0
+=== e100d2_G2B0 rc 0 2026-11-29 12:07:37 # exit 0; wall 10 s; PEAK tree footprint 0.049 GB (MEM = phys_footprint; CMPRS 0.000 GB of it compressed)
+=== e100d2_G4B0 start 2026-11-29 12:07:37 args: exp100_d.py GEOM 4 B0
+=== e100d2_G4B0 rc 0 2026-11-29 12:12:18 # exit 0; wall 10 s; PEAK tree footprint 0.042 GB (MEM = phys_footprint; CMPRS 0.000 GB of it compressed)
+=== GATE B1 2026-11-29 12:12:18: free 68% -> LAUNCH (pgate next)
+=== e100d2_G2B1 start 2026-11-29 12:12:18 args: exp100_d.py GEOM 2 B1
+=== e100d2_G2B1 rc 0 2026-11-29 12:20:30 # exit 0; wall 222 s; PEAK tree footprint 1.236 GB (MEM = phys_footprint; CMPRS 0.093 GB of it compressed)
+=== e100d2_G4B1 start 2026-11-29 12:20:30 args: exp100_d.py GEOM 4 B1
+=== e100d2_G4B1 rc 0 2026-11-29 12:29:46 # exit 0; wall 286 s; PEAK tree footprint 0.717 GB (MEM = phys_footprint; CMPRS 0.218 GB of it compressed)
+=== e100d2_READ start 2026-11-29 12:29:46 args: exp100_d.py READ
+=== e100d2_READ rc 0 2026-11-29 12:34:27 # exit 0; wall 10 s; PEAK tree footprint 0.000 GB (MEM = phys_footprint; CMPRS 0.000 GB of it compressed)
+=== run_100d complete 2026-11-29 12:34:27

@@ -1,0 +1,17 @@
+KAN-Y: dY at convention A / kappa_A(1) == stored exp085c Y(1) (1e-12 rel)            PASS  1.981722537918129 vs 1.981722537918129
+KAN-corr: (dk - dY) at convention A / kappa_A(1) == stored R_corr^A(1) (1e-12 rel)   PASS  0.27350174649746556 vs 0.2735017464974654
+GEOM file W2 B0: its own checks passed and CUSPIS flags unset                        PASS  
+GEOM file W2 B1: its own checks passed and CUSPIS flags unset                        PASS  
+GEOM file W4 B0: its own checks passed and CUSPIS flags unset                        PASS  
+GEOM file W4 B1: its own checks passed and CUSPIS flags unset                        PASS  
+zero control: dY x 0 reproduces the raw Delta_B (exp100_B.json), bitwise             PASS  0.36631897057619234
+plant: c_A x 1.02 at B1 (dY(B1) x 1.02) moves Delta_corr to its prediction (1e-12 abs) PASS  +0.0e+00
+plant moves Delta_corr at all (a plant that cannot fail is not a plant)              PASS  
+band self-test -> EXPLAINS: the IR bias is the c                                     PASS  EXPLAINS: the IR bias is the c
+band self-test -> PARTLY EXPLAINS                                                    PASS  PARTLY EXPLAINS
+band self-test -> ELSEWHERE: the bias is not the                                     PASS  ELSEWHERE: the bias is not the
+B0: dk +0.053077658  dY_A +0.051283580  dk_corr +0.001794078  R_D 1.338719  R_D,corr 0.045250
+B1: dk +0.083760845  dY_A +0.086191426  dk_corr -0.002430581  R_D 2.112607  R_D,corr -0.061304
+raw Delta_B +0.366319; PRIMARY Delta_corr = [dk_corr(B1) - dk_corr(B0)]/dk(B1) = -0.050437; rho = Delta_corr/Delta_B = -0.1377 (OVERSHOOT: sign reversed)
+secondary (self-normalised) [dk_corr(B1) - dk_corr(B0)]/dk_corr(B1) = +1.738127  ILL-CONDITIONED (|dk_corr(B1)| < 0.25 |dk(B1)|), descriptive only
+READING: PARTLY EXPLAINS

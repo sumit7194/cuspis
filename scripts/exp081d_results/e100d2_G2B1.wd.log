@@ -1,0 +1,29 @@
+# cmd: ../.venv/bin/python -I -u -W ignore exp100_d.py GEOM 2 B1
+# caps: tree <= 5.0 GB, disk >= 5.0 GB, free swap >= 512.0 MB
+# memory trigger: system free < 10.0%, or free swap < 512.0 MB together with system free < 20%
+# disk mode: NO-KILL (Sumit 2026-11-25): disk inform < 10 GB, pause < 5, resume > 6, CRITICAL < 2; memory pause-on-red; caps/kill flags are accepted but ignored; caller pid 30423
+# pressure trigger: off
+# TREE_GB = MEM_GB (phys_footprint; CMPRS_GB is part of it; fixed 2026-11-26, older logs: TREE = MEM + CMPRS, a double count)
+# t_s  nproc  MEM_GB  CMPRS_GB  TREE_GB  disk_free_GB  swap_free_MB  sys_free_pct  pressure_level
+     0.6     1   0.104    0.000   0.104        31.96       1046.2           62              1
+    11.3     1   0.211    0.088   0.211        32.03       1046.2           61              1
+    22.0     1   0.225    0.088   0.225        32.12       1046.2           62              1
+    32.6     1   0.236    0.087   0.236        32.15       1046.2           62              1
+    43.2     1   0.249    0.088   0.249        32.24       1046.2           63              1
+    53.7     1   0.270    0.087   0.270        32.30       1046.2           63              1
+    64.3     1   0.289    0.087   0.289        32.30       1046.2           64              1
+    74.8     1   0.306    0.087   0.306        32.37       1046.2           64              1
+    85.3     1   0.330    0.087   0.330        31.87       1046.2           67              1
+    95.8     1   0.346    0.087   0.346        31.93       1046.2           67              1
+   106.4     1   0.364    0.087   0.364        32.02       1046.2           67              1
+   116.9     1   0.380    0.087   0.380        32.15       1046.2           68              1
+   127.5     1   0.396    0.087   0.396        32.21       1046.2           68              1
+   138.1     1   0.415    0.087   0.415        32.30       1046.2           70              1
+   148.7     1   0.436    0.087   0.436        31.86       1046.2           70              1
+   159.3     1   0.448    0.087   0.448        31.93       1046.2           70              1
+   169.9     1   0.465    0.087   0.465        32.02       1046.2           70              1
+   180.5     1   0.484    0.087   0.484        32.14       1046.2           70              1
+   191.0     1   0.500    0.087   0.500        32.24       1046.2           70              1
+   201.6     1   0.516    0.087   0.516        32.33       1046.2           70              1
+   212.2     1   1.236    0.093   1.236        31.92       1046.2           68              1
+# exit 0; wall 222 s; PEAK tree footprint 1.236 GB (MEM = phys_footprint; CMPRS 0.093 GB of it compressed)
