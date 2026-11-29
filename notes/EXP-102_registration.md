@@ -631,3 +631,23 @@
   - (b1'): the [6, 9] panel <= 1e-9 abs (guess).
 - **Cost (from the ckpt stats):** about 15 s per g node at s about 6, and 96 s per t0. So (b1) needs 96 + 192 new nodes (about 50-70 min), and (b2) 4 t0 evaluations (about 7 min). Under 2 h on 1 process.
 - **The result goes to Sumit through the Bridge, with the owed npt sweep, before any production number changes.**
+
+## A6. Amendment 6 (2026-11-30 ~00:20; Bridge rulings on A5)
+- **Records, verbatim (Bridge):** G2 = FAIL at both widths. G3 = UNSETTLED.
+- **On "invalid at any cpts" (Bridge / Neon):** too strong. A pole ON Re a = 1/2 needs a principal value or an indented line, not just more points. Corrected: the plain C-line quadrature is invalid there.
+- **STANDING RULE (A6.1):** every geometry used for a C-line object is root-scanned FIRST, before any value is computed:
+  - all finite roots of det(I + M C(z)), in every sector;
+  - a negative-real root is an on-line candidate;
+  - a candidate counts as a GENUINE on-line pole only if (i) its reciprocal partner is present (z and 1/z, since K(-a) = K(a)^T), and (ii) 50-digit |K(1/2 + is)| shows a pole signature: |K(s + 1e-3)|/|K(s + 1e-2)| > 5, where a simple pole gives about 10;
+  - a geometry with a genuine on-line pole is EXCLUDED, or treated with PV / an indented line, decided before computing.
+  - (ii) was added after the first scan (below) showed unpaired rounding candidates. It is applied uniformly, and the controls fix it.
+- **A6.2 Scan results (A6_rootscan.out, A6_rootverify.out/.json):**
+  - Controls: T12W4 fires (sector 0, +-0.5527, paired; HP ratio 9.36, |K| 7.6e6). T12W2 is clean. No-root control (T12W4 sector 0, s 1.7): ratio 0.95.
+  - **Production, every sigma_* checkpoint tag (31 geometries):** W2 / W3 / W4 have no candidates. All W >= 5 geometries (W5 / 6 / 8 / 10 / 12) show negative-real candidates, mostly at s 5.8-6.6, a few at s 3.4-4.1.
+  - **EVERY one is UNPAIRED and fails the HP test** (max ratio 1.68). They are rounding-level pencil eigenvalues (|z| about e^{-2 pi 6} = 4e-17, or 1/z of 1e9-1e11). **No genuine on-line pole in any production geometry.** Grade: verified by the HP test and the controls. Consequence: no production finding. The large |K| at s about 6 (1e16) is the known e^{2 pi s} growth, not a pole.
+  - **G4 tori:** PTorus L 32 W4 has a GENUINE on-line pole (sector 0, +-1.2644, paired), which excludes it. L 32 W2 and L 64 / 128 at W 2 / 4 are clean. So G4's n-check uses L 64 / 128 (and 256 if affordable); the L 32 row is excluded by root.
+- **A6.3 G2 at W4:** on a root-scanned geometry, picked by the scan and not by the identity's value: a larger dense torus (n = 16 or 20; the massless physics). Massive variant only as a fallback.
+- **A6.4 G2 W2's 2.3e-8:** one variable at a time: t0's INNER path npt 64 -> 128, then its RESIDUE M 32 -> 64. If neither moves it: STOP and report.
+- **A6.5 G3:** both steps. n = 32 is excluded for the recorded geometric reason (a genuine root, found by the scan and not chosen by value), AND n = 512 (A_trace) is added, so the band rests on four sizes. **Label: "UNSETTLED as registered; PROCEED on n >= 64 (post-registration, n = 32 excluded by root)"**, if that is what n = 512 gives.
+- **A6.6 (b) flag (Bridge):** my (b4) prediction used the gate-(a) residual +1.118e-5, which I had called "not yet read". Matching it to the stored t0 s_cut gap IS reading it. **The (b4) prediction is recorded as INFORMED by that residual, not blind.** (b) also reports the dk impact of a 1.1e-5 shift in t0 at B0W4 on dk(2, 4), absolute and relative. Beyond any stated error, it goes to Sumit through the Bridge.
+- **Order:** root scans (done) -> (b) and A6.4 on 1 process each -> A6.3 and A6.5 -> G4 re-cost.

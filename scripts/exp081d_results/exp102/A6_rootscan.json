@@ -1,0 +1,678 @@
+{
+ "res": {
+  "CONTROL must-fire T12W4 (dense periodic)": {
+   "online": [
+    [
+     0,
+     [
+      -0.552701,
+      0.552701
+     ]
+    ]
+   ],
+   "unit_roots": 0,
+   "complex_roots": 0
+  },
+  "CONTROL clean T12W2 (dense periodic)": {
+   "online": [],
+   "unit_roots": 0,
+   "complex_roots": 0
+  },
+  "Lx 30 Lt 20 Ny 40 W 10 cut x 10-19 t 9 (3 tags)": {
+   "online": [
+    [
+     1,
+     [
+      6.164217
+     ]
+    ],
+    [
+     2,
+     [
+      6.05229
+     ]
+    ],
+    [
+     4,
+     [
+      6.036537
+     ]
+    ],
+    [
+     5,
+     [
+      6.167913
+     ]
+    ],
+    [
+     7,
+     [
+      6.177606,
+      6.189836
+     ]
+    ],
+    [
+     8,
+     [
+      6.07926,
+      6.323858
+     ]
+    ],
+    [
+     9,
+     [
+      5.822364,
+      5.891193
+     ]
+    ],
+    [
+     10,
+     [
+      6.229948
+     ]
+    ],
+    [
+     12,
+     [
+      5.874931,
+      6.005514,
+      6.085549
+     ]
+    ],
+    [
+     13,
+     [
+      6.25016
+     ]
+    ],
+    [
+     14,
+     [
+      6.027109,
+      6.063819,
+      6.363304
+     ]
+    ],
+    [
+     15,
+     [
+      6.260403
+     ]
+    ],
+    [
+     16,
+     [
+      6.121892,
+      6.142699
+     ]
+    ],
+    [
+     17,
+     [
+      -3.436916,
+      5.971224,
+      5.979224,
+      6.230302
+     ]
+    ],
+    [
+     18,
+     [
+      6.078715,
+      6.266533
+     ]
+    ],
+    [
+     19,
+     [
+      5.987916,
+      6.299416,
+      6.54197
+     ]
+    ],
+    [
+     20,
+     [
+      5.995543,
+      6.209319
+     ]
+    ]
+   ],
+   "unit_roots": 0,
+   "complex_roots": 12
+  },
+  "Lx 36 Lt 24 Ny 48 W 12 cut x 12-23 t 11 (2 tags)": {
+   "online": [
+    [
+     1,
+     [
+      5.878234,
+      5.920127
+     ]
+    ],
+    [
+     4,
+     [
+      5.804714,
+      5.870177,
+      5.904655
+     ]
+    ],
+    [
+     5,
+     [
+      5.990985
+     ]
+    ],
+    [
+     6,
+     [
+      5.895021
+     ]
+    ],
+    [
+     7,
+     [
+      -4.139004,
+      -3.584008,
+      5.805376
+     ]
+    ],
+    [
+     8,
+     [
+      5.951772
+     ]
+    ],
+    [
+     9,
+     [
+      5.93038
+     ]
+    ],
+    [
+     10,
+     [
+      5.928559,
+      6.053207
+     ]
+    ],
+    [
+     11,
+     [
+      5.863143,
+      6.11268,
+      6.158789,
+      6.332322
+     ]
+    ],
+    [
+     12,
+     [
+      5.921082,
+      5.935402,
+      6.004296,
+      6.060669
+     ]
+    ],
+    [
+     14,
+     [
+      5.970955
+     ]
+    ],
+    [
+     15,
+     [
+      6.192663,
+      6.234259
+     ]
+    ],
+    [
+     16,
+     [
+      5.998331,
+      6.33962,
+      6.440606
+     ]
+    ],
+    [
+     17,
+     [
+      5.943743
+     ]
+    ],
+    [
+     18,
+     [
+      -3.556556,
+      5.935034
+     ]
+    ],
+    [
+     19,
+     [
+      6.02902,
+      6.044443,
+      6.083741,
+      6.156679,
+      6.184969
+     ]
+    ],
+    [
+     20,
+     [
+      5.869004,
+      5.946328,
+      5.980738,
+      6.012052,
+      6.022,
+      6.209204
+     ]
+    ],
+    [
+     21,
+     [
+      5.901727,
+      5.945322,
+      6.093315,
+      6.14588
+     ]
+    ],
+    [
+     22,
+     [
+      6.059477,
+      6.161251,
+      6.194934
+     ]
+    ],
+    [
+     23,
+     [
+      6.005481,
+      6.021293,
+      6.043051,
+      6.135222
+     ]
+    ],
+    [
+     24,
+     [
+      5.884859,
+      5.934267,
+      6.072677,
+      6.218779
+     ]
+    ]
+   ],
+   "unit_roots": 0,
+   "complex_roots": 34
+  },
+  "Lx 30 Lt 20 Ny 40 W 2 cut x 14-15 t 9 (1 tags)": {
+   "online": [],
+   "unit_roots": 0,
+   "complex_roots": 0
+  },
+  "Lx 24 Lt 20 Ny 40 W 2 cut x 11-12 t 9 (1 tags)": {
+   "online": [],
+   "unit_roots": 0,
+   "complex_roots": 0
+  },
+  "Lx 28 Lt 24 Ny 48 W 2 cut x 13-14 t 11 (1 tags)": {
+   "online": [],
+   "unit_roots": 0,
+   "complex_roots": 0
+  },
+  "Lx 12 Lt 8 Ny 16 W 2 cut x 5-6 t 3 (10 tags)": {
+   "online": [],
+   "unit_roots": 0,
+   "complex_roots": 0
+  },
+  "Lx 34 Lt 16 Ny 32 W 2 cut x 16-17 t 7 (5 tags)": {
+   "online": [],
+   "unit_roots": 0,
+   "complex_roots": 0
+  },
+  "Lx 18 Lt 8 Ny 16 W 2 cut x 8-9 t 3 (1 tags)": {
+   "online": [],
+   "unit_roots": 0,
+   "complex_roots": 0
+  },
+  "Lx 16 Lt 12 Ny 24 W 2 cut x 7-8 t 5 (4 tags)": {
+   "online": [],
+   "unit_roots": 0,
+   "complex_roots": 0
+  },
+  "Lx 16 Lt 12 Ny 36 W 2 cut x 7-8 t 5 (1 tags)": {
+   "online": [],
+   "unit_roots": 0,
+   "complex_roots": 0
+  },
+  "Lx 18 Lt 12 Ny 24 W 2 cut x 8-9 t 5 (1 tags)": {
+   "online": [],
+   "unit_roots": 0,
+   "complex_roots": 0
+  },
+  "Lx 20 Lt 16 Ny 32 W 2 cut x 9-10 t 7 (1 tags)": {
+   "online": [],
+   "unit_roots": 0,
+   "complex_roots": 0
+  },
+  "Lx 24 Lt 16 Ny 32 W 2 cut x 11-12 t 7 (1 tags)": {
+   "online": [],
+   "unit_roots": 0,
+   "complex_roots": 0
+  },
+  "Lx 12 Lt 8 Ny 16 W 3 cut x 4-6 t 3 (1 tags)": {
+   "online": [],
+   "unit_roots": 0,
+   "complex_roots": 0
+  },
+  "Lx 18 Lt 12 Ny 24 W 3 cut x 7-9 t 5 (1 tags)": {
+   "online": [],
+   "unit_roots": 0,
+   "complex_roots": 0
+  },
+  "Lx 30 Lt 20 Ny 40 W 4 cut x 13-16 t 9 (1 tags)": {
+   "online": [],
+   "unit_roots": 0,
+   "complex_roots": 0
+  },
+  "Lx 24 Lt 20 Ny 40 W 4 cut x 10-13 t 9 (1 tags)": {
+   "online": [],
+   "unit_roots": 0,
+   "complex_roots": 0
+  },
+  "Lx 28 Lt 24 Ny 48 W 4 cut x 12-15 t 11 (1 tags)": {
+   "online": [],
+   "unit_roots": 0,
+   "complex_roots": 0
+  },
+  "Lx 12 Lt 8 Ny 16 W 4 cut x 4-7 t 3 (4 tags)": {
+   "online": [],
+   "unit_roots": 0,
+   "complex_roots": 0
+  },
+  "Lx 36 Lt 16 Ny 32 W 4 cut x 16-19 t 7 (5 tags)": {
+   "online": [],
+   "unit_roots": 0,
+   "complex_roots": 0
+  },
+  "Lx 20 Lt 8 Ny 16 W 4 cut x 8-11 t 3 (1 tags)": {
+   "online": [],
+   "unit_roots": 0,
+   "complex_roots": 0
+  },
+  "Lx 16 Lt 12 Ny 24 W 4 cut x 6-9 t 5 (4 tags)": {
+   "online": [],
+   "unit_roots": 0,
+   "complex_roots": 0
+  },
+  "Lx 16 Lt 12 Ny 36 W 4 cut x 6-9 t 5 (2 tags)": {
+   "online": [],
+   "unit_roots": 0,
+   "complex_roots": 0
+  },
+  "Lx 18 Lt 12 Ny 24 W 4 cut x 7-10 t 5 (1 tags)": {
+   "online": [],
+   "unit_roots": 0,
+   "complex_roots": 0
+  },
+  "Lx 20 Lt 16 Ny 32 W 4 cut x 8-11 t 7 (1 tags)": {
+   "online": [],
+   "unit_roots": 0,
+   "complex_roots": 0
+  },
+  "Lx 24 Lt 16 Ny 32 W 4 cut x 10-13 t 7 (1 tags)": {
+   "online": [],
+   "unit_roots": 0,
+   "complex_roots": 0
+  },
+  "Lx 30 Lt 20 Ny 40 W 5 cut x 12-16 t 9 (1 tags)": {
+   "online": [
+    [
+     18,
+     [
+      6.201732
+     ]
+    ]
+   ],
+   "unit_roots": 0,
+   "complex_roots": 0
+  },
+  "Lx 36 Lt 24 Ny 48 W 6 cut x 15-20 t 11 (2 tags)": {
+   "online": [
+    [
+     19,
+     [
+      6.131496,
+      6.609639
+     ]
+    ],
+    [
+     20,
+     [
+      6.24958,
+      6.293507
+     ]
+    ],
+    [
+     22,
+     [
+      6.188246
+     ]
+    ]
+   ],
+   "unit_roots": 0,
+   "complex_roots": 0
+  },
+  "Lx 18 Lt 12 Ny 24 W 6 cut x 6-11 t 5 (1 tags)": {
+   "online": [
+    [
+     10,
+     [
+      6.142449
+     ]
+    ],
+    [
+     11,
+     [
+      5.985618
+     ]
+    ],
+    [
+     12,
+     [
+      6.205842,
+      6.218191
+     ]
+    ]
+   ],
+   "unit_roots": 0,
+   "complex_roots": 0
+  },
+  "Lx 24 Lt 16 Ny 32 W 6 cut x 9-14 t 7 (1 tags)": {
+   "online": [
+    [
+     13,
+     [
+      6.232483
+     ]
+    ],
+    [
+     15,
+     [
+      6.074582
+     ]
+    ],
+    [
+     16,
+     [
+      6.107364,
+      6.296797
+     ]
+    ]
+   ],
+   "unit_roots": 0,
+   "complex_roots": 0
+  },
+  "Lx 24 Lt 16 Ny 32 W 8 cut x 8-15 t 7 (5 tags)": {
+   "online": [
+    [
+     5,
+     [
+      5.831565
+     ]
+    ],
+    [
+     6,
+     [
+      5.992034
+     ]
+    ],
+    [
+     7,
+     [
+      6.088974
+     ]
+    ],
+    [
+     8,
+     [
+      6.154899
+     ]
+    ],
+    [
+     9,
+     [
+      6.131156
+     ]
+    ],
+    [
+     11,
+     [
+      6.070332,
+      6.366406
+     ]
+    ],
+    [
+     13,
+     [
+      5.910813,
+      6.054439
+     ]
+    ],
+    [
+     14,
+     [
+      6.098918,
+      6.244666
+     ]
+    ],
+    [
+     15,
+     [
+      6.280903
+     ]
+    ]
+   ],
+   "unit_roots": 0,
+   "complex_roots": 2
+  },
+  "PTorus L 32 W 2": {
+   "online": [],
+   "unit_roots": 0,
+   "complex_roots": 0
+  },
+  "PTorus L 32 W 4": {
+   "online": [
+    [
+     0,
+     [
+      -1.26443,
+      1.26443
+     ]
+    ]
+   ],
+   "unit_roots": 0,
+   "complex_roots": 0
+  },
+  "PTorus L 64 W 2": {
+   "online": [],
+   "unit_roots": 0,
+   "complex_roots": 0
+  },
+  "PTorus L 64 W 4": {
+   "online": [],
+   "unit_roots": 0,
+   "complex_roots": 0
+  },
+  "PTorus L 128 W 2": {
+   "online": [],
+   "unit_roots": 0,
+   "complex_roots": 0
+  },
+  "PTorus L 128 W 4": {
+   "online": [],
+   "unit_roots": 0,
+   "complex_roots": 0
+  }
+ },
+ "prod_hits": [
+  [
+   "Lx 30 Lt 20 Ny 40 W 10 cut x 10-19 t 9 (3 tags)",
+   [
+    "sigma_W10_P10_box10_c2_cp12_sc3.0_dd0",
+    "sigma_W10_P10_box10_c2_cp12_sc3.0_dd0_081e_bw",
+    "sigma_W10_P10_box10_c2_cp12_sc3.0_dd0_probe"
+   ]
+  ],
+  [
+   "Lx 36 Lt 24 Ny 48 W 12 cut x 12-23 t 11 (2 tags)",
+   [
+    "sigma_W12_P12_box12_c2_cp12_sc3.0_dd0",
+    "sigma_W12_P12_box12_c2_cp12_sc3.0_dd0_probe"
+   ]
+  ],
+  [
+   "Lx 30 Lt 20 Ny 40 W 5 cut x 12-16 t 9 (1 tags)",
+   [
+    "sigma_W5_P10_box10_c2_cp12_sc3.0_dd0"
+   ]
+  ],
+  [
+   "Lx 36 Lt 24 Ny 48 W 6 cut x 15-20 t 11 (2 tags)",
+   [
+    "sigma_W6_P12_box12_c2_cp12_sc3.0_dd0",
+    "sigma_W6_P12_box12_c2_cp12_sc3.0_dd0_081e"
+   ]
+  ],
+  [
+   "Lx 18 Lt 12 Ny 24 W 6 cut x 6-11 t 5 (1 tags)",
+   [
+    "sigma_W6_P6_box6_c2_cp12_sc3.0_dd0"
+   ]
+  ],
+  [
+   "Lx 24 Lt 16 Ny 32 W 6 cut x 9-14 t 7 (1 tags)",
+   [
+    "sigma_W6_P8_box8_c2_cp12_sc3.0_dd0_098"
+   ]
+  ],
+  [
+   "Lx 24 Lt 16 Ny 32 W 8 cut x 8-15 t 7 (5 tags)",
+   [
+    "sigma_W8_P8_box8_c2_cp12_sc3.0_dd0",
+    "sigma_W8_P8_box8_c2_cp12_sc3.0_dd0_087off",
+    "sigma_W8_P8_box8_c2_cp12_sc3.0_dd0_087on",
+    "sigma_W8_P8_box8_c2_cp12_sc3.0_dd0_as081b",
+    "sigma_W8_P8_box8_c2_cp12_sc3.0_dd0_ka"
+   ]
+  ]
+ ],
+ "controls": {
+  "must_fire": true,
+  "clean": true
+ }
+}
