@@ -123,3 +123,37 @@
 - **A1.7 Kill criteria.**
   - P2-lite is under 1 h by the measured probe, so the day-2 / day-4 dates of section 5 apply only to P1 and any rebuild.
   - Any control FAIL in RUN: STOP and report.
+
+## A2. Amendment 2 (2026-11-29 ~14:00 IST). POST-RESULT: a new test motivated by a diagnosis made after the P2-lite result. Bridge GO. No y-infinite value existed when this was written.
+- **A2.0 Record.**
+  - The registered P2-lite reading, PARK (delta(16 -> 32) = 0.505; report.md, 600ffd6), STAYS in the record unchanged.
+  - This rerun exists because a post-result diagnostic (exp101_p2lite_diag.py) found the P2-lite signal dominated by the compact-y low-momentum sectors: the p = 0 share of P fell 0.78 -> 0.52 -> 0.29 with Ny, and delta(16 -> 32) fell 0.453 -> 0.377 -> 0.322.
+- **A2.1 Change: y INFINITE.**
+  - The periodic y-sector sum (1/Ny) Sum_p is replaced by clustered Gauss quadrature: Int dq/2pi, with q = pi u^c on u in (0, 1), even weights, and default c = 3 (as sigma3d.FreeStripK).
+  - The (x, t) torus (periodic x, antiperiodic t), the Woodbury twist, the windows and the reduction A1.2 are unchanged. The small-|q| sectors are kept (2D with mass |q|; gapped by antiperiodic t on the torus).
+- **A2.2 Order.**
+  - **P1 runs FIRST**, on the shared quadrature code. P1 = section 2, with its registered bands unchanged:
+    - k = 1: kappa_lat(2, 4; inf)/kappa_free in [0.9521, 0.9663];
+    - k = 2: kappa_lat(4, 8; inf)/kappa_free in [0.9950, 1.0090].
+  - P1 uses the infinite-(x, t) G0 from the section-1 integral (pure state: no torus), with M per q node fed into sigma3d.FreeStrip's gk / C_line.
+  - **A P1 FAIL stops everything.**
+- **A2.3 P2-yinf reading (the same rule as amendment 1, A1.3).**
+  - PRIMARY: L = 512, nq = 64, c = 3, s_cut = 3.0. P(R) = Sum_Omega_R (d_2 - d_4) for R = 4 ... 128.
+  - **PROCEED:** delta(16 -> 32) <= 0.05 AND delta(32 -> 64) <= delta(16 -> 32).
+  - **PARK:** delta(16 -> 32) > 0.25. This is the Bridge's "delta(16 -> 32) <= 0.25 to proceed" read as the park line, consistent with "the same pass rule as amendment 1".
+  - **INCONCLUSIVE:** in between. It goes to Sumit.
+  - **FIRM STOP (fixed now):** if P2-yinf reads PARK, the delta-kappa programme PARKS with the write-up. No further rescue test on this line without Sumit.
+- **A2.4 Controls (each able to fail).**
+  - P1: KA-box (the FS path on FreeStripK's box blocks == FreeStripK.S_per_L, 1e-12); the lattice identity (-Delta + m2) G = delta at 3 masses and 3 sites (1e-12 abs); the plant (M x (1 + 1e-3) at one q node moves kappa by > 10 x the nq drift).
+  - P2: the amendment-1 controls K1-K3 still apply to the shared torus code, and they passed (controls_pre.out). New:
+    - **known answer:** at L = 64, the y-quadrature window sums (nq 64) == the periodic Ny = 512 window sums, for W = 2 and 4 at R = 4, 8, 16, to 1e-6 rel, with s_cut = inf on both sides. (Antiperiodic t gaps every q-sector, so the periodic sum converges exponentially once Ny >> L, but only for an integrand analytic in q. A pole crossing s_cut = 3 would break that.)
+    - Bhat1_0(0), y-quadrature vs periodic Ny 512, to 1e-6;
+    - **plant:** dropping a pole at the first q node moves P(R = 4) by > 1e-3 rel.
+- **A2.5 Quadrature sweep (P2; must stay under tolerance).**
+  - Arms: nq 64 vs 96 (c = 3), and c = 3 vs 2 (nq 64), at L = 256.
+  - Every P(R) must agree to <= 1e-4 rel, and delta(16 -> 32) to <= 0.005 abs. Otherwise INCONCLUSIVE (numerics).
+  - Further arms: L = 256 vs 512; s_cut inf vs 3 (L 256); L = 128. If an arm moves delta(16 -> 32) across a band edge, the reading is INCONCLUSIVE.
+  - P1's sweep is as registered (nq 32, 48, 64 and c = 2, drift < 1e-4).
+- **A2.6 Reported, descriptive:** Sum sigma-dot per layer for W = 2 and 4, against Neon's -8/3 (a GUESS; the normalisation is unchecked).
+- **A2.7 Cost.** INFERRED from the measured P2-lite probe (under 1 s per W at L = 256, Ny 32): nq = 64 nodes at L = 512 is about 30-60 s per W, and the whole P2RUN is under 30 min. P1: minutes (1D integrals).
+- **A2.8 Cannot settle:** everything in A1.6 (the counterterm-subtracted T_sad pair only; a mixed-state torus in t; k = 1; necessary, not sufficient). The torus is still finite in x and t, but now L >> R, and y is infinite.
