@@ -1,0 +1,8 @@
+B0W2 s 2.0: max|first - second| / max|first| = 0.00e+00; with plant: 3.19e-07 (ratio 3.2e+293)
+B0W2 s 4.0: max|first - second| / max|first| = 2.74e-34; with plant: 2.40e-07 (ratio 8.8e+26)
+B0W2 s 6.5: max|first - second| / max|first| = 2.74e-34; with plant: 2.40e-07 (ratio 8.8e+26)
+B0W2 s 8.0: max|first - second| / max|first| = 1.10e-33; with plant: 2.40e-07 (ratio 2.2e+26)
+B0W4 s 2.0: max|first - second| / max|first| = 0.00e+00; with plant: 3.94e-07 (ratio 3.9e+293)
+B0W4 s 4.0: max|first - second| / max|first| = 0.00e+00; with plant: 5.82e-07 (ratio 5.8e+293)
+B0W4 s 6.5: max|first - second| / max|first| = 8.61e-39; with plant: 2.71e-07 (ratio 3.1e+31)
+B0W4 s 8.0: max|first - second| / max|first| = 0.00e+00; with plant: 2.64e-07 (ratio 2.6e+293)
