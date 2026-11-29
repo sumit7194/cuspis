@@ -569,3 +569,26 @@
   - (1) The R2 = Term B + 1/2 C[g] route can come back, but every C-line object at W >= 4 needs cpts >= 24 with a recorded doubling.
   - (2) Production C[g] and t0 / T0' at W4 use cpts-12 lines. A cpts-doubling of production g at W4 now has a concrete reason, and joins the owed npt sweep through the Bridge.
   - (3) The gate (a) combination t0 - T0'_line - rhs = +1.118e-5 (recorded, not read) has the same structure and is now readable only after a doubling of its line pieces.
+
+### Bridge rulings on A4h(e) (2026-11-29 ~23:30)
+- **The cpts-48 confirmation sub-rule stays UNSETTLED, as recorded.** The rule asked for geometric decay below a measured floor (C[dB]'s 24 -> 48 drift 8.5e-9, inner_path about 1e-9, conditioning about 1e-8), so it could not pass once the floor was reached. It was badly designed; it is not a failed result. The main reading, class Q with the gap criterion met at cpts 24 and 48, stands.
+- **Grades accepted.** "The G1 gap was outer cpts-12 quadrature": VERIFIED. "Fable's sum rule holds at W4": VERIFIED (7.5e-11 trace, <= 1.5e-9 matrices).
+- **Standing rule:** every convergence claim names WHICH discretisation was doubled (inner path, outer C-line points, panel range, residues).
+- **G1 PASS via A4h(e)** (cpts 24: e 1.2e-9; cpts 48: 7.5e-11; tol 1e-8). This route was chosen after the registration; no separate run 5.
+
+## A5. Amendment 5 (2026-11-29 ~23:35; Bridge GO; before any G2 / G3 value): G2 and G3 on an outer C-line ladder
+- **Rule (Bridge):** every C-line object at W >= 4 uses cpts >= 24, plus a recorded 24 -> 48 doubling, or the 12 -> 24 -> 48 ladder where it is cheap. Here the ladder is used at W2 and W4 alike: these objects (Kdot 2W x 2W; Qdot on the dense n = 12 torus) are cheap.
+  - The C-line objects are Kdot (A_trace and A_local) and Qdot (Term B), on the A4d extended line (SEG_EXT, tail rule 1e-9) at cpts 12, 24 and 48.
+  - NOT C-line objects (one evaluation, not doubled here): t0 (production C.t0_term, inner_beta0 dn), T_sad and Y_A. Their own discretisation (inner_beta0 npt / residues) is NOT doubled in G2. That is named, not hidden.
+- **Code change (no behaviour change):** exp102_core.Kdot_adapt and A_trace_adapt take an optional cpts (default 12, as before).
+- **G2 (dense periodic n = 12 torus, W2 and W4; scripts/exp102_g23.py G2):**
+  - the identity A_trace + Term B == 1/2 (t0 + T_sad) - Y_A, and A_local == A_trace, each to 1e-8 rel, judged at cpts 24 AND 48 (both must pass);
+  - the cpts-12 values and the 12 -> 24 -> 48 drifts are reported;
+  - plant: K x (1 + 1e-5) in every sector, at cpts 24. The residual must exceed 1e2 x tol (pre-run ratio per A4c: the plant moves A_trace by about 1e-5 rel, against a tolerance of 1e-8, so about 1e3 expected).
+- **G3 (Term A pair, n = 32, 64, 128, 256, W 2 / 4; A_trace FFT; DESCRIPTIVE per A2.3):**
+  - the dyadic band (A2.2) read on the cpts-24 values;
+  - required: the cpts 24 -> 48 drift of dk_A at every n <= 1e-3 x |Delta(128 -> 256)|, and the band computed at cpts 48 in the same class. Otherwise the G3 band is UNSETTLED;
+  - cpts-12 values reported alongside;
+  - band self-test plants as before.
+- **Then:** re-cost G4 (R2 = Term B + 1/2 C[g]) at cpts 24 plus a 24 -> 48 doubling, from a measured probe; the projection goes to the Bridge, with the value gate if it is over 12 h.
+- **(b), registered separately before it runs:** the production cpts-doubling CHECK of C[g], t0 and T0' at W4, with the gate (a) line combination folded in. 1 process, alongside G2 / G3. The cost goes to the Bridge first if it is over 2 h. Nothing in production changes.

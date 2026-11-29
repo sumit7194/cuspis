@@ -99,16 +99,16 @@ def cline_adaptive(F, cpts=12, seg0=SEG_EXT, step=4.0, tol=1e-9, smax_hard=80.0)
         seg.append(seg[-1] + step); parts.append(panel(seg[-2], seg[-1]))
     r = last / prev if prev > 0 else np.inf; rem = (last * r / (1 - r)) / m if r < 1 else np.inf
     return tot, dict(s_max=seg[-1], last_rel=last / m, remainder_rel=rem, panels=len(parts))
-def Kdot_adapt(sl):
-    return cline_adaptive(lambda s: 0.5 * (sl.K(0.5 + 1j * s) + sl.K(0.5 - 1j * s)))
-def A_trace_adapt(T, kern):
+def Kdot_adapt(sl, cpts=12):
+    return cline_adaptive(lambda s: 0.5 * (sl.K(0.5 + 1j * s) + sl.K(0.5 - 1j * s)), cpts=cpts)
+def A_trace_adapt(T, kern, cpts=12):
     """A_trace with the A4d extended C-line for Kdot in every sector; returns (A, Sig0, worst tail info)."""
     g, B, Binv, Sig = kern; L = T.L; Sig0 = float(np.sum(Sig[0]))
     sites = [s for lu in T.sl[0].links for s in lu]; cx = np.array([s // L for s in sites]); ct = np.array([s % L for s in sites])
     tot = 0.0; worst = dict(s_max=0, last_rel=0.0, remainder_rel=0.0); cache = {}
     for p in range(T.Ny):
         sl = T.sl[p]
-        if id(sl) not in cache: cache[id(sl)] = Kdot_adapt(sl)
+        if id(sl) not in cache: cache[id(sl)] = Kdot_adapt(sl, cpts)
         kd, info = cache[id(sl)]
         for kk in ("s_max", "last_rel", "remainder_rel"): worst[kk] = max(worst[kk], info[kk])
         gh = np.fft.fft2(g[p]); Kr = np.real(np.fft.ifft2(gh * gh * (np.fft.fft2(Sig[p]) - Sig0)))
