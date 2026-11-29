@@ -1,0 +1,5 @@
+input difference max|M_fft - M_dense|/max|M| = 1.5e-15
+rad 1e-06: max|d_w - d_dense|/max|d_dense| = 6.23e-12
+rad 1e-05: max|d_w - d_dense|/max|d_dense| = 6.73e-13
+rad 1e-04: max|d_w - d_dense|/max|d_dense| = 1.58e-13
+log-log slope d(log e)/d(log rad) = -0.80 -> FALLS with radius (slope <= -0.7): tolerance misdesign

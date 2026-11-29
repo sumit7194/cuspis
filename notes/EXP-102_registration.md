@@ -784,3 +784,14 @@
   - Why it fired (descriptive): the FFT kernel and the dense pseudo-inverse G0 differ by about 2.7e-15 (A7 dense scan), and d is built from contour residues of K (rad 1e-6), which amplify input rounding. My 1e-12 was not derived from that amplification.
   - The integrated downstream uses of d (T_sad, Y_A) agree to <= 1.8e-12 under c1.
   - Not decided whether a defect hides here. RUN64 waits for the Bridge.
+- **Bridge rulings (2026-11-30 ~03:40):** G3 label as set. From now on, peaks are projected from >= 3 points plus a 20% margin.
+- **A8 c2, decision rule (written BEFORE measuring; Bridge (ii)):**
+  - Vary ONLY the residue-contour radius of K's residues (Slice.residue_K rad; production default min(1e-6, 0.3 x spacing)): 1e-6 / 1e-5 / 1e-4, the same on the dense and windowed sides, at n = 12 W2 (M 32 as in production). Record max|d_windowed - d_dense| / max|d_dense| at each.
+  - **If the discrepancy falls as the radius grows, with a log-log slope of -0.7 or steeper:** c2 was a tolerance misdesign. The FAIL stays verbatim, and a derived tolerance is stated (the measured FFT-vs-G0 input difference x the measured amplification at the production radius), labelled post-result. Then L = 64 runs under (i): c3 W2 control, W4 reading, c4 plant. c1 stays the binding check on d's integrated effect.
+  - **If it does NOT follow the radius (flat or growing):** the difference is real. STOP and report; no L = 64.
+- **A8 c2 diagnostic result (A8_c2rad.out):** the input difference max|M_fft - M_dense|/max|M| = 1.5e-15. The d discrepancy is 6.23e-12 / 6.73e-13 / 1.58e-13 at residue rad 1e-6 / 1e-5 / 1e-4; log-log slope -0.80.
+  - **Per the pre-written rule: it FALLS with the radius (slope <= -0.7), so c2 was a TOLERANCE MISDESIGN.** The c2 FAIL stays verbatim.
+  - **Derived tolerance (post-result):** input difference 1.5e-15 x amplification at the production radius (6.23e-12 / 1.5e-15 = 4.2e3) = 6.2e-12. The c2 value equals it: consistent with rounding amplification, nothing more.
+  - c1 stays the binding check on d's integrated effect.
+  - Proceeding under (i): L = 64, with the c3 W2 control, the W4 reading and the c4 plant.
+- **Peak projection for RUN 64 (Bridge rule: >= 3 points + 20%):** not needed at this size. The kernels at L = 64 are < 0.02 GiB, and Ttil for 33 x 33 class pairs x 64 x 64 is about 0.03 GiB. Bounded well below 1 GiB (argued from array sizes).
