@@ -1,0 +1,11 @@
+2026-11-30 03:42:50 waiting launcher started (pid 9868); PEAK 2.62 FLOOR 4.0
+2026-11-30 03:42:50 wait: free 5.41 GiB
+2026-11-30 03:47:50 wait: free 5.57 GiB
+2026-11-30 03:52:50 wait: free 5.69 GiB
+2026-11-30 03:57:50 wait: free 6.02 GiB
+2026-11-30 04:02:50 wait: free 5.57 GiB
+2026-11-30 04:07:50 wait: free 5.70 GiB
+2026-11-30 04:12:50 wait: free 5.79 GiB
+2026-11-30 04:17:50 wait: free 5.81 GiB
+2026-11-30 04:22:50 LAUNCH: free 7.15 GiB (free - peak = 4.53 GiB)
+2026-11-30 05:14:23 W2 exited rc 0

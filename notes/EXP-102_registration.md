@@ -928,3 +928,76 @@
   - Controls that can fail: (i) Krylov g == dense g at n = 12 and 16 W2 (<= 1e-10 rel); (ii) convergence in the Krylov dimension (doubling the dimension changes g by <= 1e-11 rel); (iii) the tail closure checked against dense at n = 16; (iv) plant as above.
   - Cost: code about 4-6 h (pace-based). Compute UNKNOWN until a prototype: a guess of 200 Arnoldi steps x 0.1 s x Ny 64 sectors = about 20 min per node, i.e. about 50 h per row at 144 nodes. That is likely over 3 days in total, so it goes to Sumit. A prototype timing comes first.
 - **Either way:** re-cost from a measured probe; launch over 3 days goes to Sumit with the value-gate items ("pause, never kill").
+
+### Record: G4 prep W2 (G4_W2.out/.json, G4_W2_wait.log; finished 2026-11-30 05:14 IST by the launcher's clock). ROUTE by the fixed rule: FULL-TORUS KRYLOV
+- **Timestamp correction (all mine):** the "~" stamps in the headings from the G4 re-cost onward were estimates and ran 1-2 h AHEAD of the clock. Commit times (IST): re-cost f7455fb 03:33 (heading "~04:45"); W1 notes e067851 03:34; W1 result 3a9f3dc 03:39 (heading "~05:25"); W2 notes 8d6e0cc 03:40 (heading "~05:40"); skeletons 8e0a077 03:43 (heading "~05:50"). From here on, stamps come from `date`.
+- **Launch (waiting launcher, as the Bridge set it):** started 03:42:50; 8 waits of 300 s; LAUNCH 04:22:50 at free 7.15 GiB (free - 2.62 = 4.53 GiB); W2 exited rc 0 at 05:14:23. Wall 51.5 min (projection 52 min).
+- **RAM: the projection MISSED, the floor held by 0.06 GiB.**
+  - Peak RSS 3.09 GiB, flat from the first node, against the 3-point projection 2.18 GiB (2.62 with 20%): +42% raw, +18% over the margin. Free at launch minus peak = 4.06 GiB >= 4 GiB, assuming the other jobs did not grow (not measured during the run).
+  - Second miss of the same kind (G3 n = 512: 2.09 vs 1.72 GiB).
+  - **Cause (verified by arithmetic on the probe numbers):** the dense arrays (B1, B1^-1, B^beta: n sectors x N^2, N = n^2) scale as n^5. The probes at n = 16 / 20 / 24 sat in a regime where fixed overheads still mattered, so the fitted slope (3.80) was below the structural one. n^5 from the n = 24 probe alone gives 0.75 x (32/24)^5 = 3.16 GiB, against 3.09 measured.
+  - **Proposed mechanism (to the Bridge):** projection = max(3-point fit, structural byte count of the dominant arrays scaled at its exponent) + 20%.
+- **Totals (n = 32, W2, s <= 3, cpts 12, 36 nodes; production inner npt 40 on both sides):**
+  - C[g] full = -3.3634213990.
+  - Weighted window error: R4 -4.384e-2, R6 -4.634e-3, R8 -4.029e-4. Relative: 1.30e-2 / 1.38e-3 / 1.20e-4. Successive factors: 9.5 and 11.5.
+  - Per panel (g_R - g_full, C-weighted):
+    - [0, 0.5]: R4 -2.37e-2, R6 -2.21e-3, R8 +9.94e-5;
+    - [0.5, 1.5]: R4 -2.03e-2, R6 -2.02e-3, R8 -3.66e-4;
+    - [1.5, 3]: R4 +1.35e-4, R6 -4.03e-4, R8 -1.37e-4, against a full part of -1.335e-2.
+  - Per node: the R8 relative error grows with s, from 7.7e-5 (s 0.005) to 1.3e-3 (s 1.06) to 6.1e-2 (s 2.99).
+- **Negative det:**
+  - FULL g: 0 sectors at all 36 nodes. So every windowed negative det at s <= 3 is a window DEFECT, not a real crossing (n = 32 W2; verified).
+  - Windowed: R4 from s 1.29; R6 from s 1.67 (1-6 sectors); R8 from s 1.81 (1-5 sectors), through s 3.
+- **The rule (fixed before the run):**
+  - (a) monotone fall across R 4 / 6 / 8: TRUE;
+  - (b) R8 relative <= 2e-5: FALSE (1.20e-4, 6x over);
+  - (c) no negative det at R >= 6: FALSE.
+  - **-> ROUTE: FULL-TORUS KRYLOV.** (b) and (c) fail independently.
+- **Reading (descriptive):**
+  - The window error does fall about 10x per +2 in R. Extrapolating that rate, (b) would need R ~ 10, beyond R <= n/4 = 8 at n = 32. That is an extrapolation (unverified), and (c) fails at every R tested anyway.
+  - W1's n = 16 R4 error (7.0e-4) was 19x smaller than n = 32's R4 error (1.30e-2). That confirms the W1 caveat: at n = 16 the window (2R = n/2) was confounded with the torus size.
+
+## G4-K. The full-torus Krylov route, filled in from the skeleton (written 2026-11-30 05:19 IST by `date`, after W2 and before any K code). Development needs the Bridge's word (Bridge ruling ~05:00 record above)
+- **What is computed:** R2_n = Term B (A8 full-torus low-rank FFT form) + 1/2 C[g - Tr M]. Here g - Tr M = Sum_k Sum_i [log|1 + lambda_i| - Re lambda_i] over the eigenvalues lambda of X_k = B1_k^-1 dB_k^(beta) on the FULL n x n (x, t) slice of y-sector k. No window anywhere.
+- **Why the matvec can be FFT-based (checked against exp102_core.inner_path, not assumed):** G_p(alpha) = G0_p - U_p K_p(alpha) U_p^T. G0 does not depend on alpha; only the 2W x 2W K does.
+  - So the alpha-path integral of G(alpha) o G(beta - alpha) splits into:
+    - the alpha-independent G0 o G0 part;
+    - the linear parts: Hadamard products of G0 with U (Int K) U^T, i.e. D_u G0 D_v sums with pre-integrated 2W x 2W coefficients per sector pair;
+    - the quadratic part: rank <= (2W)^2 per sector pair, with a pre-integrated (2W)^2 x (2W)^2 coefficient.
+  - The pole tails have the same structure (Rfull is built from the low-rank residues). This is A8's Term B pre-combination, reused.
+  - Per sector, a matvec is about Ny x 4W batched FFTs of size n^2. B1_k^-1 is a circulant (FFT) apply.
+- **Spectrum and closure:** Arnoldi on X_k gives the m dominant eigenvalues (by |lambda|). The small tail is closed by -1/2 (Tr X^2 - Sum_dominant lambda^2), with Tr X^2 exact in the low-rank / FFT form (as A8's Ttil). The closure error is about Sum_tail |lambda|^3 / 3. The sign of det(1 + X) comes from the dominant set (tail factors are about 1).
+- **Real crossings:** s_max sits below the first sign change of det(1 + X) found by the route's own scan of that geometry; the tail beyond is bounded as in the skeleton. The pause rule fires on a negative det at a computed node (s <= s_max), so only on defects.
+
+### G4-K.0 Gate meaning: a decision for Sumit, NOT made here
+- In the K route there is no window, so G4's R-ladder (A1.4 GATE 4; A3's ratio rule on R 4 / 8 / 12) has nothing to vary. What survives is A1.4's n-check.
+- Options for the replacement reading (the decision is Sumit's, via the Bridge):
+  - (i) n = 64 -> 128 only: delta_R2(64 -> 128) <= 0.05 PROCEED, > 0.25 PARK. Weaker than G3: there is no "shrinking" clause with two points.
+  - (ii) G3's dyadic rule on n = 64 / 128 / 256 (n = 32 is excluded at W4 by its on-line pole, A6.3). This needs L256, whose cost is likely prohibitive.
+  - (iii) non-dyadic n = 48 / 64 / 96 / 128 with a ratio rule in the A3 style. Each new n needs its own root scan (A6.1).
+- My recommendation: decide after K0 and K1 give a measured cost.
+
+### G4-K.1 Prep K0: the spectrum census on the dense tori (descriptive; registered now, run on the Bridge's GO)
+- **Question:** how many eigenvalues m does the closure need, and how does m grow with n? That decides whether Krylov beats dense at all (Rule VIII: bound the best case before building).
+- **Method:** on clean dense W2 tori n = 16 / 24 / 32 (W4 has an on-line pole at n = 16 and is excluded at 32; W4 is a stated gap), at s in {0.25, 1, 2, 3}. Per sector k: all eigenvalues of X_k (numpy eig), sorted by |lambda| descending.
+  - m_k(eps) = the smallest m with |closure error| <= eps x |Sum_k (g_k - Tr M_k)|, for eps in {1e-6, 1e-8, 1e-10}.
+  - Report max_k m_k, Sum_k m_k, and the slope in n.
+- **Controls that can fail:**
+  - (c1) Sum log|1 + lambda| == slogdet (1e-10 rel) per sector. It fires if eig is inaccurate on this non-normal X.
+  - (c2) Sum lambda == Tr X and Sum lambda^2 == Tr X^2 (direct), 1e-10 rel.
+  - (c3) The closure must beat plain truncation by >= 10x at the m where the largest tail |lambda| < 0.1. A sign or factor error in the closure fails it.
+- **Decision (numeric, fixed now):**
+  - If the slope of max_k m_k(1e-10) in n is >= 1.8 (bulk-like, m ~ N), Krylov is not cheaper than dense. Stop and report. Dense at L64 is then the only route, at about 43 GiB by the n^5 structural count: over the Mac, so a cloud job, flagged by size per the cloud policy. L128 would be out of reach.
+  - Otherwise proceed to K1.
+- **Cost:** about 20 min. The n = 32 inner dominates, about 80 s per node, plus eig at about 3 s per sector.
+- **RAM:** projected by the new mechanism, max(3-point fit, structural n^5 count) + 20%, checked at launch against >= 4 GiB free. No windowed objects are built, so it should be below W2's 3.09 GiB; measured at the n = 16 / 20 / 24 probe first.
+
+### G4-K.2 K1: prototype, controls, timing (after K0 passes; needs the Bridge's GO)
+- **Controls that can fail:**
+  - (k1) FFT matvec == dense dB_k x at n = 12 and 16 W2, to 1e-12 rel, in every sector.
+  - (k2) Krylov g - Tr M == dense at n = 16 and 24 W2, to 1e-10 rel, at the K0 nodes.
+  - (k3) Doubling the Krylov dimension changes g - Tr M by <= 1e-11 rel.
+  - (k4) The closure is checked against dense (K0's numbers) at n = 24.
+  - (k5) Plant: g x (1 + 1e-6) at the largest-impact node; ratio stated before the run (A4c).
+- **Then:** a one-node timing probe at L64 and L128 (W2 and W4, root-scanned), a re-cost, and, if over 3 days, the value-gate packet to Sumit ("pause, never kill").
+- **Code:** about 4-6 h at today's pace. It reuses A8's pre-combined tensors.
