@@ -1,0 +1,6 @@
+KN B0W2: honest integer K_n (n = 1..8) == pole-tail closed form (1e-12 rel)                FAIL  2.0e-10
+   KN B0W2: max |K_poles(1 + i tau)| / |K_poles(1)| over tau in [0, 4] = 6.847e+10 (bounded => Carlson-admissible); Kdot_line - Kdot_poles: all 4.861e-10, diag 1.870e-10
+KN B0W4: honest integer K_n (n = 1..8) == pole-tail closed form (1e-12 rel)                FAIL  4.9e-01
+   KN B0W4: max |K_poles(1 + i tau)| / |K_poles(1)| over tau in [0, 4] = 8.392e+06 (bounded => Carlson-admissible); Kdot_line - Kdot_poles: all 1.025e+00, diag 2.433e-01
+KN T12W2: honest integer K_n (n = 1..8) == pole-tail closed form (1e-12 rel)               FAIL  4.4e-10
+   KN T12W2: max |K_poles(1 + i tau)| / |K_poles(1)| over tau in [0, 4] = 7.940e+10 (bounded => Carlson-admissible); Kdot_line - Kdot_poles: all 5.058e-10, diag 1.059e-10

@@ -160,3 +160,32 @@
   - **Neon's Peschel / modular-Hamiltonian alternative:** NOT taken. It needs the lattice Euclidean-time transfer-matrix construction for off-slice points: more code and more conventions to get wrong. And dk depends on the canonical SUM, which is already pinned. Stated so the Bridge can overrule.
 - **A2.4 (fix 6) R2's B1^-1.** CONFIRMED by the A1 text ("the window truncates only dB; Sylvester-exact"): M_beta uses the FULL-torus B1^-1 (FFT), restricted to Omega x Omega, NEVER the inverse of the window-restricted submatrix. Added: a C-node check at the largest n, 48 vs 96 nodes (cpts 12 vs 24). The R2 pair drift must be <= 1e-6 rel; otherwise INCONCLUSIVE (numerics).
 - **A2.5 Unchanged:** the probe first; the identity tolerance 1e-8 (basis as in A1.3); plants in every gate; stop date GO + 24 h; the cannot-settle list.
+
+## A3. Amendment 3 (2026-11-29 ~15:20 IST; Bridge G4 ruling after the measured probe; before any G4 value)
+- **Probe (measured, probe.out):** one R2 C-node took 11.3 s at n = 32 and 34.3 s at n = 64 (R = 8, N_Omega = 320). A_trace takes under 1 s.
+- **G4 sweep:** R = 4, 8, 12 at n = 64, plus the n-check at R = 8 (n = 32 / 64 / 128).
+  - Node-split into single-thread processes as in EXP-100 B. Start with 2 processes; add a 3rd and 4th only if the box load stays under 8 for 10 minutes.
+  - The split-vs-whole KA is run on one node (bitwise).
+  - nice 10, pause-only guard, 25% check-in.
+- **R2's non-doubling rule (a stated deviation; replaces the dyadic rule for R2 only):** ratio = |Delta(8 -> 12)| / |Delta(4 -> 8)|.
+  - Basis: 1/R decay predicts 0.33; ln-type growth predicts 0.585.
+  - **PROCEED:** ratio <= 0.45 AND |Delta(8 -> 12)| / |dk| <= 2%.
+  - **PARK:** ratio >= 0.585 OR > 25%.
+  - **INCONCLUSIVE:** otherwise.
+- **GO for G4** only after the cheap gates (KN, G0-G3) pass. Any FAIL there stops the line first.
+
+### Record: the KN check (A2.3 iii) FAILED as registered. STOP before G0 (2026-11-29 15:15)
+- **KN run 1** (KN_run1_plainresidues.out): honest integer K_n against the pole-tail closed form, tolerance 1e-12. B0W2 2.0e-10, B0W4 4.9e-01, T12W2 4.4e-10: FAIL at all three.
+- **My own bug:** the run-1 growth metric divided by |K_poles(1)|, which is about 0 (K(0) = 0). The ratios of about 1e10 it printed are meaningless. Fixed in the diagnostics (normalised by max |honest| over n = 2..8): growth along n = 1 + i tau is bounded, at about 2.0x.
+- **Why it fired (KN_diag.out, KN_sector.out; descriptive):**
+  - For n >= 2, every sector matches to <= 2.2e-11 at B0W4, and to 6e-11 at the G level at B0W2. So the pole-tail closed form IS the continuation of the integer sums for n >= 2.
+  - The failure is at n = 1, where the honest value is exactly 0 and the closed form must cancel O(1) terms:
+    - The high-s poles (s about 3-4) have residues of order e^{2 pi s} (|Rp| up to 4.7e9), so their n = 1 tails are each O(0.5).
+    - Their residues are only accurate to about 1e-7 ... 4e-3 (contour-radius dependence grows with |Rp|), and the n = 1 error tracks |Rp| (2e-7 -> 3e-3).
+    - Sector 6 has only 3 of its 4 poles (the reciprocal-pair filter of _poles drops a badly conditioned large-s root), which gives the 0.49.
+  - Not a continuation problem. The pole census shows no complex or negative-real roots (real z in (0, 1), their reciprocals, and z = 0 only).
+- **Consequences:**
+  - The pole-tail representation of the OFF-DIAGONAL single-factor objects (K near n = 1, D, Kdot_poles) is NUMERICALLY unreliable at W = 4. So the gate (a) "12% split difference" (6a1a79a) is most likely pole-tail numerical error, not a genuine non-uniqueness. Grade: partially verified; the C-line representation does not use residues.
+  - **Production is NOT affected at these geometries** (verified, g_scut_check.out): at B0W4 every g node changes by only 5e-9 to 3e-7 between s_cut = 3 and inf. t0 (2e-7) and d (4.5e-10) were already known to be insensitive.
+  - A side check I ran, "inner(1, beta) == 2 G1 o G^beta" (inner_n1_check.out), was INAPPLICABLE. production inner is the joint (n, beta) continuation of the outer sum, anchored at beta = q/n, so it is not expected to equal the k = 0 term at non-integer beta (it "fails" at W2 too). The check was wrong, not the routine.
+- **The registered STOP stands.** It goes to the Bridge.

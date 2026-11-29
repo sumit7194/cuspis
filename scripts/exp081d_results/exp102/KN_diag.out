@@ -1,0 +1,4 @@
+B0W2 INSTALLED exact residues: max over n = 1..8 of |pole-tail - honest| / max|honest| = 6.011e-11; max over tau of |G_poles(1 + i tau)| / max|honest| = 1.989e+00
+B0W2 plain Slice residues   : max over n = 1..8 of |pole-tail - honest| / max|honest| = 2.222e-10; max over tau of |G_poles(1 + i tau)| / max|honest| = 1.989e+00
+B0W4 INSTALLED exact residues: max over n = 1..8 of |pole-tail - honest| / max|honest| = 3.310e-01; max over tau of |G_poles(1 + i tau)| / max|honest| = 1.961e+00
+B0W4 plain Slice residues   : max over n = 1..8 of |pole-tail - honest| / max|honest| = 3.314e-01; max over tau of |G_poles(1 + i tau)| / max|honest| = 1.961e+00

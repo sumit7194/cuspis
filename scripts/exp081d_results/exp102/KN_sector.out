@@ -1,0 +1,9 @@
+p 0: 4 poles s = [0.4266, 0.5739, 1.6942, 2.1655]; err n = 1..5 (rel |I0|) ['2.1e-07', '1.0e-12', '4.0e-14', '1.8e-15', '1.1e-15']; max|Rp| 6.3e+04; residue radius-dependence max 6.0e-07
+p 1: 4 poles s = [0.5582, 0.6528, 1.8841, 2.3226]; err n = 1..5 (rel |I0|) ['2.5e-07', '5.1e-13', '1.6e-14', '6.7e-16', '8.4e-16']; max|Rp| 1.7e+05; residue radius-dependence max 6.7e-07
+p 2: 4 poles s = [0.753, 0.7954, 2.2865, 2.652]; err n = 1..5 (rel |I0|) ['1.7e-06', '2.5e-13', '2.4e-15', '5.7e-16', '7.5e-16']; max|Rp| 1.4e+06; residue radius-dependence max 3.3e-06
+p 3: 4 poles s = [0.9162, 0.9359, 2.712, 3.008]; err n = 1..5 (rel |I0|) ['2.2e-05', '2.1e-13', '1.0e-15', '5.0e-16', '6.0e-16']; max|Rp| 1.3e+07; residue radius-dependence max 4.6e-05
+p 4: 4 poles s = [1.0472, 1.0575, 3.0868, 3.3312]; err n = 1..5 (rel |I0|) ['1.3e-04', '2.0e-13', '8.3e-16', '1.0e-15', '1.0e-15']; max|Rp| 9.8e+07; residue radius-dependence max 1.3e-04
+p 5: 4 poles s = [1.1483, 1.1546, 3.3865, 3.5959]; err n = 1..5 (rel |I0|) ['2.6e-04', '1.1e-13', '8.4e-16', '6.3e-16', '4.3e-16']; max|Rp| 5.2e+08; residue radius-dependence max 1.8e-04
+p 6: 3 poles s = [1.2202, 1.2246, 3.6026]; err n = 1..5 (rel |I0|) ['4.9e-01', '2.2e-11', '8.6e-16', '1.1e-15', '8.5e-16']; max|Rp| 5.4e+08; residue radius-dependence max 1.3e-04
+p 7: 4 poles s = [1.2633, 1.2668, 3.7328, 3.908]; err n = 1..5 (rel |I0|) ['2.2e-03', '1.1e-13', '1.3e-15', '1.1e-15', '1.1e-15']; max|Rp| 3.7e+09; residue radius-dependence max 2.7e-03
+p 8: 4 poles s = [1.2776, 1.2809, 3.7762, 3.9475]; err n = 1..5 (rel |I0|) ['3.1e-03', '9.2e-14', '1.3e-15', '8.6e-16', '1.1e-15']; max|Rp| 4.7e+09; residue radius-dependence max 4.0e-03

@@ -1,0 +1,12 @@
+B0W2 s_cut 3.0 beta (0.5+0.5j) | inner(1,beta) - 2 G1 o G^beta | / |B^beta - B1| = 4.238e-01
+B0W2 s_cut 3.0 beta (0.5+1.974j) | inner(1,beta) - 2 G1 o G^beta | / |B^beta - B1| = 6.474e+01
+B0W2 s_cut inf beta (0.5+0.5j) | inner(1,beta) - 2 G1 o G^beta | / |B^beta - B1| = 4.238e-01
+B0W2 s_cut inf beta (0.5+1.974j) | inner(1,beta) - 2 G1 o G^beta | / |B^beta - B1| = 6.474e+01
+B0W4 s_cut 3.0 beta (0.5+0.5j) | inner(1,beta) - 2 G1 o G^beta | / |B^beta - B1| = 3.285e-01
+B0W4 s_cut 3.0 beta (0.5+1.974j) | inner(1,beta) - 2 G1 o G^beta | / |B^beta - B1| = 1.226e+00
+B0W4 s_cut inf beta (0.5+0.5j) | inner(1,beta) - 2 G1 o G^beta | / |B^beta - B1| = 3.285e-01
+B0W4 s_cut inf beta (0.5+1.974j) | inner(1,beta) - 2 G1 o G^beta | / |B^beta - B1| = 1.226e+00
+A4 s_cut 3.0 beta (0.5+0.5j) | inner(1,beta) - 2 G1 o G^beta | / |B^beta - B1| = 3.132e-01
+A4 s_cut 3.0 beta (0.5+1.974j) | inner(1,beta) - 2 G1 o G^beta | / |B^beta - B1| = 1.186e+00
+A4 s_cut inf beta (0.5+0.5j) | inner(1,beta) - 2 G1 o G^beta | / |B^beta - B1| = 3.132e-01
+A4 s_cut inf beta (0.5+1.974j) | inner(1,beta) - 2 G1 o G^beta | / |B^beta - B1| = 1.186e+00
