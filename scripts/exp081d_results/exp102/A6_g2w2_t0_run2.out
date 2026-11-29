@@ -1,0 +1,10 @@
+base (npt 64, M 32)   : t0 -22.05704905403722 (vs G2 stored +0.000e+00)  lhs np.float64(0.380568681086616)  e_identity cpts 24 2.346e-08, cpts 48 2.346e-08 (1 s)
+INNER npt 128         : t0 -22.05704905403722 (vs G2 stored +0.000e+00)  lhs np.float64(0.380568681086616)  e_identity cpts 24 2.346e-08, cpts 48 2.346e-08 (1 s)
+RESIDUE M 64          : t0 -22.057049071890102 (vs G2 stored -1.785e-08)  lhs np.float64(0.3805686721601742)  e_identity cpts 24 4.692e-08, cpts 48 4.692e-08 (1 s)
+base reproduces G2 t0 bitwise: True
+M ladder (same variable, rad 1e-5):
+   M  16: t0 -22.057048963777728 (vs M 32 +9.026e-08)  e_identity cpts 48 9.512e-08
+   M  32: t0 -22.05704905403722 (vs M 32 +0.000e+00)  e_identity cpts 48 2.346e-08
+   M  64: t0 -22.057049071890102 (vs M 32 -1.785e-08)  e_identity cpts 48 4.692e-08
+   M 128: t0 -22.057049062581115 (vs M 32 -8.544e-09)  e_identity cpts 48 3.469e-08
+   M 256: t0 -22.05704905335376 (vs M 32 +6.835e-10)  e_identity cpts 48 2.257e-08

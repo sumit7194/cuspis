@@ -1,0 +1,33 @@
+/opt/homebrew/lib/python3.14/site-packages/numpy/linalg/_linalg.py:2349: RuntimeWarning: divide by zero encountered in slogdet
+  sign, logdet = _umath_linalg.slogdet(a, signature=signature)
+/opt/homebrew/lib/python3.14/site-packages/numpy/linalg/_linalg.py:2349: RuntimeWarning: overflow encountered in slogdet
+  sign, logdet = _umath_linalg.slogdet(a, signature=signature)
+/opt/homebrew/lib/python3.14/site-packages/numpy/linalg/_linalg.py:2349: RuntimeWarning: invalid value encountered in slogdet
+  sign, logdet = _umath_linalg.slogdet(a, signature=signature)
+(b1) control: 3 stored g nodes recomputed: FAIL [('g|0.103170511428346', 0.0), ('g|1.513829524314961', -5.684341886080802e-14), ('g|5.654854011291457', 0.0)] (43 s)
+(b1) C[g] cpts 12 (stored nodes) np.float64(-1.5445750650930927)
+(b1) C[g] cpts 24 np.float64(-1.544575064902584)  (vs 12: +1.905e-10) (1521 s)
+(b1) C[g] cpts 48 np.float64(-1.5445750649024568)  (vs 12: +1.906e-10) (2445 s)
+(b1') C[g] panel [6, 9] (cpts 12, npt 40) -8.966e-14 (140 s)
+(b2) control: t0 recomputed -53.32704478554899 vs stored -53.32704478554899: bitwise PASS (67 s)
+(b2) t0 npt 128 -53.32704478554899 (vs stored +0.000e+00) (67 s)
+(b2') t0 residue M 64 -53.32704478127712 (vs stored +4.272e-09) (121 s)
+(b2'') t0 s_cut inf -53.327055976288804 (vs stored -1.119e-05); control vs diag -53.327055976288804: bitwise PASS (116 s)
+(b3) extended line cpts 48: rhs np.float64(-14.548238992563089)  T0'_line np.float64(-38.77881697699438) (52 s)
+(b4) t0 base   line 48node: t0 - T0'_line - rhs = +1.1184e-05
+(b4) t0 base   line c12   : t0 - T0'_line - rhs = +1.1184e-05
+(b4) t0 base   line c24   : t0 - T0'_line - rhs = +1.1184e-05
+(b4) t0 base   line c48   : t0 - T0'_line - rhs = +1.1184e-05
+(b4) t0 npt128 line 48node: t0 - T0'_line - rhs = +1.1184e-05
+(b4) t0 npt128 line c12   : t0 - T0'_line - rhs = +1.1184e-05
+(b4) t0 npt128 line c24   : t0 - T0'_line - rhs = +1.1184e-05
+(b4) t0 npt128 line c48   : t0 - T0'_line - rhs = +1.1184e-05
+(b4) t0 M64    line 48node: t0 - T0'_line - rhs = +1.1188e-05
+(b4) t0 M64    line c12   : t0 - T0'_line - rhs = +1.1188e-05
+(b4) t0 M64    line c24   : t0 - T0'_line - rhs = +1.1188e-05
+(b4) t0 M64    line c48   : t0 - T0'_line - rhs = +1.1188e-05
+(b4) t0 scinf  line 48node: t0 - T0'_line - rhs = -6.5271e-09
+(b4) t0 scinf  line c12   : t0 - T0'_line - rhs = -6.5270e-09
+(b4) t0 scinf  line c24   : t0 - T0'_line - rhs = -6.7314e-09
+(b4) t0 scinf  line c48   : t0 - T0'_line - rhs = -6.7313e-09
+exit 0

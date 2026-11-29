@@ -1,0 +1,4 @@
+T16W2: candidates none -> genuine on-line poles: none
+T16W4: candidates [(0, -0.8217, True, 9.33), (0, 0.8217, True, 9.33)] -> genuine on-line poles: [(0, -0.821671), (0, 0.821671)]
+T20W2: candidates none -> genuine on-line poles: none
+T20W4: candidates [(0, -1.0036, True, 9.22), (0, 1.0036, True, 9.22)] -> genuine on-line poles: [(0, -1.003607), (0, 1.003607)]

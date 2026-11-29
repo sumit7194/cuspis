@@ -651,3 +651,38 @@
 - **A6.5 G3:** both steps. n = 32 is excluded for the recorded geometric reason (a genuine root, found by the scan and not chosen by value), AND n = 512 (A_trace) is added, so the band rests on four sizes. **Label: "UNSETTLED as registered; PROCEED on n >= 64 (post-registration, n = 32 excluded by root)"**, if that is what n = 512 gives.
 - **A6.6 (b) flag (Bridge):** my (b4) prediction used the gate-(a) residual +1.118e-5, which I had called "not yet read". Matching it to the stored t0 s_cut gap IS reading it. **The (b4) prediction is recorded as INFORMED by that residual, not blind.** (b) also reports the dk impact of a 1.1e-5 shift in t0 at B0W4 on dk(2, 4), absolute and relative. Beyond any stated error, it goes to Sumit through the Bridge.
 - **Order:** root scans (done) -> (b) and A6.4 on 1 process each -> A6.3 and A6.5 -> G4 re-cost.
+
+### Record: A6.4 (G2 W2 residual) and A6.3 (G2 W4 geometry), 2026-11-30 ~00:40
+- **A6.4 (A6_g2w2_t0.out, _run2.out):**
+  - **INNER npt 64 -> 128: t0 bitwise unchanged. That check COULD NOT FAIL:** read at source, inner_beta0 uses npt only when dn = False, so t0 (dn = True) is pure residue / contour terms. Recorded as such.
+  - **RESIDUE M 32 -> 64:** t0 moves by -1.785e-8, which doubles e_identity (2.35e-8 -> 4.69e-8). That is a move of exactly the residual's size, in the wrong direction.
+  - **M ladder (same variable; rad 1e-5):** t0 vs M 32 = +9.0e-8 (M 16), 0, -1.8e-8 (64), -8.5e-9 (128), +6.8e-10 (256). e_identity = 9.5e-8 / 2.3e-8 / 4.7e-8 / 3.5e-8 / 2.3e-8.
+  - **Reading:** t0's double-pole contour at rad 1e-5 does NOT converge in M. It wanders at about 1e-8 abs, and the G2 W2 residual (2.3e-8 rel, i.e. 1/2 x 1.8e-8 in t0) sits INSIDE that band.
+  - Likely the round-off of a radius-1e-5 contour (amplitudes about 1/rad); argued, not tested. The untested variable is the contour RADIUS.
+  - Status: neither npt nor M CLOSES the residual; M moves it, inside a noise band. Per A6.4 that is not a "neither moves it" STOP; reported.
+- **A6.3 root scan of the candidate dense tori (A6_rootscan_g2.out):**
+  - T16W4 has a GENUINE on-line pole (sector 0, +-0.8217, paired, HP ratio 9.33), and so does T20W4 (sector 0, +-1.0036, ratio 9.22). T16W2 and T20W2 are clean.
+  - The sector-0 on-line pole moves outward with n: 0.553 / 0.822 / 1.004 / 1.264 at n = 12 / 16 / 20 / 32, and none at 64.
+  - **So no affordable DENSE torus is valid for G2 at W4.** n = 64 dense is N = 4096 x Ny 64, too big. G2 W4 is NOT run. Options go to the Bridge: the massive variant (the Bridge's fallback), or a windowed / FFT form of G2 on L = 64.
+- **A6.5 G3 n = 512:** naive kernels_3d(512, 512) holds about 8 arrays of 512^3, about 10 GiB, against 16 GiB total and 5.7 GiB free. Not run. It needs a memory-lean blocked kernels_3d (about 1 h of code) or a cloud box (policy: flag the size to the Bridge). The n = 32 exclusion by root is recorded (A6.2).
+
+### Record: A5(b) production CHECK at B0W4 (A5b_prodcheck.out/.json; 2026-11-30 ~01:40). Nothing in production changed
+- **(b1) control:** 3 stored g nodes recomputed. Two are bitwise equal; one differs by -5.7e-14 (2e-15 rel), so the registered "bitwise" is a **FAIL verbatim**. Likely floating-point reordering (thread count / install path); not decided, and 1e4 below anything read here.
+- **(b1) C[g], OUTER C-line points:** -1.5445750650931 (12, stored) / -1.5445750649026 (24) / -1.5445750649025 (48). Shift +1.9e-10 abs, and the 24 -> 48 step is 1e-13. **Prediction (<= 1e-6) holds.** Production C[g] at B0W4 is converged in its outer points: VERIFIED.
+- **(b1') C[g], PANEL RANGE [6, 9]:** -9.0e-14 (prediction <= 1e-9 holds).
+- **(b2) t0, INNER npt 64 -> 128: bitwise unchanged. A check that COULD NOT FAIL** (npt is unused when dn = True; A6.4). Recorded as such.
+- **(b2') t0, RESIDUE M 32 -> 64:** +4.27e-9. **Prediction (<= 1e-9) FAILS.** The double-pole contour at rad 1e-5 wanders, as on the n = 12 torus (A6.4).
+- **(b2'') t0, POLE SET s_cut 3 -> inf:** -1.1190e-5, bitwise equal to the stored diag value (control PASS).
+- **(b3)** T0'_line and rhs at cpts 48: -38.7788169770 / -14.5482389926.
+- **(b4) gate (a) line combination t0 - T0'_line - rhs:**
+  - +1.1184e-5 with production t0 (s_cut 3) on all four lines, and the npt variant the same;
+  - +1.1188e-5 with M 64;
+  - **-6.53e-9 (48-node line), -6.73e-9 (cpts 24 / 48) with t0(s_cut inf).**
+  - **Prediction (INFORMED by the residual, A6.6): <= 1e-8 abs. HOLDS.**
+  - So the line identity t0 = T0'_line + 2 Tr(B1^-1 Qdot) holds at W4 to 7e-9 once t0 includes ALL poles. Production t0's s_cut = 3 truncation is the whole +1.12e-5: VERIFIED, by four lines and a bitwise control.
+- **dk impact (Bridge ask):**
+  - dk(2, 4) at B0 = (S(4) - S(2))/(Ny x 1/4) = +0.053077658 (normalisation verified: it reproduces the EXP-100d value to all printed digits).
+  - With t0(B0W4) at s_cut inf: delta S(4) = -5.60e-6, so **delta dk = -1.40e-6 abs: 2.6e-5 relative to dk, and 7.8e-4 relative to dk_corr (+0.001794)**. At B0W2 the s_cut is inert (no poles above 3).
+  - It moves the 6th printed decimal of the EXP-100d dk (0.053077658 -> 0.053076260). That table states no error bar.
+  - B1 = T(2) (gL16 gR16 hT8 Ny32 W4) was not checked; its s_cut-3 truncation is unknown.
+  - **To Sumit through the Bridge.** Whether s_cut = 3 is a prescription (production since EXP-081) or an error is a ruling, not mine.
