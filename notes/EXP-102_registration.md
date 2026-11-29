@@ -610,3 +610,24 @@
   - Descriptive: band_dyadic reads only n = 64, 128 and 256, whose drifts are <= 6.2e-10 against 1e-3 x |Delta(128 -> 256)| = 2.1e-5. The band value is therefore unaffected by n = 32, but the registered condition covers every n.
 - **Consequence for G4 (not run):** its n-check row L = 32 (R 8) sits on a geometry with an on-line pole. That row is invalid as registered.
 - **STOP** (a gate FAIL); to the Bridge.
+
+## A5(b) (registered 2026-11-30 ~00:05, Bridge GO; a production CHECK, nothing in production changes; before any value): production C[g], t0 and T0' at B0W4, one discretisation at a time
+- **Production objects (exactly as stored):** S = Strip3D(20, 8, 16, cut 8-11, 3, s_cut = 3.0) with exp081c install (refine auto, lowrank). Production ckpt sigma_W4_P4_box4_c2_cp12_sc3.0_dd0_gL8_gR8_hT4_Ny16_ckpt.json:
+  - C[g] on panels 0-0.5-1.5-3-6 at cpts 12, inner npt 40;
+  - t0 = inner_beta0(1, dn) at npt 64, residue rad 1e-5, M 32, s_cut 3.
+- **Each variation changes ONE discretisation, named:**
+  - (b1) C[g], OUTER C-line points: cpts 12 (stored) / 24 / 48. Control: three stored nodes recomputed bitwise.
+  - (b1') C[g], PANEL RANGE: the [6, 9] panel at cpts 12, same inner npt 40.
+  - (b2) t0, INNER path npt 64 -> 128.
+  - (b2') t0, RESIDUE contour M 32 -> 64.
+  - (b2'') t0, POLE SET s_cut 3 -> inf. Control: equals exp102a diag.out -53.327055976288804 bitwise.
+  - (b3) T0'_line, OUTER points 12 / 24 / 48, extended line (A4h(d0) values plus 48).
+  - (b4) the gate (a) line combination t0 - T0'_line - rhs (unread so far), for each t0 variant and the cpts-24 / 48 line pieces.
+- **Predictions (written now):**
+  - (b2'') -1.119e-5, taken from the STORED diag value, so this is a control, not a prediction.
+  - (b4) with t0(s_cut inf): |t0 - T0'_line - rhs| <= 1e-8 abs. The s_cut = 3 truncation of production t0 is the whole +1.118e-5 residual. This is a guess resting on the stored numbers' coincidence (1.118 vs 1.119).
+  - (b2), (b2'): |change| <= 1e-9 abs (guess).
+  - (b1): |C[g](24) - C[g](12)| <= 1e-6 abs. A guess: production g reaches about -1000 at s = 6, but has no 1e18 amplification.
+  - (b1'): the [6, 9] panel <= 1e-9 abs (guess).
+- **Cost (from the ckpt stats):** about 15 s per g node at s about 6, and 96 s per t0. So (b1) needs 96 + 192 new nodes (about 50-70 min), and (b2) 4 t0 evaluations (about 7 min). Under 2 h on 1 process.
+- **The result goes to Sumit through the Bridge, with the owed npt sweep, before any production number changes.**
