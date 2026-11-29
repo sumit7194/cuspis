@@ -1,0 +1,8 @@
+(1) B0W4 s_cut inf: n = 1: max|continued - honest| / max|honest| = 1.892e-10
+(1) B0W4 s_cut inf: n = 2: max|continued - honest| / max|honest| = 3.356e-12
+(1) B0W4 s_cut inf: n = 3: max|continued - honest| / max|honest| = 5.157e-14
+(1) B0W4 s_cut 3.0: n = 1: max|continued - honest| / max|honest| = 1.415e-09
+(1) B0W4 s_cut 3.0: n = 2: max|continued - honest| / max|honest| = 3.356e-12
+(1) B0W4 s_cut 3.0: n = 3: max|continued - honest| / max|honest| = 5.157e-14
+(2) B0W4 s_cut inf: D_line vs D_poles: diag 1.003e-09, all entries 1.172e-01; T0'_line -38.778818446557516 vs T0'_poles -39.023291127950706
+(3) convention-A W4P4: 34 poles, 9 above s_cut = 3 -> NOT all in-cut: no such W4 geometry here

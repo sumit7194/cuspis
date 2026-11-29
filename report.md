@@ -13615,3 +13615,25 @@ Test whether EXP-100 part B's IR shift of raw dk(2, 4) at k = 1 (Delta_B = +0.36
   - "The rewrite's identity holds where all poles are in-cut": partially verified.
   - "The B0W4 failure is mainly s_cut truncation": partially verified (it explains 95% of the gap).
   - The residual 1.7%: unexplained.
+
+### EXP-102 gate (a) DIAGNOSTIC RESULT: the 1.7% is a REPRESENTATION mismatch. Pole-tail D was mixed with C-line Qdot; in one representation the identity closes to 5e-9 at B0W4 (registration bbe0f3c) [model: Opus 5.5]
+- **(1) Integer-n known answer, PASS.** The code's continued B_n^(0) (inner_beta0) == the honest (2/n) Sum_k G^(k/n) o G^(-k/n) at n = 1, 2, 3: 1.9e-10, 3.4e-12, 5.2e-14 at s_cut = inf (and 1.4e-9, 3.4e-12, 5.2e-14 at s_cut = 3). So t0's continuation is right.
+- **(2) Single-factor C-line rule against the pole-tail D (B0W4, s_cut = inf):**
+  - the DIAGONAL agrees to 1.0e-9, so production d is safe (as purity found);
+  - the OFF-DIAGONAL differs by 11.7%;
+  - T0'_line = -38.778818 against T0'_poles = -39.023291, a difference of +0.2445. That is the gate gap.
+- **Attribution (registered "any other combination: report as found"):**
+  - With T0' built from the C-line D as well, t0 - T0'_line = -14.548237530 against 2 Tr(B1^-1 Qdot) = -14.548237455, so **e = 5.2e-9.** That is the same numerics level as B0W2 (3.5e-9) and A2 (5.2e-10).
+  - The full product's continuation is unique (t0 matches the honest integer-n sums). Its split into a single-factor piece (D, Term A) and a two-factor piece (Qdot, Term B) is NOT: the pole-tail and C-line splits differ by compensating off-diagonal amounts.
+  - So neither suspect (i) nor (ii) holds as stated. There is no missing piece and no residue-precision problem; there is a representation choice.
+- **Consequence for the rewrite:**
+  - Term A and Term B must be built in the SAME representation.
+  - The readers' formulas are already consistent: Neon's Mdot = Int ds pi/cosh^2 M^-1_{1/2+is} and Fable's / Neon's Qdot are both C-line objects. So no correction to Term B is needed.
+  - Do NOT feed the pole-tail off-diagonal D (exp100_line2 style) into Term A.
+  - Numerics tolerance for later identity gates: 1e-8. The observed residuals are 5e-10 to 5e-9.
+- **Second arm:** no W = 4 geometry at k = 1 with every pole in-cut was found. Convention-A W4P4 has 34 poles, 9 above s_cut = 3.
+- **Grades:**
+  - "t0's continuation is right at integer n": verified.
+  - "The gate (a) identity holds at B0W4 in one representation": verified at 5.2e-9 (numerics band, below the proposed 1e-8).
+  - "The pole-tail and C-line splits differ off-diagonally": verified (12%).
+  - Why the off-diagonal single-factor continuation is non-unique: argued only. The two continuations can differ by a function that vanishes at integer n, and only the product is pinned.
