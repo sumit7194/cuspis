@@ -791,3 +791,5 @@ Everything is committed and pushed. Nothing is running. Where things stand:
 - [ ] Proposed to the Bridge (not run): P2-lite with y INFINITE by quadrature (~1 h code, minutes run); P1 shares the machinery. Awaiting go.
 - [x] EXP-101 (1b5a877): P1 PASS (0.960504 / 1.003165); P2-yinf PARK (delta 0.330) -> FIRM STOP triggered: programme parks with the write-up. Caveat: T_sad-pair IR growth could cancel vs t0/C[g] (untested; rescue only with Sumit).
 - [ ] Offered: EXP-101 section in the write-up + STATUS "PARKED pending Sumit". Awaiting the Bridge.
+- [x] 2026-11-29: Sumit chose to CONTINUE (not park). Write-up addendum + STATUS line (b44c240). EXP-102 full-sum registration DRAFT (7c571a9), not run.
+- [ ] WAITING: Neon + Fable answers (one-off, Sumit-authorised Fable) on dk finiteness / cancellation / IR-convergent rewrite -> amend EXP-102 -> Neon read -> GO. Don't build t0/C[g] before the answers.
