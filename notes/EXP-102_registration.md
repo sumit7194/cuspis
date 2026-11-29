@@ -460,3 +460,31 @@
   - Size: 6e-9 rel at s = 7 is about 1e4 below the about 1e-4 rel per node that the 8e-5 gap would need at s about 6-7 (argued), so it cannot by itself carry the gap.
   - The integer-n construction (c) is exact at W4.
   - The A4h(a) HP code decides between float64 noise and a construction defect. It is the GO'd (a) test, extended to beta = 1/2 - 7i as a DIAGNOSTIC of this fire.
+- **A4h(b) record additions (Bridge ruling, 2026-11-29 ~20:05):** the (b1) FAIL stands verbatim, cause UNDECIDED until the HP evaluation at beta = 1/2 -+ 7i, which is part of (a). The outcome is binary: HP symmetric means float64 noise; HP asymmetric means construction. The size argument (about 1e4 too small to carry the gap) is graded argued. (b3) skipped, reason accepted.
+- **A4h(a) control 1 (A4h_a_ctrl.out): PASS.** The float64 low-rank Tr M equals the run-4 per-node Tr M to 3.4e-10 ... 2.9e-9 rel at all 12 [6, 9] nodes. The low-rank value is SYSTEMATICALLY below run 4 by that amount, and the gap grows with s (descriptive).
+  - Cancellation in this exact form is small: max|term|/|Tr M| = 0.9-1.8e-2, Sum|term|/|Tr M| = 1.0-3.1.
+  - The float64 bound (eps x Sum|term| x w), summed over the panel, is 4.4e-17 abs, against the 8.0e-5 gap.
+  - The plant (by impact) is class 1, pole s 0.558, RK+. Its panel tail contribution is 9.25e-9, so the predicted panel shift is 9.3e-15. The tails are a small part of this panel.
+
+## A4h(d) (registered 2026-11-29 ~20:10, before (a)'s HP value or any (d) value; Bridge GO): the matrix-level sum rule at B0W4, plus the target's own convergence
+- **Found while registering (descriptive; scripts/exp102a_gate.py read at source):** the target 2 Tr(B1^-1 Qdot) = -14.54823745457646 (Q_B0W4.json) was built on the OLD line, panels 0-0.5-1.5-3-6 at cpts 12 (48 nodes). There is NO tail beyond s = 6 and no cpts doubling at W4; a cpts-16 file exists for B0W2 only.
+  - Gate (a) checked only the COMBINATION t0 - T0'_line - 2 Tr(B1^-1 Qdot), on those same 48 nodes, to 5.2e-9. Its two line pieces can carry truncation and quadrature errors that cancel in the combination: the q = 0 integrand 2(G^a o G^-a - G0 o G0) is bounded while its pieces need not be.
+  - So "the target is ruled out" (the A4e/A4f records) was checked through a combination only. It is PARTIALLY VERIFIED, not verified.
+- **(d0) The target's convergence (minutes; exact Woodbury Delta via the same installed S as exp102a_gate.py; no inner):**
+  - Tr(B1^-1 Qdot) and T0'_line:
+    - (i) on the 48-node line, which must reproduce the stored -14.54823745457646 to <= 1e-12 (the control);
+    - (ii) on the A4d extended line (SEG_EXT, tail rule <= 1e-9) at cpts 12;
+    - (iii) the same at cpts 24.
+  - Reported: each against (i), and the per-panel parts of 2 Tr(B1^-1 Qdot).
+  - **Predictions:**
+    - (d0-A) target under-resolution: (ii)/(iii) move 2 Tr(B1^-1 Qdot) by about 8.0e-5 toward -14.5481575 (|rhs| DOWN), and the G1 gap closes to <= 1e-8 against the new target;
+    - (d0-B) the target is converged: (ii) and (iii) agree with (i) to <= 1e-9 rel.
+    - My guess: (d0-A), at 50/50. Reason: at W4 the integrand Delta^(1/2+is) o Delta^(1/2-is) peaks near the high-s poles (s_j up to 3.95), and the line is cut at 6, where C[Tr M] still has 0.14 in [6, 9].
+- **(d) The matrix identity.** E_k = C[dB_k] + 2 Qdot_k, per sector k:
+  - C[dB] on the G1 run-4 line (120 nodes; original inner for s < 1.5, inner_path h 0.125 for s <= 12, h 0.5 beyond; run-4 pole set), accumulating the weighted dB matrices;
+  - Qdot on the SAME 120 nodes, plus its cpts-24 version;
+  - reported: ||E_k||_max / ||Qdot_k||_max per sector, Tr(Ainv_k E_k) per sector, and the total.
+  - **Predictions:** (i) amplification: ||E|| at rounding (<= 1e-12 rel) with Tr(Ainv E) about 8e-5; (ii) matrix disagreement: ||E||/||Qdot|| about 5e-6, and its pattern by sector and entry points to the source.
+  - **Plant:** dB of the sector with the largest |Tr(Ainv_k C[dB_k])| (by impact) x (1 + 1e-6). E must change in THAT sector only, by 1e-6 ||C[dB_k]|| (within 10%), and be bitwise unchanged elsewhere.
+  - One process. About 30 min for the 120 inner calls (run-4 per-node times), plus minutes for Qdot.
+- **Order:** (a) PROBE -> B1HP -> PANEL; then (d0), then (d), whatever (a) shows. Reports: after (a) plus the HP reflection, then after (d).

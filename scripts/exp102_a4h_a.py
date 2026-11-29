@@ -178,3 +178,12 @@ if mode == "PANEL":
     ok = abs(sh - pl["pred"]) <= 0.1 * abs(pl["pred"])
     print(f"A4h(a) plant: HP planted - unplanted {sh:+.3e} vs predicted {pl['pred']:+.3e}: {'PASS' if ok else 'FAIL'} (within 10%; noise criterion from PROBE)", flush=True)
     json.dump(dict(nodes=rows, panel_f64=p64, panel_hp=phs, panel_rad=float(un.rad()), CTrM_hp=tot, e=e, plant_shift=sh, plant_pred=pl["pred"], plant_ok=ok), open(os.path.join(D, "A4h_a_panel.json"), "w"), indent=1)
+if mode == "B1HP":          # diagnostic of the A4h(b1) fire: Tr M(1/2 +- 7i) in float64 low-rank and in HP (200 bits)
+    Lf, Tf = precompute(f64_dot, f64_perm); PLf = poles_f64(); bc = json.load(open(os.path.join(D, "A4h_bc.json")))["res"]["B0W4"]["b_s7.0"]
+    t = time.time(); Lam, Tt, Kh, PL = hp_setup(200); print(f"HP setup {time.time() - t:.0f} s", flush=True); o = {}
+    for sg, key in ((1, "TrMp"), (-1, "TrMm")):
+        vf = trM_f64(0.5 + 1j * 7.0 * sg, Lf, Tf, PLf)[0]; t = time.time(); vh = trM_hp(7.0 * sg, Lam, Tt, Kh, PL); h = float(vh.real.mid())
+        o[sg] = dict(f64_lowrank=vf.real, inner_path=bc[key][0], hp=h, hp_rad=float(vh.real.rad()))
+        print(f"s {7.0 * sg:+.1f}: HP {vh.real.mid().str(20)} (rad {float(vh.real.rad()):.1e}, {time.time() - t:.0f} s) | float64 low-rank {vf.real:+.12e} (rel {abs(vf.real - h) / abs(h):.1e}) | inner_path {bc[key][0]:+.12e} (rel {abs(bc[key][0] - h) / abs(h):.1e})", flush=True)
+    print(f"HP reflection |TrM(1/2-7i) - TrM(1/2+7i)|/|TrM| = {abs(o[-1]['hp'] - o[1]['hp']) / abs(o[1]['hp']):.1e} (float64 inner_path: 6.1e-9)", flush=True)
+    json.dump(o, open(os.path.join(D, "A4h_b1hp.json"), "w"), indent=1)
