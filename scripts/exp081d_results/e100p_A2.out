@@ -1,0 +1,4 @@
+A2 PRIMARY s_cut=inf: max|d_A| 2.566078e-02; max|d_A - d_Abar|/max|d_A| 6.551e-13 (worst site 43); max|d_full|/max|d_A| 0.000e+00; imag 6.6e-17 (6s)
+A2 plant: A-bar minus site x = 4 must differ by > 1e-06 rel                          PASS  5.593e-01
+A2 PURITY (registered, s_cut = inf): PASS
+A2 SECONDARY s_cut=3.0: max|d_A| 2.566078e-02; max|d_A - d_Abar|/max|d_A| 6.551e-13 (worst site 43); max|d_full|/max|d_A| 0.000e+00; imag 6.6e-17 (6s)

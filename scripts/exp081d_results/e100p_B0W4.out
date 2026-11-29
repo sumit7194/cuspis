@@ -1,0 +1,5 @@
+KA B0W4: production-path saddle_term_c == stored EXP-100 route tsad (bitwise)        PASS  57.33132123812816 vs 57.33132123812816
+B0W4 PRIMARY s_cut=inf: max|d_A| 2.360950e-02; max|d_A - d_Abar|/max|d_A| 4.513e-10 (worst site 50); max|d_full|/max|d_A| 0.000e+00; imag 6.8e-17 (38s)
+B0W4 plant: A-bar minus site x = 7 must differ by > 1e-06 rel                        PASS  6.222e-01
+B0W4 PURITY (registered, s_cut = inf): PASS
+B0W4 SECONDARY s_cut=3.0: max|d_A| 2.360950e-02; max|d_A - d_Abar|/max|d_A| 2.724e-12 (worst site 67); max|d_full|/max|d_A| 0.000e+00; imag 6.8e-17 (25s)

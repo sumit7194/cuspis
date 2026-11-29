@@ -13463,3 +13463,21 @@ Test whether EXP-100 part B's IR shift of raw dk(2, 4) at k = 1 (Delta_B = +0.36
 - To the Bridge:
   - The IR question is now mostly a COUNTERTERM question at k = 1. Is the bulk c (a true constant) the right subtraction? Then the residual is about -0.04 and still moving 9-20%. A fails to be IR-stable by over-correcting.
   - Is a third box (T(4)) on the counterterm pieces affordable? GEOM is cheap relative to routes, but dk itself at T(4) is not.
+
+## EXP-100 purity check RESULT: d_A(x) = d_Abar(x) at every site, PASS at all three geometries (2026-11-29 12:51) [model: Opus 5.5]
+- **Registration:** notes/EXP-100p_registration.md (31240b3). Runner run_100p.txt, 12:35-12:51, rc 0 for all three.
+- **Controls: PASS.**
+  - KA at B0W2 and B0W4: production-path saddle_term_c == the EXP-100 route's stored tsad, bitwise.
+  - Must-fail plant (A-bar minus one gap site): differs by 0.56 / 0.57 / 0.62 relative, so it fires at every geometry.
+- **PRIMARY (s_cut = inf), max_x |d_A - d_Abar| / max|d_A|:**
+  - A2 (convention A W2P4): 6.6e-13;
+  - B0W2: 1.2e-12;
+  - B0W4: 4.5e-10.
+  - All are <= 1e-9, so **PASS**.
+  - In every case max|d_full| / max|d_A| = 0 exactly, and the imaginary parts are <= 7e-17.
+- **SECONDARY (s_cut = 3.0, descriptive):** 6.6e-13 / 1.2e-12 / 2.7e-12.
+- **Notes, my own:**
+  - (i) d_full is exactly 0, not merely small. The full-slice twist is pure gauge, and the pole finder appears to return no poles for it. So that sub-check tests pole admission rather than residue arithmetic: weak, as a check.
+  - (ii) B0W4 at s_cut = inf is within a factor of 2.2 of the threshold. Its worst error comes from the poles above s = 3, which production never uses; at s_cut = 3.0 it is 2.7e-12.
+- **Reading:** the twist, pole and residue machinery that produces d (the input to sigma-dot, T_sad and both counterterms) respects the pure-state identity S(A) = S(A-bar) site by site, to 1e-12 at production s_cut.
+- **Grade:** verified, for d at these three geometries. It does not test the g(s) nodes, t0, or the full S^(0)(A) = S^(0)(A-bar). Nor does it test whether the walled slab is the right physics.
