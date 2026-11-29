@@ -801,3 +801,5 @@ Everything is committed and pushed. Nothing is running. Where things stand:
 - [ ] WAITING: Neon read of amendment 1 -> GO. Then the probe, then Gates 0-4 in order.
 - [x] EXP-102 amendment 2 (792e389): Neon fixes 2/4/5/6; go/park on dk (sum); A-alone descriptive and representation-labelled; Carlson K_n check added.
 - [ ] WAITING: Bridge GO. Then probe -> K_n check -> Gates 0-4 in order.
+- [x] EXP-102 probe (measured) + A3 (G4 ruling) committed (d192c88). KN FAILED as registered -> STOP before G0. Diagnosis: n >= 2 fine (<= 2.2e-11); n = 1 pole-tail numerics (residues ~e^{2 pi s}, a missed pole in W4 sector 6). Production g/t0/d insensitive.
+- [ ] WAITING: Bridge ruling (a) accept KN on n >= 2 and continue G0-G3 then G4, or (b) fix the pole-tail numerics first. Nothing running.
