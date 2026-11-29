@@ -71,3 +71,56 @@
 - k = 1 only (W = 2, 4), at lattice scale. Nothing about the continuum limit without k >= 1.5 runs.
 - The torus is a mixed state in t. The L-check bounds its effect but does not remove it. A pure-state construction (infinite t) is not attempted here.
 - A PASS shows IR convergence of the sum as formulated. It does not validate the formulation, which is the question out to Neon and Fable.
+
+## A1. Amendment 1 (2026-11-29 ~14:40 IST; Bridge GO): Gates 0-4 in the C-line representation. Supersedes sections 1-4 where they differ. No EXP-102 value exists beyond gate (a) and its diagnostic.
+- **A1.0 Inputs.**
+  - The Neon and Fable answers (UNVERIFIED).
+  - Gate (a) and its diagnostic (6a1a79a):
+    - t0's continuation is right at integer n;
+    - the rewrite's identity holds to <= 5.2e-9 at A2 / B0W2 / B0W4, in ONE representation;
+    - the pole-tail and C-line splits of the off-diagonal single-factor D differ by 12%.
+  - **Design rule (fixed):** Term A, Term B and C[g] are ALL built from C-line objects. The pole-tail off-diagonal D is never used.
+- **A1.1 Geometry (gauge-trivial).**
+  - A PERIODIC n x n x n torus (x, t, y), with the ZERO MODE EXCLUDED from G0. That is the construction of the stored bulk c(384) (exp085c TORUS). It is translation-invariant with no sign twist, so Sigma~1(0) and Lambda are well defined (unlike on the antiperiodic torus, EXP-101 A1.2).
+  - The strip has W = 2 and 4 (k = 1); the cut is the middle t-link for all y; the twist is the production rank-2W Woodbury on FFT columns, per y-sector.
+  - **The IR limit is n -> infinity.** Windowed pieces use R <= n/4.
+  - The periodic t makes the state mixed. Its effect falls with n and is bounded by the n-checks. It is not removed.
+  - **Massive variant** (Neon's diagnostic): m^2 > 0 added to every sector, in place of the zero-mode exclusion, at m W in {1/2, 1/4, 1/8}, with n >= 20/m. Every piece then converges exponentially, so the cancellation can be seen before m -> 0.
+- **A1.2 Objects (all C-line; 48 production C-nodes: panels 0-0.5-1.5-3-6, cpts 12, extended to s = 9 where a tail check needs it).**
+  - Kdot_p = 1/2 C[K_p(a) + K_p(-a)] (2W x 2W) and Gdot_p = -A_p Kdot_p A_p^T.
+  - Sigma1(r) = 4 B1^-1(r) G1(r), Sigma1_ren = Sigma1 - Sigma~1(0) delta, K~_ren(p) = G~1(p)^2 [Sigma~1(p) - Sigma~1(0)].
+  - **Term A, two ways:**
+    - (A_trace) = -1/2 Sum_p Tr_2W[K_ren,p(cut sites) Kdot_p], from momentum-space K_ren (FFT; no window);
+    - (A_local) = 2 Sum_{x in Omega_R} Sum_{r != 0} B1^-1(r) G1(r) [Gdot(x, x + r) - 1/2 d(x) - 1/2 d(x + r)], in position space from the A columns.
+  - **Term B** = Tr(B1^-1 Qdot), Qdot = C[Delta^(a) o Delta^(-a)], in the window.
+  - **R2** = Term B + 1/2 C[g] = 1/2 C[log det(1 + M_beta) - Tr M_beta] (Fable), with M_beta = (B1^-1)_{Omega Omega} dB^(beta)_{Omega Omega} (the window truncates only dB; Sylvester-exact).
+  - **S^(0)(W) = A + R2;** dk(2, 4) = -(S(2) - S(4)) / (1/2 - 1/4), per unit y-length.
+- **A1.3 Identity tolerance: 1e-8 relative.** Basis: a numerics floor from the three geometries observed in gate (a) (5.2e-10, 3.5e-9, 5.2e-9). It was chosen after seeing those three values and before any new value. Every gate keeps a plant that must fail.
+- **A1.4 Gates (in order; a gate FAIL stops the line and goes to the Bridge).**
+  - **GATE 0 (convention; minutes):**
+    - (a) On the periodic zero-mode-excluded torus at n = 16, 24, 32, Neon's delta(1/g_c) = -(1/n^3) Sum_p G~^2 [Sigma~(p) - Sigma~(0)] == our c formula (exp085c c_of_n, verbatim), to 1e-10. That fixes the N-convention between Neon (Sigma = 4 B^-1 G) and Fable (Sigma = (4/N) B^-1 G).
+    - (b) On the same torus with a strip: Lambda uniform (spread <= 1e-10), and (1/2 T_sad - Y) / Sum_3D d == -2 Sum_r B1^-1(r) G1(r), to 1e-10.
+    - Plant: Sigma~ x (1 + 1e-6) at one momentum moves delta(1/g_c) by its prediction.
+  - **GATE 1 (Fable's sum rule, box, C-line):**
+    - C[Tr M_beta] == -2 Tr(B1^-1 Qdot) at B0W2 and B0W4. The right-hand sides come from the gate (a) Q_*.json: so C[Tr M] must be +2.712453 and +14.548237, to 1e-8.
+    - Tr M_beta = Sum_k Tr(B1_k^-1 dB_k^(beta)) from sigma3d.inner at the 48 C-nodes (s_cut = inf).
+    - Plant: Tr M x (1 + 1e-6) at one node.
+  - **GATE 2 (Neon's full identity on a small dense periodic torus, n = 12, zero mode excluded):** A_trace + Term B + 1/2 C[g] == the production 1/2 (t0 + T_sad + C[g]) - Y, all on that torus with Y from the same torus's c, to 1e-8 (whole torus as the window). Plant: Kdot x (1 + 1e-6) in one sector.
+  - **GATE 3 (decisive: Term A):**
+    - (i) A_local(R -> n/4) agrees with A_trace, to 1e-6 rel at the largest R (window-limited; recorded as a check that can fail, not a 1e-8 identity).
+    - (ii) IR convergence of the PAIR A(2) - A(4) in n = 32, 64, 128, 256 (A_trace only at 256). delta_A(n -> 2n) = |A_pair(2n) - A_pair(n)| / |A_pair(2n)|.
+    - PROCEED if delta_A(128 -> 256) <= 0.05 and shrinking. PARK if > 0.25 or growing. A PARK here means the derivation or the far-field claim is wrong.
+  - **GATE 4 (R2):** the pair R2(2) - R2(4), R-convergence at the largest affordable n (R = 4, 8, 16, plus 24 if the probe allows), and an n-check at fixed R = 8 (n vs 2n). The same 0.05 / 0.25 bands at the largest R-step.
+- **A1.5 PRIMARY reading:** dk(2, 4) = the pair of (A + R2) at the largest (n, R) reached.
+  - **PASS:** Gate 3 (ii) PROCEED, AND Gate 4 PROCEED. MEANS the full O(N^0) sum at k = 1 is IR-convergent in this formulation; the growth seen in T_sad cancels against t0 as both readers derived. Then the k >= 1.5 value gate. dk(2, 4) at k = 1 becomes a candidate number with its mixed-state and lattice caveats. Its sign is reported; the dk < 0 guess is NOT a gate.
+  - **PARK:** Gate 3 or Gate 4 PARK. To Sumit, with the readers' answers.
+  - **INCONCLUSIVE:** otherwise, to Sumit with the numbers.
+- **A1.6 Diagnostics (DESCRIPTIVE).**
+  - The massive variant: each piece, and the cancellation, at m W = 1/2, 1/4, 1/8.
+  - The far-field ray test: r ln(r/W) d(r) along x at t = tcut on the largest torus. If the readers are right it is about constant; reported against their -1/8 (continuum units, a GUESS).
+  - Sum sigma-dot x ln n (Fable's 1/ln check).
+- **A1.7 Probe (MEASURED, run first at GO).** Wall time and peak memory at n = 32 and 64 for: Gate 0; one Gate-1 node; Gate 2 at n = 12; A_trace and A_local; Term B and one C[g] node at R = 8.
+  - The projection is scaled from those. More than 12 h goes back to the Bridge.
+  - Coding: about 2-4 h (today's measured pace: about 1 h per pilot of similar size).
+- **A1.8 Stop date:** GO + 24 h. Pause at the last checkpoint (never kill) and report. A control FAIL means STOP and ask why it fired.
+- **A1.9 Cannot settle:** everything in section 6, plus the zero-mode exclusion (an IR prescription, shared with the stored c(384)), whose effect is bounded only by the n-checks.
