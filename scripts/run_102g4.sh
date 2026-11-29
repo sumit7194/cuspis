@@ -1,6 +1,6 @@
 #!/bin/zsh
 # EXP-102 Gate 4 runner (registration A3 + A4c). [model: Opus 5.5]
-# Claim-by-mkdir job queue (12 C-nodes per job, longest arms first); 2 workers at start, a 3rd/4th only if load1 < 8 for 10 min (Bridge A3).
+# Claim-by-mkdir job queue (12 C-nodes per job, longest arms first); 2 workers ONLY (Bridge 2026-11-29: 2 cores reserved for Sumit; the 3rd/4th worker option is withdrawn until the Bridge lifts it).
 # 1 BLAS thread, nice 10, gate free >= 50% per job, freepct_guard (pause-only), no-kill watchdog per job, no caps. KA node first.
 setopt PIPE_FAIL
 cd "$(dirname "$0")"; export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
@@ -13,7 +13,7 @@ rm -f $DONE; DONE_FILE=$DONE nohup zsh tools/freepct_guard.sh $$ $L 'exp102_g4|w
 echo "=== run_102g4 start $(date '+%F %T') PID $$; freepct_guard $!" >> $L
 # job list: "L R W cpts i j", longest first
 : > $Q/jobs
-for arm in "64 12 4 12 48" "64 12 2 12 48" "128 8 4 24 96" "128 8 2 24 96" "128 8 4 12 48" "128 8 2 12 48" "64 8 4 12 48" "64 8 2 12 48" "32 8 4 12 48" "32 8 2 12 48" "64 4 4 12 48" "64 4 2 12 48"; do
+for arm in "64 12 4 12 120" "64 12 2 12 120" "128 8 4 24 240" "128 8 2 24 240" "128 8 4 12 120" "128 8 2 12 120" "64 8 4 12 120" "64 8 2 12 120" "32 8 4 12 120" "32 8 2 12 120" "64 4 4 12 120" "64 4 2 12 120"; do
   set -- ${=arm}; for ((i = 0; i < $5; i += 12)); do echo "$1 $2 $3 $4 $i $((i + 12))" >> $Q/jobs; done; done
 NJ=$(wc -l < $Q/jobs | tr -d ' '); echo "=== $NJ jobs queued" >> $L
 gate() { while true; do f=$(memory_pressure | awk -F': ' '/free percentage/{gsub("%","",$2); print int($2)}')
@@ -31,7 +31,6 @@ worker 1 & W1=$!; worker 2 & W2=$!; PIDS=($W1 $W2); nw=2; low=0
 while true; do
   alive=0; for p in $PIDS; do kill -0 $p 2> /dev/null && alive=$((alive + 1)); done; (( alive == 0 )) && break
   l1=$(sysctl -n vm.loadavg | awk '{print $2}'); if (( $(echo "$l1 < 8" | bc) )); then low=$((low + 1)); else low=0; fi
-  if (( nw < 4 && low >= 10 )); then nw=$((nw + 1)); worker $nw & PIDS+=($!); low=0; echo "=== added worker $nw (load1 < 8 for 10 min) $(date '+%F %T')" >> $L; fi
   sleep 60; done
 ndone=$(ls $G/L*.json 2> /dev/null | wc -l | tr -d ' '); (( ndone == NJ )) || stop "only $ndone of $NJ jobs written"
 echo "=== all $NJ jobs written $(date '+%F %T'); READ next" >> $L

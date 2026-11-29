@@ -301,3 +301,14 @@
 - **(3) G1 plant comparator fixed** to |plant - unplanted| / |unplanted|, with Tr M x (1 + 1e-5) on the total. PRE-RUN ratio (analytic, since it is a post-multiplication): 1e-5 against the 1e-8 tolerance, 1e3x. Threshold 1e-6 (10x margin).
 - **(4) Order:** G1 rerun (W2, W4) -> G2 -> G3 -> G4 (node count from the extended line; re-probed, and the projected wall reported before launch). Any FAIL: STOP.
 - **G4 processes:** start with 2 (A3). Go to 3 only if the 1-minute load stays < 8 for 10 minutes, and tell the Bridge when it happens. 4 needs the Bridge's word. 25% check-in.
+
+### Record: G1 run 2 (A4d extended C-line; G1_run2_A4d.out): B0W2 PASS, B0W4 FAIL (e 4.3e-6) -> STOP
+- **B0W2:** 2.712452948 vs 2.712452946 (8.7e-10). Tail: s_max 28, last panel 1.5e-61, remainder 3e-72. Plant (fixed comparator) 1.0e-5.
+- **B0W4:** 14.548174808 vs 14.548237455 (e 4.3e-6, against tol 1e-8). Tail: s_max 28, last panel 7.9e-49, remainder 1e-59. Plant 1.0e-5.
+- **CORRECTION of my earlier tail statement.** The tail does NOT decay like e^{-s}. Only the [6, 9] panel was large (+0.1446); beyond s = 9 adds 5.8e-7, and the integrand then converges fast (last panel 1e-49). The 1% of run 1 was the [6, 9] piece. The residual 4.3e-6 is NOT truncation; the target is itself converged to about 5e-9 (gate (a) panels).
+- Diagnostics running on the extended line at B0W4: (b) the exact install at s_cut inf; (c) the A4.3-fixed filter with refined residues (G1diag_*_ext). Suspect: the [6, 9] region of inner(1, 1/2 + is) depends on the fragile high-s pole tails, which arm (c) of the first diagnostic tested only to s = 6.
+- **G4 prep (not run):**
+  - runner capped at 2 workers (Bridge core reserve);
+  - jobs on the A4d line (120 nodes per arm, 240 for the doubling arm);
+  - READ applies the A4d tail rule and the < 2e-4 decision bound.
+  - Measured probes: an R2 node at L64/R12 takes 143.2 s, and at L128/R8 100.6 s (W4).

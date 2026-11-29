@@ -6,7 +6,7 @@ import sys, os, json, time, glob, numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import exp102_core as X
 OUT = os.path.join(HERE, "exp081d_results", "exp102", "g4"); os.makedirs(OUT, exist_ok=True)
-SEG = (0.0, 0.5, 1.5, 3.0, 6.0)                      # production C-line (48 nodes at cpts 12; 96 at cpts 24), as A2.4 states
+SEG = X.SEG_EXT                                         # A4d extended C-line (panels to 28; 120 nodes at cpts 12, 240 at cpts 24)
 if os.environ.get("CUSPIS_081E") or os.environ.get("CUSPIS_087"): print("REFUSE: CUSPIS flags set"); sys.exit(2)
 mode = sys.argv[1]
 if mode == "NODE":
@@ -27,10 +27,16 @@ if mode == "READ":
     def check(nm, ok, det=""):
         print(f"{nm:90s} {'PASS' if ok else 'FAIL'}  {det}", flush=True)
         if not ok: FAIL.append(nm)
-    def R2(L, R, W, cpts):
+    def recs_of(L, R, W, cpts):
         recs = [r for f in sorted(glob.glob(os.path.join(OUT, f"L{L}_R{R}_W{W}_c{cpts}_*.json"))) for r in json.load(open(f))["nodes"]]
-        n_exp = len(X.cline_nodes(cpts, SEG)); assert len(recs) == n_exp, f"L{L} R{R} W{W} c{cpts}: {len(recs)} of {n_exp} nodes"
-        return 0.5 * sum(r["w"] * (r["g_re"] - r["tr_re"]) for r in recs)
+        n_exp = len(X.cline_nodes(cpts, SEG)); assert len(recs) == n_exp, f"L{L} R{R} W{W} c{cpts}: {len(recs)} of {n_exp} nodes"; return recs
+    def R2(L, R, W, cpts): return 0.5 * sum(r["w"] * (r["g_re"] - r["tr_re"]) for r in recs_of(L, R, W, cpts))
+    def tail(L, R, cpts=12):                # A4d tail rule on the R2 PAIR, per panel
+        r2, r4 = recs_of(L, R, 2, cpts), recs_of(L, R, 4, cpts); parts = []
+        for lo, hi in zip(SEG[:-1], SEG[1:]):
+            f = lambda rr: 0.5 * sum(r["w"] * (r["g_re"] - r["tr_re"]) for r in rr if lo <= r["s"] < hi); parts.append(f(r2) - f(r4))
+        tot = sum(parts); last = abs(parts[-1]) / abs(tot); rr = abs(parts[-1]) / abs(parts[-2]) if parts[-2] else np.inf
+        rem = (abs(parts[-1]) * rr / (1 - rr)) / abs(tot) if rr < 1 else np.inf; return last, rem
     g3 = json.load(open(os.path.join(HERE, "exp081d_results", "exp102", "G3.json")))["res"]
     def dkA(L):
         if str(L) in g3: return g3[str(L)]["dk_A"]
@@ -40,7 +46,11 @@ if mode == "READ":
     rows = {}
     for L, R in ((64, 4), (64, 8), (64, 12), (32, 8), (128, 8)):
         rows[(L, R)] = dict(dk_A=dkA(L), dk_R2=-(R2(L, R, 2, 12) - R2(L, R, 4, 12)) / L / 0.25); rows[(L, R)]["dk"] = rows[(L, R)]["dk_A"] + rows[(L, R)]["dk_R2"]
-        print(f"L {L} R {R}: dk_A {rows[(L, R)]['dk_A']:+.10e}  dk_R2 {rows[(L, R)]['dk_R2']:+.10e}  dk {rows[(L, R)]['dk']:+.10e}", flush=True)
+        lr, rm = tail(L, R); rows[(L, R)].update(R2_last_rel=lr, R2_remainder_rel=rm, dk_remainder_rel=rm * abs(rows[(L, R)]["dk_R2"]) / abs(rows[(L, R)]["dk"]))
+        print(f"L {L} R {R}: dk_A {rows[(L, R)]['dk_A']:+.10e}  dk_R2 {rows[(L, R)]['dk_R2']:+.10e}  dk {rows[(L, R)]['dk']:+.10e}; R2-pair tail: last panel {lr:.1e}, "
+              f"remainder bound {rm:.1e} (on dk {rows[(L, R)]['dk_remainder_rel']:.1e}; error bar only)", flush=True)
+        check(f"G4 tail rule L {L} R {R}: last panel <= 1e-9 rel (A4d)", lr <= 1e-9, f"{lr:.1e}")
+        check(f"G4 decision bound L {L} R {R}: remainder on dk < 2e-4 rel (A4d)", rows[(L, R)]["dk_remainder_rel"] < 2e-4, f"{rows[(L, R)]['dk_remainder_rel']:.1e}")
     bR, relR, ratR = band_R2({R: rows[(64, R)]["dk"] for R in (4, 8, 12)})
     print(f"G4 R-rule (A3, L 64; dk = A + R2): |Delta(8->12)|/|dk| {relR:.3e}, ratio {ratR:.3f} -> {bR}", flush=True)
     ns = {L: rows[(L, 8)]["dk"] for L in (32, 64, 128)}; d1 = ns[128] - ns[64]; d0 = ns[64] - ns[32]

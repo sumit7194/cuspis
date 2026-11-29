@@ -1,0 +1,6 @@
+G1 B0W2: C[Tr M_beta] == -2 Tr(B1^-1 Qdot) (1e-8 rel)                                      PASS  np.float64(2.712452948225822) vs 2.7124529458711804 (e 8.7e-10)
+   G1 B0W2 tail: s_max 28.0, last panel 1.5e-61 rel, remainder bound 3.1e-72 (error bar only)
+G1 B0W2 plant: Tr M x (1 + 1e-5): |plant - unplanted| / |unplanted| > 1e-6                 PASS  1.0e-05
+G1 B0W4: C[Tr M_beta] == -2 Tr(B1^-1 Qdot) (1e-8 rel)                                      FAIL  np.float64(14.548174808092112) vs 14.54823745457646 (e 4.3e-06)
+   G1 B0W4 tail: s_max 28.0, last panel 7.9e-49 rel, remainder bound 9.5e-60 (error bar only)
+G1 B0W4 plant: Tr M x (1 + 1e-5): |plant - unplanted| / |unplanted| > 1e-6                 PASS  1.0e-05

@@ -12,8 +12,10 @@ if arm in "ab": C.install(S, refine="auto", lowrank=True, rank_drop=0)
 else:
     for sl in set(S.sl):
         sl.s = relaxed_s(sl); sl.Rp = [sl.residue_K(1j * s, rad=1e-3, M=64) for s in sl.s]; sl.Rm = [sl.residue_K(-1j * s, rad=1e-3, M=64) for s in sl.s]
-Ny = S.Ny; B1 = S.B1(); A = np.array([np.linalg.inv(B1[k]) for k in range(Ny)]); tot = 0.0
-for s, w in X.cline_nodes(12):
-    Bb = S.inner(1.0, 0.5 + 1j * s); tot += w * float(np.real(sum(np.trace(A[k] @ (Bb[k] - B1[k])) for k in range(Ny))))
+Ny = S.Ny; B1 = S.B1(); A = np.array([np.linalg.inv(B1[k]) for k in range(Ny)])
+def TrM(s):
+    Bb = S.inner(1.0, 0.5 + 1j * s); return float(np.real(sum(np.trace(A[k] @ (Bb[k] - B1[k])) for k in range(Ny))))
+tot, info = X.cline_adaptive(TrM) if os.environ.get("G1EXT") else (sum(w * TrM(s) for s, w in X.cline_nodes(12)), {})
 tgt = 14.54823745457646; print(f"G1 diag arm {arm}: C[Tr M] = {tot!r}; target {tgt!r}; rel {abs(tot - tgt) / tgt:.3e}", flush=True)
-json.dump(dict(arm=arm, CTrM=tot, rel=abs(tot - tgt) / tgt), open(os.path.join(HERE, "exp081d_results", "exp102", f"G1diag_{arm}.json"), "w"))
+sfx = "_ext" if os.environ.get("G1EXT") else ""; print(f"   tail info {info}", flush=True)
+json.dump(dict(arm=arm, CTrM=tot, rel=abs(tot - tgt) / tgt, info=info), open(os.path.join(HERE, "exp081d_results", "exp102", f"G1diag_{arm}{sfx}.json"), "w"), default=float)
