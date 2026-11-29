@@ -13637,3 +13637,11 @@ Test whether EXP-100 part B's IR shift of raw dk(2, 4) at k = 1 (Delta_B = +0.36
   - "The gate (a) identity holds at B0W4 in one representation": verified at 5.2e-9 (numerics band, below the proposed 1e-8).
   - "The pole-tail and C-line splits differ off-diagonally": verified (12%).
   - Why the off-diagonal single-factor continuation is non-unique: argued only. The two continuations can differ by a function that vanishes at integer n, and only the product is pinned.
+
+## Production caveat (2026-11-29; found in EXP-102 G1): the numerical sigma of the stored R values is understated (no reading changes) [model: Opus 5.5]
+- **Finding.** sigma3d.Strip3D.inner integrates the inner alpha-integral with a fixed npt = 40 Gauss rule on the straight segment 0 -> beta (and beta -> 1). At beta = 1/2 + i s, that segment passes the first-factor poles (on Re a = 0) at a distance of only s_j/(2s). So the rule degrades as s grows (EXP-102 G1_npt_check.out, g_npt_check.out).
+- **Size at B0W4 (k = 1; production path, s_cut 3):** g relative error (npt 40 vs 160) 1.9e-5 / 6.6e-3 / 1.8e-2 at s = 2 / 3.95 / 5.97. The weighted per-node impact |dg| pi/cosh^2(pi s) is 5.9e-8 / 6.4e-10 / 4e-15.
+  - That is below the production per-node impact tolerance (1e-7, the EXP-081 rule), so no stored reading changes.
+  - But this error is NOT in the stated numerical sigma of the production R values (about 1e-9 to 1e-10 in the 081d / 090 entries). Those sigma are understated.
+- **Status:** an npt sweep on the stored production nodes, with the fixed (re-pathed) inner, is owed. It runs after EXP-102 G4 and before any new public number. Grade of "no reading changes": partially verified (one geometry, three nodes).
+- **Public texts:** README / STATUS / the write-up do not state the g-based sigma. STATUS's "~1e-9" refers to the t0 fix, which uses inner_beta0's periodic trapezoid, not the straight segment. So no public notice line is needed.

@@ -324,3 +324,16 @@
   - Term B = Tr(B1^-1 Qdot) is a C-line of exact Woodbury Delta products, with no inner() (gate (a): converged by s about 9).
   - C[g] is a log det, slowly growing and suppressed by the weight at large s.
 - **Production finding (flag):** production g also carries the npt-40 error. At B0W4: g relative error 1.9e-5 / 6.6e-3 / 1.8e-2 at s = 2 / 3.95 / 5.97, weighted |dg| pi/cosh^2 = 5.9e-8 / 6.4e-10 / 4e-15. That is below the production per-node impact tolerance (1e-7), but NOT included in the stated numerical sigma of the production R values. A production npt sweep on stored nodes is owed (not run).
+
+## A4e. Amendment 4e (2026-11-29 ~17:05 IST; Bridge GO with condition; before the inner() fix runs)
+- **Record (verbatim): G1 run 2 at B0W4 = FAIL** (14.548174808 vs 14.548237455, e 4.3e-6 vs tol 1e-8). Cause: inner()'s fixed npt = 40 straight-segment alpha rule at large s. Fable's sum rule: PARTIALLY VERIFIED (B0W2 8.7e-10; W4 limited by inner's quadrature).
+- **The inner() fix (a new function; production sigma3d.inner is NOT edited, for reproducibility):** inner_path, a copy of Strip3D.inner with ONLY the main alpha-integral path changed.
+  - Path 0 -> 1/4 -> 1/4 + i s -> beta for the first piece, and beta -> 3/4 + i s -> 3/4 -> 1 for the second. The verticals at Re a = 1/4 and 3/4 are 1/4 from every pole line: Re a = 0 and 1 for the first factor, Re a = 1/2 for the second factor's anchored poles at beta -+ i s_j.
+  - No pole lies between the old and new paths, so the integral is unchanged in exact arithmetic (argued from the pole locations; checked at s = 1 against the original, where both converge).
+  - Gauss sub-panels of length h on each leg, cpts per panel; the anchored pole tails are verbatim.
+- **Convergence table (before use), at the B0W4 nodes in [6, 9] and at s = 1, 4:** Tr M for (h, cpts) = (0.5, 10), (0.25, 10), (0.125, 10), (0.125, 16), until the change is <= 1e-9 rel. At s = 1 it must agree with the original inner to <= 1e-11.
+- **Which panels need the high setting:** the straight segment's error at B0W4 is <= 4e-13 at s = 1 and >= 1e-4 at s >= 4 (G1_npt_check.out). So inner_path is used at every node with s >= 1.5, and the original inner (npt 40) below. Reason: at s < 1.5 the nearest-pole distance s_j/(2s) >= 0.14 keeps the straight segment converged.
+- **G1 run 3 (B0W4; B0W2 repeated for control):** C[Tr M] with inner_path at s >= 1.5, on the A4d extended line, against the same tol 1e-8. Plant: Tr M x (1 + 1e-5), comparator |plant - unplanted|, pre-run ratio 1e3 (analytic; A4d). PASS = the gate for using the sum rule. FAIL = STOP (the sum rule itself in question).
+- **If PASS, G4 uses R2 = Term B + 1/2 C[g],** and also computes 1/2 C[g - Tr M] with inner_path at the n = 12 torus and at B0W4, as a two-implementation check. They must agree to the stated quadrature error (the convergence table's last change, times 10), or STOP.
+- **Order:** this commit -> the inner_path code -> the convergence table -> G1 run 3 -> G2 -> G3 -> G4 (2 workers while the reserve holds).
+- **Production caveat** recorded in report.md (production record). Public texts carry no g-based sigma, so no notice line. The production npt sweep runs after G4, before any new public number.
