@@ -787,3 +787,5 @@ Everything is committed and pushed. Nothing is running. Where things stand:
 - [ ] Bridge 2026-11-29 ~12:40: (d) accepted. After purity + line 2 land, send (no runs): (a) cost of T(4) counterterm-only GEOM at k=1 + can/cannot; (b) first-pass wall-free rebuild cost + first kill pilot; (c) my view: rebuild / park / one more cheap test. Package goes to Sumit.
 - [x] Write-up notes/WRITEUP_EXP100_walled_box.md + STATUS pointer (0b2898e). (a) T(4) GEOM: NOT run (Bridge).
 - [ ] WAITING: outside view (Neon) on P2 value + checklist 1-3; then the Bridge takes park-vs-P2 to Sumit. Nothing starts on P1/P2; registering them is allowed (offered).
+- [x] EXP-101 P2-lite (600ffd6): registered PARK (delta 0.505) but diagnosed compact-y artefact (p=0 share 54-93% at Ny 64; delta falls with Ny 0.453/0.377/0.322); physics claim UNVERIFIED.
+- [ ] Proposed to the Bridge (not run): P2-lite with y INFINITE by quadrature (~1 h code, minutes run); P1 shares the machinery. Awaiting go.
