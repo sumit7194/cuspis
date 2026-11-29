@@ -520,3 +520,22 @@
   - **Pattern:** E is concentrated on the (l, u) entries of the two MIDDLE cut links, x = 9 and 10 (sector 0: 16.2e-6; cross entries 0.4e-6). It is about 0 on the edge links x = 8 and 11. Off the cut-site block it is <= 1.7e-6, which is the size of Qdot's own cpts 12 -> 24 matrix drift (1.9e-6).
   - Grade: the matrix-level disagreement is VERIFIED at the stated quadrature (cpts 12 on both sides). Its cause is NOT decided.
   - Untested on the C[dB] side: G1 / (d) used cpts 12 only, and C[dB] has never been doubled. The Tr M integrand spans 1 ... 1e18 on the line, and Qdot alone drifts 1.5e-6 (trace) / 1.9e-6 (matrix) under doubling.
+
+## A4h(e) (registered 2026-11-29 ~22:00, Bridge GO; before any (e) code runs): C[dB] cpts doubling, twice
+- **Kept verbatim (Bridge):** (d) run 1 (the one-sided matrix C-line, 0.9 mismatch) and the 3.2e-10 normalisation-control FAIL stand as recorded above.
+- **Method:** C[dB] matrices (one-sided accumulators, symmetrised 1/2 (CdB + CdB^T) at read) on SEG_EXT at cpts 24 (240 nodes) AND cpts 48 (480 nodes), with the same inner settings as G1 run 4 / (d) and the run-4 pole set. The nodes are split by interleaving over 3 processes (after a 10-min load check: the 1-min load must stay < 8). Partial sums are added at read. Qdot on SEG_EXT at cpts 12, 24 and 48.
+  - Nothing is read until BOTH doublings are in.
+- **Reported:**
+  - E_sym(c) = C[dB](c) + 2 Qdot(c) for c = 12, 24, 48, per sector. The headline is the middle-link (l, u) entry of sector 0 (16.2e-6 of max|2Qdot| at c = 12) and the max over sectors of the middle-link entries;
+  - the observed rate |E(24) - E(48)| / |E(12) - E(24)|;
+  - C[Tr M](c) against the target -2 Tr(Ainv Qdot(c)), and against Qdot(48);
+  - both sides' doubling drifts: Qdot 12 / 24 / 48 and C[dB] 12 / 24 / 48, matrix and trace.
+- **Outcomes (fixed now; ratio rho = middle-link |E_sym(24)| / |E_sym(12)|, max over sectors):**
+  - **(Q) quadrature:** rho <= 0.1, and the gap at c = 24 or 48 closes to the level of the two sides' measured doubling drift (about 1e-7 rel).
+  - **(P) partial:** 0.1 < rho <= 0.5.
+  - **(R) real:** rho > 0.5. Within (R) I also say whether E stays within 10% (rho in [0.9, 1.1]); a change between 10% and 2x is read as (R) for the STOP rule.
+  - The c = 48 point must confirm the class: under (Q) or (P), E(48) keeps falling at the observed rate (within 2x of the rate predicted from 12 -> 24). Otherwise the class is reported as UNSETTLED.
+- **If (R): STOP,** and the derivation question goes to the Bridge: the continuation of the middle-link (l, u) entries, with the entries named.
+- **Plant (as in (d)):** sector of the largest |Tr(Ainv C[dB])| x (1 + 1e-6) at c = 24. It must show in that sector only, at the predicted size.
+- **Cost (measured base: (d) 1,107 s for 120 nodes single):** about 720 nodes x 9.2 s / 3, about 37 min. Disk: about 40 MB of partial sums.
+- **Process count, fixed before launch:** if the 10-min load check fails (any 1-min load >= 8), run 2 workers instead of 3. Two was the G4 allowance even under the reserve; the cost becomes about 55 min. The first two samples read 9.95 and 10.08.
