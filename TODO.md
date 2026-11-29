@@ -812,3 +812,5 @@ Everything is committed and pushed. Nothing is running. Where things stand:
 - [ ] OWED (flagged): production npt sweep on stored g nodes (npt-40 error weighted <= 5.9e-8/node at B0W4; not in the stated sigma).
 - [x] EXP-102 A4e: inner_path converges (<= 1e-9); G1 run 3 at B0W4 FAIL e 5.5e-6 (63efdba): the sum rule is in question at W4 (W2 8.7e-10). STOP; G4 suspended.
 - [ ] WAITING: Bridge on testing inner()'s "anchored second-factor tails (equal) 2x2" shortcut at W4 (a production-relevant suspect), or G4 via 1/2 C[g - Tr M] with inner_path.
+- [x] EXP-102 G1 run 4 (87ced6d): FAIL, identical to run 3 (9e-10); all numerical confounds out; the sum rule fails at W4 by 5.5e-6 (W2 8.7e-10). Bridge hypothesis (ii) boundary poles of Tr M_beta at i(s_j +- s_k): prediction +8.0e-5 at W4, < 1e-9 at W2.
+- [ ] WAITING: Bridge's word on the boundary-pole residue test (and the outside read of Fable's derivation). G4 suspended. If (ii) closes it: a production C[g] boundary-pole check at W >= 4 goes to the Bridge first.
