@@ -803,3 +803,5 @@ Everything is committed and pushed. Nothing is running. Where things stand:
 - [ ] WAITING: Bridge GO. Then probe -> K_n check -> Gates 0-4 in order.
 - [x] EXP-102 probe (measured) + A3 (G4 ruling) committed (d192c88). KN FAILED as registered -> STOP before G0. Diagnosis: n >= 2 fine (<= 2.2e-11); n = 1 pole-tail numerics (residues ~e^{2 pi s}, a missed pole in W4 sector 6). Production g/t0/d insensitive.
 - [ ] WAITING: Bridge ruling (a) accept KN on n >= 2 and continue G0-G3 then G4, or (b) fix the pole-tail numerics first. Nothing running.
+- [x] EXP-102 A4/A4b: A4.2' PASS; Carlson growth PASS (types <= 0.08); A4.3 (i)(ii) hold; the 12% split closes (T0' gap 0.2445 -> 1.4e-7; post-hoc criterion flagged). One weak plant at B0W4 (fixed placement) -> STOP (c90ea15).
+- [ ] WAITING: the Bridge to accept the control-only plant fix, then G0-G3 -> G4 (A3: 2 procs, 25% check-in).
