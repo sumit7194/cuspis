@@ -1420,3 +1420,31 @@
 - **Consequence:** the W4 production operator carries an input floor of about 1e-10 (s 3) to 1e-8 (s 6) relative on X. The G4-K.3 error bar has NO term for it.
   - Proposal (for the Bridge): E_input per row, measured by re-running a few nodes with M perturbed by random relative 2u, and added to the 2e-6 |R2| criterion.
   - Rough size: 1e-8 x a weighted |F| of order 1 at W4 s 3-6, i.e. about 1e-8, against 2e-6 |R2|. Comfortable if R2 is O(1) (estimate, unverified).
+
+### Record: Bridge rulings on SR / k1p (2026-11-30 08:03 IST)
+- **(a) k1p ACCEPTED** on the decisive test. The W4 FAIL stays verbatim, labelled "input floor: float64 M rounding x cond(C^-1 + M) about 2.5e6".
+  - Scope: k1p verifies the arithmetic DOWNSTREAM of M, not M's own rounding; that part is E_input's (G4-K.7).
+- (b) E_input is registered below. (c) SR is re-registered and re-run CLEANLY (G4-K.4b); the post-result closures (5e-11 / 2.25e-10) are a diagnosis, and the clean run is the gate. (d) The L64 row follows after the clean SR passes, on the Bridge's word.
+- **Mechanism:** reg_lint now requires a "Control coverage" table in every PRODUCTION registration. Any blank / "-" cell needs a "gap:" line. Self-test 9/9.
+- **Descriptive (G4K_rootscan_smallW4.out, G4K_sector0_W4_roots.out):** every small W4 torus has a sector-0 on-line root, at s 0.55 / 0.82 / 1.00 / 1.11 / 1.19 for L 12-28, then 1.26 (L32) and 1.70 (L48).
+  - Between L48 and L56 the root pair passes through z = 0 / infinity and becomes POSITIVE real (z about 1e-4 to 3e-4 for L 56-128): an ordinary boundary pole at Re a = 0, handled by the production pole tails.
+  - So L 64 / 96 / 128 W4 are genuinely free of on-line poles.
+  - Small W4 tori are excluded for C-line objects, but NODE-level checks there are fine at s away from their pole. That makes the W4 gap fillable (k2w below).
+
+### G4-K.4b Clean SR + W4 node-level controls, registered before running (controls before the L64 row; Bridge rulings c, coverage)
+- **SRc (gate):** at L64, W2 and W4, cpts 24: e = |1/2 C[TrM] + C[TB_node]| / |C[TB_node]| <= 1e-8.
+  - TrM = Sum_k Tr(B1_k^-1 dB_k) unnormalised (SR0-verified against dense), on production's converged inner (TrM_conv: npt 40 below s 1.5, inner_path h 0.125 / 0.5 beyond). TB_node is A8's. Both C-lines use cline_adaptive (SEG_EXT, A4d tail rule).
+  - derived from: the A1.3 identity tolerance (numerics floor). The post-result closures are NOT used to tighten it.
+  - **SRc plant (must fire):** C[TB_node] x (1 + 1e-5) at W4. e must be >= 1e2 x tol and within x2 of the prediction.
+    - predicted impact/ratio: e = 1e-5 by construction (one side scaled), ratio 1e3 to tol.
+- **k2w / k3w / k6w (W4 node-level; fill the coverage gap):** dense n 16 and n 24, W4, built from the FFT kernel's G0 / A / M with production residues (the k1p decisive construction) on production's inner nodes, at s 0.25 / 2 / 3. These sit >= 0.57 from the sector-0 on-line roots (0.82 / 1.11).
+  - **k2w:** |F_Krylov(m 32, path, seeded v0) - F_dense(slogdet - Re Tr X)| <= 2 Sum_k E_k + 2 tail_32 (absolute).
+    - derived from: G4-K.3's per-Ritz-value E_k model (dense eigenvalues) plus the dense plain tail beyond m 32 (K1 k4).
+  - **k3w:** |F(m 64) - F(m 32)| <= E(64) + E(32), per (n, s).
+    - derived from: G4-K.3, two computations.
+  - **k6w:** dense |(X_k - X_{Ny-k}) v| <= 2 x the k1' bound (c u |y_abs| + 10 u |Xv|) for every k, v0, at s 2.
+    - derived from: G4-K.2b k6 (two independently assembled dense sums).
+  - **k2w plant (must fire):** every Tq x (1 + 1e-6) at the (n, s) of largest predicted |dF / F| with eps_lin <= 1e-2 (k5' rule). k2w must fire at >= 1e2 x its tol, within x2 of the prediction.
+    - derived from: the k5' rule (G4-K.2b pre-run amendment): the second-order term is about eps_lin / 2, so eps_lin <= 1e-2 keeps the prediction to about 0.5%.
+    - predicted impact/ratio: dF = 1e-6 Sum Re[lambda / (1 + lambda) - lambda] from the dense eigenvalues, printed before the gate in the same run.
+- **Cost:** SRc about 40 min (W4 path about 36 min), k2w about 15 min. 1 process, through the guard.

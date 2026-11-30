@@ -6,7 +6,10 @@ Run from the git commit-msg hook: reg_lint.py <commit-msg-file>. For every stage
 REGISTRATION sections that are NEW in this commit (heading absent at HEAD). A heading counts as a registration if it matches
 REG and is not a Record. In such a section:
   - every line carrying a numeric tolerance (TOL) needs 'derived from:' on that line or one of the next 3 lines;
-  - every line mentioning a plant needs 'predicted impact/ratio:' on that line or one of the next 3 lines.
+  - every line mentioning a plant needs 'predicted impact/ratio:' on that line or one of the next 3 lines;
+  - a PRODUCTION registration (heading also matches PROD) must contain a 'Control coverage' table (markdown rows starting with '|'): each
+    control x each production configuration. Any blank / '-' cell requires a 'gap:' line in the section (Bridge mechanism 2026-11-30,
+    after K1 was tested at W2 only).
 Otherwise the commit is refused and every hit is printed. Override, deliberately and with a reason: '[reglint-ok: <reason>]'
 in the commit message.  Self-test: reg_lint.py --selftest            [model: Opus 5.5]"""
 import re, subprocess, sys
@@ -17,6 +20,7 @@ RECORD = re.compile(r"^(record|bridge rulings?)\b", re.I)
 TOL = re.compile(r"((<=|≤|>=|≥|\bto\b|\btol(erance)?\b|\bwithin\b)\s*~?\s*\d+(\.\d+)?e-\d+)|(\d+(\.\d+)?e-\d+\s*(rel|abs|relative|absolute)\b)", re.I)
 PLANT = re.compile(r"\bplant(s|ed)?\b", re.I)
 DER = re.compile(r"derived from:", re.I)
+PROD = re.compile(r"\bproduction\b", re.I); COV = re.compile(r"control coverage", re.I); GAP = re.compile(r"\bgap:", re.I)
 PRED = re.compile(r"predicted impact/ratio:", re.I)
 OVERRIDE = re.compile(r"\[reglint-ok:\s*[^\]]{4,}\]", re.I)
 
@@ -45,6 +49,13 @@ def lint(new_text, old_text, origin):
             ctx = " ".join(lines[i: i + 4])
             if TOL.search(ln) and not DER.search(ctx): hits.append(f"{origin} [{h[:60]}]: tolerance without 'derived from:': {ln.strip()[:120]}")
             if PLANT.search(ln) and not PRED.search(ctx): hits.append(f"{origin} [{h[:60]}]: plant without 'predicted impact/ratio:': {ln.strip()[:120]}")
+        if PROD.search(h):
+            rows = [ln for ln in lines if ln.strip().startswith("|")]
+            if not any(COV.search(ln) for ln in lines) or len(rows) < 3: hits.append(f"{origin} [{h[:60]}]: production registration without a 'Control coverage' table")
+            else:
+                cells = [c.strip() for ln in rows if not re.match(r"^\|[\s:|-]+\|$", ln.strip()) for c in ln.strip().strip("|").split("|")]
+                if any(c in ("", "-", "—") for c in cells) and not any(GAP.search(ln) for ln in lines):
+                    hits.append(f"{origin} [{h[:60]}]: coverage table has blank cells but no 'gap:' line")
     return hits
 
 
@@ -76,6 +87,13 @@ def selftest():
     cases = [("missing both lines -> 2 hits", len(lint(bad, old, "t")) == 2), ("with both lines -> 0 hits", len(lint(good, old, "t")) == 0),
              ("Record sections are not linted", len(lint(rec, old, "t")) == 0), ("edits to OLD sections are not linted", len(lint(edit_old, old, "t")) == 0),
              ("new file, no HEAD: linted", len(lint(bad, None, "t")) == 3)]
+    prod_no = old + "\n## C. Production row (registered before running)\n- runs things\n"
+    tbl = "- Control coverage:\n\n| control | L64 W2 | L64 W4 |\n|---|---|---|\n| k1 | PASS | {c} |\n"
+    prod_blank = old + "\n## C. Production row (registered before running)\n" + tbl.format(c="-")
+    prod_gap = prod_blank + "- gap: k1 at W4 untested (reason: dense W4 tori have on-line poles)\n"
+    prod_ok = old + "\n## C. Production row (registered before running)\n" + tbl.format(c="k1p")
+    cases += [("production without coverage table -> hit", len(lint(prod_no, old, "t")) == 1), ("coverage blank cell, no gap: -> hit", len(lint(prod_blank, old, "t")) == 1),
+              ("coverage blank cell with gap: -> 0", len(lint(prod_gap, old, "t")) == 0), ("full coverage table -> 0", len(lint(prod_ok, old, "t")) == 0)]
     ok = all(c for _, c in cases)
     for n, c in cases: print(f"  {'PASS' if c else 'FAIL'}  {n}")
     print("selftest", "PASS" if ok else "FAIL"); sys.exit(0 if ok else 1)
