@@ -1635,3 +1635,8 @@
 - Projection 4.07 min per node, about 11.4 h; at W2's measured 0.65x, about 7.5 h.
 - 25% check-in at about 1.9 h (node times, RSS, ARPACK, self-checks).
 - PAUSE (never kill) on a control FAIL, a non-finite F, an ARPACK failure, or > 1.5x node times. Stop date = launch + 11 h.
+- **LAUNCHED 2026-11-30 11:20:53 IST:** the L64 W4 row, pid 52866, guard OK at 98ae22c. Alongside it, chain2 (pid 52992): EINPUT2 64 2 (11:20:57, guard OK), then READ 64 2, then the L128 probe D. 2 processes; load 2.9, free 5.5 GiB. The pause-only stop date is 2026-11-30 22:20.
+- **Office-hours rule (Bridge, 11:25):** a new Mac launch only if the 1-min load + its cores <= 7.5; otherwise queue it. No stacking exceptions, no multi-core launches.
+  - tools/load_wait.sh CORES -- cmd: a waiting launcher (300 s re-check, no kill, no timeout). Tested: it waits when over the limit and launches when under.
+  - chain2's unlaunched tail (READ 64 2, then the L128 probe D) launched WITHOUT a load check, so I stopped only its launcher shell (pid 52992, verified; no compute in it). The running EINPUT2 (53004) and the W4 row (52866) were not touched; both continue.
+  - chain3 replaces the tail: wait for 53004, then load_wait -> guard -> READ 64 2, then load_wait -> guard -> the L128 probe D; wait for 52866, then load_wait -> guard -> EINPUT2 64 4, then READ 64 4.
