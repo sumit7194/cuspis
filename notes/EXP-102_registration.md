@@ -1292,3 +1292,78 @@
 - **Production self-check (k3-type):** m 32 -> 64 on sectors 0 / 1 / Ny/4 at s 3 / 6 / 9 (and the last panel's node), at L 64 and L 128, both W. |F64 - F32| <= E_k(64) + E_k(32).
   - derived from: two computations, each under the E_k model above.
 - **Seeded ARPACK start vector** (v0 = vrand of the node), as ruled post-CTRL2.
+
+## G4-K packet for Sumit (via the Bridge), 2026-11-30 06:53 IST. Prep only; nothing launched
+- **Where G4 stands:**
+  - The windowed G4 was not launchable (W1 / W2: window error and window-defect negative dets).
+  - The full-torus Krylov route replaces it:
+    - K0: about 12 eigenvalues per sector, flat in n;
+    - K1: ACCEPTED (k1'' vs the original formula at 300 bits);
+    - k6 symmetry: halves the cost;
+    - HP sign test: no real det crossings (ARTIFACT);
+    - root scans: L 64 / 96 / 128 clean, L 48 W4 excluded;
+    - s_max: the A4d line and tail rule (W4's weight is O(1) to s about 9).
+- **Re-cost (measured node times at 66 matvecs, x 1.7 for large-s matvec counts, x 33/64 for the k <-> Ny - k halving; single-process hours, both W):**
+
+  | Line, cpts | L64 | L96 | L128 | (i) 64 + 128, 3 procs | (iii) + 96, 3 procs |
+  |---|---|---|---|---|---|
+  | A4d (240 / 240), cpts 24 | 21 h | 125 h | 440 h | 6.4 d | 8.1 d |
+  | Truncated (W2 to 9, W4 to 16), cpts 24 | 14 h | 82 h | 290 h | 4.2 d | 5.4 d |
+  | A4d, cpts 12 | | | | 3.2 d | 4.1 d |
+  | Truncated, cpts 12 | | | | 2.1 d | 2.7 d |
+
+  - L 96 node times are interpolated (exponents 4.2 / 4.4 from L 64 -> 128); L128 W4 is about 75% of every option.
+  - The 24 -> 48 doubling on the L 64 row adds about 1-2 d of single-process time (about 0.4-0.6 d on 3 processes).
+  - 3 processes need load < 8. With 2 processes, multiply by 1.5.
+  - RAM <= 0.7 GiB per process. Mac only, no cloud need; the Air stays reserved.
+- **Decisions for Sumit:**
+  - **(1) Gate meaning (no window, so no R-ladder):**
+    - (i) n 64 -> 128 with the 0.05 / 0.25 bands, no "shrinking" clause;
+    - (ii) dyadic 64 / 128 / 256: L256 is about 20x L128, out of reach;
+    - (iii) n 64 / 96 / 128 with an A3-style ratio rule, now root-clean.
+    - **Recommend (iii):** three points give the shrinking test, for about +1.2 d.
+  - **(2) The line:** A4d unchanged vs truncated (W2 to 9, W4 to 16, with the A4d remainder bound per row). The probe's weighted node size at s 12 W4 is 3.5e-13. Recommend truncated (-35%).
+  - **(3) cpts:** 24 with the 48 doubling on L 64 (Bridge rule) vs 12 with a 24 doubling. Recommend 24.
+  - **Recommended configuration:** (iii) + truncated + cpts 24 = about 5.4 d on 3 processes, plus about 0.4 d of doubling, i.e. about 8.7 d on 2 processes. That is over 3 days, so it is Sumit's call.
+  - **A common first step under any choice:** the L 64 row (both W, truncated, cpts 24, about 14 h). It is in every option and gives a 25% check-in on real node times. Over 12 h, so the Bridge's word.
+- **Value-gate items:**
+  - **Why it matters:** G4 is the last gate. With G1-G3 in, PROCEED makes dk(2, 4) at k = 1 the first IR-convergent full O(N^0) number in this formulation (A1.5 PASS). PARK means the derivation or the far-field claim is wrong.
+  - **Outside view:** this programme's long estimates have slipped 2-5x. Today's node times are measured but at s <= 3 and 3 sectors per node; the large-s matvec factor (1.7) comes from 3 sectors at L 64.
+  - **Premortem, most likely first:**
+    - (1) L128 W4 node time > 1.5x the projection (matvec counts up to 305 at large s);
+    - (2) the R2 n-sequence is non-monotone (INCONCLUSIVE);
+    - (3) the float-floor model's ||X|| proxy is off at L128 (weight-suppressed; the self-check catches it);
+    - (4) **R2 = 1/2 C[g - Tr M] uses Fable's sum rule C[Tr M] = -2 Term B.** It is verified matrix-level only on the Dirichlet box B0W4 (7.5e-11). G2 W4 at L64 is a narrow PASS of a DIFFERENT identity (A_trace + Term B vs t0 + T_sad - Y_A), not robust to the t0 residue radius.
+      - **No K control can catch a sum-rule failure.** Every K control checks g - Tr M against itself (FFT vs dense vs HP) and never compares it with Term B.
+      - **What WOULD catch it, cheaply:** compute BOTH sides on the production torus. C[Tr M] is exact through A8's first-order tau tensors (no Krylov); Term B is A8's TB_node on the same line. The residual |1/2 C[Tr M] / Ny + Term B| directly tests the step at L 64 W2 / W4. Equivalently, it is the difference between R2 = Term B + 1/2 C[g] and R2 = 1/2 C[g - Tr M].
+      - The dense n 12 / 16 W4 check suggested is NOT available: both tori have genuine on-line poles (A6: T12W4 sector 0 at 0.5527; n 16 W4, A6.3).
+      - **Registered as control SR (G4-K.4)** and run BEFORE the L64 row: about 1 h, 1 process. Both R2 forms are recorded in production.
+    - (5) RAM: safe.
+  - **Pause (never kill)** at:
+    - any control FAIL (production self-check, the E_float criterion);
+    - a non-finite F;
+    - ARPACK non-convergence;
+    - node times > 1.5x the projection at the 25% check-in.
+    - Stop date: launch + 1.5 x the projected wall.
+  - **25% check-in:** node times against the projection, per-panel R2 parts, the self-check and E_float, after 25% of the first row's nodes.
+- **Open, carried:**
+  - n = 32 K0 is waiting for memory (pid 25624).
+  - The ||X|| proxy calibration at L 64 / 128.
+  - The residues are data (their correctness rests on the t0 contour checks).
+  - The dk amplification caveat on the 2e-6 budget.
+
+### G4-K.4 Control SR: Fable's sum rule on the production torus, registered before running (2026-11-30 06:56 IST; Bridge request on premortem item 4)
+- **Object:**
+  - TrM(beta) = Sum_k Tr(B1_k^-1 dB_k), exact on the periodic L x L torus through A8's LR tau tensors (exp102_g2w.LR). No Krylov, no window.
+  - Main term: (1/Ny) Sum_nodes 2ww Sum_{cp,cq} tau(cp, cq, K1 = K_cp(a1), K2 = K_cq(a2), const = False). The G0 o G0 constant cancels B1 analytically.
+  - Pole tails: (1/Ny) Sum_cp Sum_j 4 f_j Sum_cq [tau(R1 = Rp_j, K2 = K_cq(beta - i s_j)) - tau(R1 = Rm_j, K2 = K_cq(beta + i s_j))].
+  - Same nodes, weights and production residues as sigma3d inner.
+- **SR0 (known answer):** LR TrM == dense Sum_k Re Tr X_k at n 12 W2, s 1 and 3, <= 1e-12 rel.
+  - derived from: the k1' s >= 1 registered tolerance (the trace is linear in dB; FFT vs dense at s >= 1 <= 5.6e-13).
+- **SR (gate):** at L 64, W2 and W4, e_SR = |1/2 C[TrM / Ny] + C[TB_node]| / |C[TB_node]| <= 1e-8 at cpts 24 AND 48. Both C-lines use exp102_core.cline_adaptive (SEG_EXT, A4d tail rule), as A8 did for Term B.
+  - derived from: the A1.3 identity tolerance (a numerics floor). G1's matrix-level sum rule met 7.5e-11 at B0W4 after the cpts doubling; A8's Term B cpts 24 -> 48 drift is 2.5e-10 rel at L64 W4.
+  - If SR FAILS at W4: STOP, the L64 row does not launch, report. R2 would then rest on Term B + 1/2 C[g] only, and the sum-rule question reopens at the periodic torus.
+- **SR plant (must fire):** C[TB_node] x (1 + 1e-5) at W4 cpts 24. e_SR must be >= 1e2 x tol and within x2 of the prediction.
+  - predicted impact/ratio: e_planted is about 1e-5 when the unplanted e_SR << 1e-5, so a ratio of 1e3 to tol. Exact by construction: the plant scales one side.
+  - Pre-run fix: at 1e-6 the prediction would have equalled the firing threshold.
+- **Cost:** TrM_node about 2-5 s per s at L64 (80 nodes x 33^2 class-pair contractions). cline_adaptive at cpts 24 + 48 is about 720 nodes, so about 1 h on 1 process (measured on the n 12 control first).
