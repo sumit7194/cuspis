@@ -1,0 +1,6 @@
+   panel [0.0, 0.5]: node s 0.4120 (max w|F| kappa 1.4e+01); rho 1.70e-15 (draws ['1.3e-15', '1.7e-15', '1.5e-15']); 1/2 Sum w|F| 4.03e+00; contribution 6.83e-15
+   panel [0.5, 1.5]: node s 1.2727 (max w|F| kappa 6.9e+02); rho 2.16e-14 (draws ['9.5e-15', '4.3e-15', '2.2e-14']); 1/2 Sum w|F| 4.96e+00; contribution 1.07e-13
+   panel [1.5, 3.0]: node s 1.6949 (max w|F| kappa 8.9e+02); rho 1.06e-13 (draws ['4.7e-14', '1.1e-13', '1.8e-14']); 1/2 Sum w|F| 8.81e-01; contribution 9.32e-14
+   panel [3.0, 6.0]: node s 3.0926 (max w|F| kappa 2.2e+00); rho 1.08e-10 (draws ['3.9e-12', '1.1e-10', '1.7e-11']); 1/2 Sum w|F| 1.06e-03; contribution 1.14e-13
+   panel [6.0, 9.0]: node s 6.0926 (max w|F| kappa 1.5e-08); rho 1.44e-04 (draws ['1.4e-04', '1.1e-04', '1.6e-05']); 1/2 Sum w|F| 7.06e-12; contribution 1.02e-15
+EINPUT2 L64 W2: E_input = 3.219e-13

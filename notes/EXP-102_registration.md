@@ -1640,3 +1640,15 @@
   - tools/load_wait.sh CORES -- cmd: a waiting launcher (300 s re-check, no kill, no timeout). Tested: it waits when over the limit and launches when under.
   - chain2's unlaunched tail (READ 64 2, then the L128 probe D) launched WITHOUT a load check, so I stopped only its launcher shell (pid 52992, verified; no compute in it). The running EINPUT2 (53004) and the W4 row (52866) were not touched; both continue.
   - chain3 replaces the tail: wait for 53004, then load_wait -> guard -> READ 64 2, then load_wait -> guard -> the L128 probe D; wait for 52866, then load_wait -> guard -> EINPUT2 64 4, then READ 64 4.
+
+### Record: W2 E_input (G4-K.7b) and READ; the L128 probe D argument bug (2026-11-30 13:17 IST)
+- **EINPUT2 64 2:** per-panel rho is 1.7e-15 / 2.2e-14 / 1.1e-13 / 1.1e-10 / 1.4e-4, at nodes s 0.41 / 1.27 / 1.69 / 3.09 / 6.09 (each the max w|F| kappa of its panel).
+  - E_input = 3.2e-13 abs (3.3e-14 rel). My stated prediction (1e-12 to 1e-10 rel) was about 30x too HIGH.
+- **READ 64 2 (shared helper):**
+  - R2 = -9.863328006414, the forms agree to 5.8e-10, cancellation factor 1.00;
+  - E_float 1.75e-10, E_input 3.2e-13, last panel 7.1e-12;
+  - **criterion E_float + E_input + remainder <= 2e-6 |R2|: 1.85e-11 -> PASS.**
+- **The L128 probe D did NOT run at L128 (my bug).** probeD rewrote sys.argv as [argv0, "NONE"] + args and then parsed sys.argv[1] ("NONE"), so it fell back to L64.
+  - Its output (renamed G4K_probeD_L128_ACTUALLY_L64_argbug.out) is an accidental REPEAT of the L64 probe: identical to the printed digits, DECISION (A) m* 32 again.
+  - Fixed: the parse now reads the original arguments (checked: '128' -> 128). The L128 probe D is relaunched through load_wait and the guard.
+- **L64 W4 row 25% check-in (13:15):** 42 of 168 nodes in 112.5 min, at 0.59-0.82x projection. RSS 0.25 GiB; no PAUSE or ARPACK failure. The first self-check is at s 3. Projected end about 19:30, within the 22:20 stop date.
