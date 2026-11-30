@@ -1681,3 +1681,34 @@
   - from references.md (2026-09-04): BWK16.
   - Corrections the agents found to my working recollection: Tarnopolsky's journal ref is PRD 96, 025017 (not 95, 085011), and the title begins "On".
 - **Neon's 60-pass prediction READ at 2026-11-30 21:49 IST** (Bridge request to grade; TheBridge/fleet/reads/neon_cuspis_deltakappa_60pass_2026-11-30.md). No G4 reading had been computed yet. All remaining G4 readings follow REGISTERED rules (gate meaning still Sumit's), so the read cannot steer a choice. Table rows are graded only once the final (2,4) k = 1 value exists.
+
+### Record: grades of Neon's 60-pass prediction, derivations only (2026-11-30 21:53 IST; to the Bridge, NOT to Neon). Table rows deferred
+- **Table rows (sign / magnitude / bounds):** NOT graded yet. The final (2, 4) k = 1 value waits on:
+  - (i) the L64 W4 row (running) and the assembly dk = -(S(2) - S(4)) / (1/4) with S = A + R2 at L64 (A from the G3 machinery at cpts 24);
+  - (ii) Sumit's gate-meaning choice and the L96 / L128 rows (the n-ladder that gives the IR limit and its error bar);
+  - (iii) the 24 -> 48 doubling. Graded per the problem doc's section 3 when (i)-(iii) land.
+  - The continuum rows are "continuum only, not testable at k = 1" unless an allowance is given; Neon gave the k = 1 rows separately.
+- **(1) "The saddle-shift cancels identically by n = 1 criticality; delta kappa comes purely from B_n[0]": SCHEME-DEPENDENT. WRONG for the lattice formulation; right only where Sigma~(0) = 0 (e.g. dim-reg).**
+  - Criticality (phi massless at O(1/N)) makes the lambda tadpole cancel the phi self-energy at zero momentum, NOT vanish. So the bracket [1/2 Tr(B1^-1 dB1/dlambda) - 1/2 dg_c^-1] equals a Sigma~(0)-type constant.
+  - On our lattice: Gate 0(b) verified (1/2 T_sad - Y)/Sum d == -2 Lambda bitwise, with Lambda = Sigma~1(0)/4 = 1.673 at L64 (A8). The saddle-shift piece 1/2 T_sad - Y_A is about +306 at L64 W2. It cancels against the matching part of the beta = 0 sector t0 (about -304), leaving O(1) (the G2 identity, verified).
+  - The physical sum is scheme-independent; the split is not. Already contained in our framework (A1.2 Term A with Sigma - Sigma(0); Gate 0(b)).
+  - SR / SRc (1/2 C[Tr M] + Term B = 0) is a different identity (the det's linear term vs Qdot). It neither supports nor refutes (1).
+- **(2) Endpoints R_D(2+) = -1 and R_D(4 - eps) = -c2 eps^2; R_CT(4 - eps) = -(5/12) eps^2: UNTESTABLE here** (d = 3 only).
+  - R_CT(4 - eps) = -(5/12) eps^2 is consistent with the large-N limit of the standard 4 - eps C_T result, but NOT verified at source by me today.
+  - R_D(2+) = -1 (N - 1 Goldstones) is plausible, not checked.
+  - The "O(eps) trace vanishes after mass renormalization" step is unverified.
+  - Neon's arithmetic checks out: R_CT = -40/(9 pi^2) = -0.4503 (Petkou eq. 6.7), and R_F = -zeta(3)/(8 pi^2) / F_s = -0.2386 (Tarnopolsky).
+- **(3) kappa / C_T = 4.18 (scalar), 3.80 (Dirac), 3.71 (AdS4): RIGHT, already known.** Our EXP-001 table (report.md, from CH07 / CH09 / BM15) gives 4.179 / 3.8005 / 3.709 (Einstein = pi^2 Gamma(3/4)^4 / 6). Our band is 13% including cubic gravity (3.672); Neon says about 11%.
+  - The step "R_D = R_CT + delta(kappa / C_T) / (kappa / C_T)_free, about -0.48" is a HEURISTIC, not a derivation: kappa / C_T is not universal [report.md: FLP16].
+- **(4) The q_y-reduced B1~(r; q) = e^{-|q| r} / (32 pi r): RIGHT as mathematics,** in Neon's normalisation B1 = G^2 / 2 (ours is 2 G^2).
+  - "No 1/(2 ln(1/t)) cusp": a HEURISTIC, UNTESTABLE. lambda is a non-local generalised free field, and no c-function for it is established. delta kappa is also not just a Gaussian-field entropy of B (see 1).
+- **(5) The lattice artifact:** checked on our own lattice (grade_neon_C0_L64.out; the same cubic Laplacian; our B1 = 4 x Neon's).
+  - **Watson G(0) about 0.252731: RIGHT** (our L64 torus 0.249203, the finite-L zero-mode-excluded offset).
+  - **BZ average = B1(0) = G(0)^2 / 2: RIGHT** (exact on our lattice).
+  - **Corner = G(0)/12: RIGHT, exact on our lattice. New to me.**
+  - **C0 about +0.008 "across the entire BZ": PARTLY.** Positive and of that size in the UV half (our +0.015 to +0.053 at |p| >= 1.4, i.e. about +0.004 to +0.013 in Neon's normalisation), but NOT constant: anisotropic, about 2x spread between axis and diagonal. At small p our finite torus is IR / zero-mode dominated (negative).
+  - "Suppresses |delta kappa| by 15-25% at k = 1": UNTESTABLE without the k-ladder.
+- **New to me and worth a check:**
+  - the exact corner identity (verified);
+  - the framing of the lattice bubble as continuum + a positive contact term (an omega = 1 irrelevant-operator correction). That is a candidate to TEST on the k-ladder if k >= 1.5 runs happen, and as an Lambda-type UV-constant view of the scheme split in (1).
+  - Nothing in it changes a registered EXP-102 reading.
