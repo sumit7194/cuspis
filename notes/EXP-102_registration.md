@@ -1034,8 +1034,11 @@
   - Caveat: m counts the eigenvalues the closure needs. Arnoldi needs more steps than m to converge them; K1 measures that.
 - **Controls:**
   - (c2) PASS everywhere (max 1.0e-14). (c3) PASS in every sector (none n.a.).
-  - **(c1) FAILED as registered at s = 3 ONLY:** 22 sectors over n = 16 / 20 / 24 / 28 (3 / 8 / 12 / 18... see the .out lists), e1 up to 5.1e-10 against 1e-10. Every fire has min|1 + lambda| about 4-6e-7. Over s, min|1 + lambda| falls about e^{-2 pi s}: 5e-2 at s 1, 2e-4 at s 2, 4e-7 at s 3. A near-null direction of 1 + X that does not cross (det sign stays +, neg 0 everywhere).
-  - **Why c1 fired (exp102_g4_K0_c1diag.py; exact log|det| of the same float64 matrix, python-flint acb_mat at 300 bits; n 16, s 3, k 0 / 1 / 3):**
+  - **(c1): FAILED as registered (41 sectors, all s = 3, e1 <= 5.1e-10).** By n = 16 / 20 / 24 / 28: 3 / 7 / 13 / 18 sectors. My first write-up said 22; the count is corrected.
+    - Every fire has min|1 + lambda| about 4-6e-7.
+    - Over s, min|1 + lambda| falls about e^{-2 pi s}: 5e-2 at s 1, 2e-4 at s 2, 4e-7 at s 3.
+    - It is a near-null direction of 1 + X that does not cross: det stays +, neg 0 everywhere.
+  - **POST-RESULT diagnosis, why c1 fired (exp102_g4_K0_c1diag.py, written and run after the result; exact log|det| of the same float64 matrix, python-flint acb_mat at 300 bits; n 16, s 3, k 0 / 1 / 3):**
     - slogdet matches exact to <= 9e-12 abs; the EIG SUM is off by 7.8e-10 / 3.6e-9 / 2.5e-9 abs.
     - So the check fired on eig's accuracy for this non-normal X near lambda = -1, not on the closure or the matrix. Verified at 3 sectors.
     - The u ||X|| / min|1 + lambda| estimate (2-4e-6) is a loose upper bound, not a prediction.
@@ -1051,3 +1054,24 @@
   - Waiting launcher scripts/run_g4_K0_n32_wait.sh (300 s re-check; launches only after TWO consecutive passing checks, so a sister's memory-wait launcher that fired first shows up in the second reading; no kill, no timeout).
   - The n = 32 2-sigma bands for m(1e-10) from the 16-28 fit: [7, 15] / [8, 15] / [11, 13] / [10, 12] at s 0.25 / 1 / 2 / 3. Outside -> report before K1.
   - Note: at eps 1e-6 / 1e-8 the bands have zero width (integer m, zero residual). The registered contradiction rule is on m(1e-10) only.
+
+### G4-K.2a K1 amendment, before any K1 code (2026-11-30 05:35 IST; Bridge K1 GO received ~05:35). Written after K0 and the design diagnostic G4_K1_tail.out
+- **Bridge (verbatim intent):** record c1 as "FAILED as registered" with the diagnosis labelled post-result (done above). k2's reference is SLOGDET. **Premortem item added:** Arnoldi runs on the same non-normal X; near lambda = -1 at s >= 3 (min|1 + lambda| ~ 5e-7) Ritz values can carry the same kind of error, amplified by log. k2's grid includes s = 3 at n = 16 and 24.
+- **CORRECTION to the skeleton (mine):** "Tr X^2 exact in the low-rank / FFT form (as A8's Ttil)" was WRONG. Ttil is FIRST order in B1^-1, i.e. Tr(B1^-1 (X o Y)). Tr X^2 = Tr(B1^-1 dB B1^-1 dB) is second order, and its D C D x D C D cross terms cost about N^2 per term over Ny^2 (2W)^4 terms. No cheap exact form is known to me.
+- **Design diagnostic (descriptive; G4_K1_tail.out; dense n = 16 / 24 W2, s 0.25 / 1 / 3; max over sectors, relative to |F|):**
+  - The PLAIN truncation tail (no closure) at m = 8 / 16 / 32 / 48 is:
+    - s 0.25: 1.8e-6 / 1.6e-9 / 2.6e-15 / 6.9e-16 (n 16);
+    - s 1: 7.9e-7 / 7.3e-10 / 1.7e-16 (n 16);
+    - s 3: 7.6e-8 / 8.1e-11 / 8.1e-12 / 3.1e-12 (n 16), and 6.7e-8 / 2.5e-11 / 2.3e-12 / 9.0e-13 (n 24).
+  - At s = 3 there is a slow tail (|lambda_m| about 1e-4 at m 48). The closure would remove it, but it is <= 8e-12 relative at m = 32. Its C-weight is 8e-8.
+- **Amendment:**
+  - g - Tr M per sector = Sum over the m dominant Ritz values of [log|1 + lambda| - Re lambda], plain truncation, m = 32 (production choice to be confirmed by k3).
+  - No Tr X^2. k4 becomes "the plain tail at m = 32 on dense K1 sizes <= 1e-11 rel", read from the dense eigenvalues already computed in k2.
+- **K1 controls, fixed now:**
+  - (k1) FFT matvec X_k v == dense X_k v, max rel <= 1e-12 (3 random v, all sectors, s 0.25 / 3), at n = 12 and 16 W2.
+  - (k2) Krylov F == dense F (slogdet - Re Tr X, summed over sectors), <= 1e-10 rel, at n = 16 and 24 W2, s 0.25 / 1 / 2 / 3.
+    - **Expected size at s = 3, stated before running:** (i) truncation <= 8e-12 rel; (ii) the near -1 Ritz value. Dense eig's absolute error there was 1-4e-9 per sector; ARPACK residuals are likely 10-100x looser, so 1e-8 to 4e-7 absolute per sector against |F| about 4e4 / 6e4. That is <= 1e-11 rel in total.
+    - So k2 at 1e-10 rel would NOT catch an absolute error of up to about 4e-6 on that factor. A per-sector descriptive comparison of the near -1 sector (absolute difference) is printed alongside. Weight impact is <= 4e-6 x 8e-8 = 3e-13 on C[g].
+  - (k3) m 32 -> 64 changes F by <= 1e-11 rel (same grid).
+  - (k5) plant: Lambda_c (the linear coefficient) x (1 + 1e-6) in class 1 only. k2 must FAIL with residual >= 1e2 x tol (predicted: about 1e-6 x the class-1 linear share of F, i.e. >= 1e-8 rel).
+- **Then** PROBE: one node (s = 1) at L64 and L128, W2 and W4, giving the time per sector matvec, ARPACK steps and RSS. Root scans before any production geometry.
