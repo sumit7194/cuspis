@@ -1712,3 +1712,45 @@
   - the exact corner identity (verified);
   - the framing of the lattice bubble as continuum + a positive contact term (an omega = 1 irrelevant-operator correction). That is a candidate to TEST on the k-ladder if k >= 1.5 runs happen, and as an Lambda-type UV-constant view of the scheme split in (1).
   - Nothing in it changes a registered EXP-102 reading.
+- **Bridge (21:54): the L64 W4 row's pause-only stop date is EXTENDED from 22:20 to 23:00 IST.** If the row is not done by 23:00: SIGSTOP pid 52866 and report the node count (no self-extension). The lesson is accepted: L96 / L128 projections model the per-node time by s-panel from this row's measured times, in their derived-from line.
+- **Neon's 100-pass prediction READ at 2026-11-30 22:26 IST** (Bridge request; a different account, same doc). The G4 readings remain rule-fixed; table rows are deferred to the final (2,4) value, as for the 60-pass.
+
+### Record: grades of Neon's 100-pass prediction and the 60 vs 100 comparison (2026-11-30 22:27 IST; to the Bridge, NOT to Neon). Table rows deferred, as for the 60-pass
+- **Table rows:** deferred to the final (2, 4) k = 1 value (same dependencies as the 60-pass). The two runs will be graded side by side.
+- **(1) The replica-Fourier "proof" of the sign: WRONG as a proof; parts are right.**
+  - Right: the Z_n Parseval / convolution identity for B_n = G_n o G_n (the replica analogue of our y-sector conv_into).
+  - Gap 1: a POINTWISE kernel inequality (B~_n^(0) < B_1 entrywise) does not order the operators or their log dets.
+  - Gap 2: "Delta s^(0)(t) > 0 at both ends" does not fix the sign of the integral of Delta s over t.
+  - Gap 3: the c-function representation for the non-local lambda field is assumed, not established.
+  - The sign itself is graded in the table row when the value lands.
+- **(2) The saddle-shift cancellation "identically site by site" + xi-independence: REPEATS the 60-pass scheme-dependence error, now asserted more strongly.**
+  - On our lattice the bracket is a UNIFORM NONZERO constant: Gate 0(b), Lambda = Sigma~1(0)/4 = 1.673 at L64, uniform to 4.9e-15 at n 12.
+  - It vanishes only in a scheme with Sigma~(0) = 0. The criticality condition makes the lambda tadpole cancel the phi self-energy at zero momentum; it does not set it to zero.
+  - The new xi-independence corollary rests on that step: UNTESTABLE here (our lattice is minimal, xi = 0).
+  - The conformal-scalar non-minimal-coupling subtlety for Renyi / EE contact terms is a literature topic [LLPS15, in references.md, metadata only; not re-read today]. The claim is not established.
+- **(3) The S^3 eigenvalue route: RESULT RIGHT and ALREADY KNOWN.** -1/2 Sum n^2 ln n = 1/2 zeta'(-2) = -zeta(3)/(8 pi^2) is correct arithmetic and matches Tarnopolsky's O(N^0) term (verified today). The eigenvalue / degeneracy derivation is standard; I did not verify it at source.
+  - **kappa / c_T = 0.0397 / 0.0361 / 0.0352 are the SAME as the 60-pass 4.18 / 3.80 / 3.71 in another normalisation:** kappa / (C_T / C_T,s), with C_T,s = 3/(32 pi^2). Exactly: 4.179 / 3.8005 / 3.709 x 0.00950 = 0.0397 / 0.0361 / 0.0352. Right, already known (EXP-001 table).
+  - "kappa / F varies about 3x" is not checked.
+- **(4) Concavity softening below -0.50: the naive bound is RIGHT as arithmetic; the softening is a HEURISTIC; UNTESTABLE now.**
+  - If B_n = c K_n^{-1/2} exactly, 1/2 Tr ln B = -1/4 Tr ln K, so R = -1/2.
+  - The consistency with |R_F| = 0.239 and |R_CT| = 0.450 (both below 0.5; both verified values) is suggestive, not a proof. The table rows will test R_D > -0.5.
+- **(5) The k = 1 lattice artifact:**
+  - The omega = 1 (lambda^2, Delta = 4) -> 1/W^2 structure: plausible, standard large-N counting; untestable at one k.
+  - **The 3/4 leverage: RIGHT** (the estimator gives delta kappa - (3/4) c2).
+  - **C_lat about +0.015 to +0.022 (normalisation B = G o G, B~ = 1/(8|p|)): CONSISTENT with our lattice check in the UV half.** Ours is +0.015 to +0.053 in B = 2 G^2, i.e. +0.008 to +0.027 in its normalisation. The same caveat applies: NOT a constant (anisotropic, about 2x), and IR / torus-dominated at small p.
+  - **The corner G(0)/6 = 0.042: RIGHT,** the same identity as the 60-pass G(0)/12 (B = G^2 / 2) and our G(0)/3 (B = 2 G^2). Our L64 gives 0.0415; with Watson's G(0), 0.0421.
+  - "Free scalar leading lattice correction O(1/W^3)" and "alpha_eff 0.81": not checked; heuristic.
+- **60 vs 100:**
+  - **Better:** reproduces a known O(N^0) result (S^3 -> -zeta(3)/(8 pi^2)) by its own route; derives the (2, 4) 3/4 leverage correctly; explicit omega = 1 -> 1/W^2 structure; normalisations of kappa / c_T and the corner identity internally consistent with the 60-pass; somewhat narrower intervals.
+  - **Same:** the central physics error (the saddle-shift bracket "vanishes"), the C_T-anchored sign / magnitude reasoning, no closed form.
+  - **Worse:**
+    - a new invalid "proof" of the sign, carried at 95% / 92%;
+    - the saddle-shift error is now stated "site by site", with a new corollary (xi-independence) built on it;
+    - confidence rose (k = 1 sign 88 -> 92%, magnitude 65 -> 75%) without new verifiable support. Calibration got worse.
+  - **One line: depth helped on peripheral, checkable arithmetic and hurt on the central claim.** The core error persisted and propagated into new, more confident claims. Net: no improvement on what matters; a judgement, not a measurement.
+
+### Record: the L64 W4 row DONE (G4K_row_L64_W4.out), 2026-11-30 22:30:44 IST
+- 168 of 168 nodes, inside the extended 23:00 stop date. Wall 669 min (11.2 h).
+- Node-time ratio: mean about 1.0x, max 1.69x at large s, where matvecs run up to 304. RSS peak 0.43 GiB. No PAUSE, no ARPACK failure.
+- Self-checks (|F64 - F32| / tol) at s 3 / 6 / 9 / 16: <= 0.057 / 0.0 / 0.019 / 0.007. All pass.
+- The row runner now carries runcfg (its own runner-level must-refuse: a W4 label over parsed W2 is REFUSED). EINPUT2 64 4 and READ 64 4 follow through load_wait + the guard.

@@ -15,6 +15,8 @@ def Ek(lam, s):
     nx = float(np.max(np.abs(lam))); r = u_ * nx / np.abs(1 + lam)
     return float(np.sum(np.where(r <= 0.1, r, abs(np.log(u_ * nx)) + 20 * s)))
 mode, L, W = _a[0], int(_a[1]), int(_a[2]); seg = tuple(float(x) for x in _a[3:]); cpts = 24
+sys.path.insert(0, os.path.join(HERE, "..", "tools")); from runcfg import check                                    # config echo + assert (Bridge mechanism)
+check(requested=dict(mode=_a[0], L=_a[1], W=_a[2], seg="/".join(_a[3:])), parsed=dict(mode=mode, L=L, W=W, seg="/".join(f"{x:g}" for x in seg), cpts=cpts, m=32), label=os.environ.get("RUN_LABEL", ""))
 OUT = os.path.join(HERE, "exp081d_results", "exp102", "g4k_row", f"L{L}_W{W}"); os.makedirs(OUT, exist_ok=True)
 nodes = X.cline_nodes(cpts, seg); Ny = L; C = sorted({cls(p, Ny) for p in range(Ny)}); mult = {c: sum(1 for p in range(Ny) if cls(p, Ny) == c) for c in C}
 fn = lambda s: os.path.join(OUT, f"node_c{cpts}_s{s:.12f}.json")
