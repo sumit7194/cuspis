@@ -1185,3 +1185,47 @@
     - Caveat: D2b checks FFT arithmetic against the same pieces. The decomposition algebra is checked by k1' at s >= 1 and by both plants.
   - **k2 at s 3:** it sits on the float64 floor. The derived 2 floor + tail is 1.6e-9 / 1.7e-9 rel, 15x the registered 1e-10. Fix for reproducibility: a SEEDED ARPACK start vector (v0) from now on.
 - **Status:** K1 as a gate is FAILED as registered (4 of 31). Every FAIL has a located cause, and no FFT / Krylov defect is seen. The route's correctness rests on k1' at s >= 1, k2 at s <= 2, k3', both plants firing at 1.00 x prediction, and D2b.
+
+### G4-K.2c k1'' and the HP sign test, registered before running (2026-11-30 06:07 IST; Bridge rulings on CTRL2)
+- **Bridge rulings recorded:**
+  - K1: take (c). k2 at s 3: the CTRL2 FAIL stays verbatim. FROM NOW ON the s 3 gate uses the derived 2 floor + tail (1.6e-9 / 1.7e-9 rel at n 16 / 24) with a seeded ARPACK start; labelled post-result.
+    - derived from: PRECHECK2 k3 floors (u ||X_k||_2 / min|1 + lambda|) plus the dense tail beyond m 32.
+  - The HP sign test gets a third outcome, INDETERMINATE.
+- **The HP reference (scripts/exp102_hp.py):** the ORIGINAL dense formula of sigma3d.Strip3D.inner, i.e. Sum_nodes 2ww Sum_p G^{a1}_p o G^{a2}_{k-p} + pole tails, / Ny, minus B1 = (2/Ny) Sum_p G0_p o G0_{k-p}.
+  - Evaluated entrywise in arb (python-flint) at 300 bits, with NO use of the Lam / Tq decomposition.
+  - Inputs in arb: the G0 kernel by its momentum sum; M and A; K = C (I + M C)^-1; poles refined by Newton on det(I + M C(z)); residues by the production contour (same radius rule, 32 points).
+  - The float64 Gauss nodes and weights are taken EXACTLY, so the discretised operator is the production one and only arithmetic differs.
+- **k1'' (gate):** at n 12 W2, s 0.25, all sectors, the same 3 vrand v as CTRL2: |FFT(float64) X_k v - HP X_k v| <= c u |y_abs| + 10 u |Xv| (absolute; the values in G4_K1_precheck2.json).
+  - derived from: G4-K.2b's k1' bound (Higham gamma_n on Lam's n_p pieces, plus 4 log2 N u for the 2 FFT convolutions, plus 10 u |Xv| for the remainder).
+  - The HP reference's own error at 300 bits is about 2^-300 x Sum|terms|, i.e. 1e-88, negligible.
+  - n 16 follows if the n 12 wall time x (16/12)^6 is under 2 h.
+  - **k1'' plant (must fire):** FFT side, Lam_1 += 100 c u Lam_abs_1 (entrywise). Gate at sector k 1, v0; must fire at >= 10 and >= 0.5 x predicted.
+    - predicted impact/ratio: |Delta X v| / bound from the FFT alone (PRECHECK3, before the gate).
+  - **HP reference self-check (known answer):** HP vs FFT at n 12, s 1: <= 1e-12 rel.
+    - derived from: the k1' s >= 1 registered tolerance, which the FFT passed against float64 dense at <= 3.6e-13. An HP reference that is wrong by more than that fails.
+- **HP sign test (reading):** n 12 W2 at s 7.0 (float64 flags sectors 0 / 1 / 11) and s 8.0 (flags sector 0) (G4_hpsign_scan.out). HP original route at 300 and 600 bits; d_k = det(B1_k + dB_k) / det(B1_k) via acb_mat.det.
+  - **ARTIFACT:** for every flagged (s, k), Re d_k is certified > 0 (ball excludes 0) at 300 AND 600 bits.
+  - **REAL:** for some flagged (s, k), Re d_k is certified < 0 at 300 and 600 bits.
+  - **INDETERMINATE:** a 300-bit ball contains 0, or a sign changes from 300 to 600 bits.
+  - Mixed outcomes are reported per sector. The unflagged sectors' HP signs are descriptive.
+  - Known-answer control: at s 1 the HP F = Sum_k (log|d_k| - Re Tr X_k) == float64 dense F to 1e-10 rel.
+    - derived from: the dense reference's dB relative gap, about 5e-12 (D2), x 1 / min|1 + lambda| (about 20 at s 1) = 1e-10.
+- **Cost (measured on a smoke run first):** about 2.4e8 entrywise acb products per s at n 12. Estimate 10-20 min per (s, precision).
+- **Pre-gate amendment, G4-K.2c (2026-11-30 06:09 IST; after a SMOKE at n 6 / 8, s 1 only, which is not a registered grid point; the n 12 / 16 gate values are unseen):**
+  - Smoke result, disclosed:
+    - With HP-refined poles and HP contour residues: |FFT - HP| = 1-2.5e-12 and |dense - HP| = 1e-13 to 4.5e-12 (|dB v| about 2-4).
+    - With the PRODUCTION float64 s_j and residues taken exactly as inputs: |FFT - HP| = 1.7-3.3e-15 (u-level) and |dense - HP| = 0.6-2.1e-12.
+  - Reading:
+    - The original dense formula's DATA include the float64 residues (sigma3d inner uses sp.Rp / sp.Rm). Those residues carry about 1e-12 abs on dB at s 1, an INPUT floor of the production operator shared by every float64 route.
+    - So "the original route in HP" (Bridge c) takes the production residues as data, and only the arithmetic changes.
+  - **Amendment:**
+    - k1'' and its known-answer control use residues = 'f64' (production s_j, Rp, Rm exact; G0, M and K in arb).
+    - The 'hp' residue variant is DESCRIPTIVE: it measures the residue-input floor at s 0.25 / 1 at n 12.
+    - The HP sign test: the primary reading on 'f64' (the production operator, arithmetic only changes); 'hp' reported alongside. If they disagree on a flagged sector, that sector is INDETERMINATE (input-dependent).
+    - The known-answer control (k1'' at s 1, <= 1e-12 rel) is unchanged.
+      - derived from: the k1' s >= 1 registered tolerance; the smoke's u-level agreement is not used to tighten it.
+  - **Cost from the smoke:** n 8 = 7.3 s per s at 300 bits, so n 12 is about 1 min and n 16 about 4 min (x n^5). n 16 is affordable and is included in k1''.
+- **Pre-gate amendment 2 (the k1'' plant scale; PRE3, before any gate value):**
+  - At 100 c u Lam_abs_1 the predicted ratio is 9.04 (G4_K1pp_pre3_x100.out, kept), below the registered firing threshold of 10. The plant could not have passed even with working code, which is the pre-check's purpose.
+  - The scale is now 1000 c u Lam_abs_1.
+    - predicted impact/ratio: printed in G4_K1pp_pre3.out (linear in the scale, so about 90). Thresholds unchanged: >= 10 and >= 0.5 x predicted.

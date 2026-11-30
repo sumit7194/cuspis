@@ -1,0 +1,10 @@
+n 12 s 6.0: Re det < 0 in sectors []; min|1+lam| 2.9e-15 (median 1.2e-14); u||X|| max 2.3e-12
+n 12 s 6.5: Re det < 0 in sectors [0, 1, 11]; min|1+lam| 3.3e-16 (median 1.9e-15); u||X|| max 2.3e-12
+n 12 s 7.0: Re det < 0 in sectors [0, 1, 11]; min|1+lam| 4.4e-16 (median 1.9e-15); u||X|| max 2.3e-12
+n 12 s 7.5: Re det < 0 in sectors [0, 1, 11]; min|1+lam| 2.2e-16 (median 1.0e-15); u||X|| max 2.4e-12
+n 12 s 8.0: Re det < 0 in sectors [0]; min|1+lam| 4.1e-20 (median 1.3e-15); u||X|| max 2.3e-12
+n 16 s 6.0: Re det < 0 in sectors []; min|1+lam| 2.2e-16 (median 1.0e-14); u||X|| max 2.2e-12
+n 16 s 6.5: Re det < 0 in sectors [6, 7, 8, 9, 10]; min|1+lam| 2.2e-16 (median 1.4e-15); u||X|| max 2.3e-12
+n 16 s 7.0: Re det < 0 in sectors [6, 7, 8, 9, 10]; min|1+lam| 1.1e-16 (median 1.3e-15); u||X|| max 2.1e-12
+n 16 s 7.5: Re det < 0 in sectors [5, 6, 7, 8, 9, 10, 11]; min|1+lam| 5.7e-20 (median 1.4e-15); u||X|| max 2.4e-12
+n 16 s 8.0: Re det < 0 in sectors [0, 5, 6, 7, 8, 9, 10, 11]; min|1+lam| 2.4e-22 (median 1.4e-15); u||X|| max 2.3e-12
