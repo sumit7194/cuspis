@@ -1448,3 +1448,39 @@
     - derived from: the k5' rule (G4-K.2b pre-run amendment): the second-order term is about eps_lin / 2, so eps_lin <= 1e-2 keeps the prediction to about 0.5%.
     - predicted impact/ratio: dF = 1e-6 Sum Re[lambda / (1 + lambda) - lambda] from the dense eigenvalues, printed before the gate in the same run.
 - **Cost:** SRc about 40 min (W4 path about 36 min), k2w about 15 min. 1 process, through the guard.
+
+### G4-K.7 E_input (Bridge ruling b), registered before running
+- **Node choice by rule, per row (L, W, line):** for each C-line node s, kappa(s) = max over that node's production inner nodes (npt 40 below s 1.5, inner_path beyond) and over the sector classes of cond(C(e^{2 pi i a})^-1 + M_c). Take the 3 nodes with the largest kappa, plus (W4) the node nearest s 9.
+- **Perturbation:** every class's M_c -> M_c o (1 + 2u xi), with xi symmetric, entries uniform on [-1, 1], seeded per (node, draw); 3 draws per node.
+  - The residues and poles are held fixed (they are data; their floor is separate, k1'' scope). Lam, Tq and F (all classes, m 32, seeded v0) are recomputed.
+- rho = max over nodes and draws of |F_pert - F| / |F| (F summed over sectors with multiplicity). E_input = rho x 1/2 Sum_nodes w |F(s)| / Ny (scaled to the row).
+  - derived from: u x cond x |K| sensitivity: delta K / K about cond(C^-1 + M) x delta M / M with delta M / M = 2u, carried into F at the node of largest cond and scaled by the row's weighted |F|.
+- **Prediction (stated before running):** E_input about 1e-8 absolute on R2 at W4, far smaller at W2. From k1p: cond about 2.5e6, delta X / X about 1e-10 to 1.3e-8 at s 3 / 6, times a weighted row |F| of O(1).
+- **Row criterion (replaces G4-K.3's):** E_float + E_input + remainder <= 2e-6 |R2|.
+  - derived from: G4-K.3 (1% of the A4d decision bound 2e-4).
+- Runs after the row through the guard (scripts/exp102_g4k_row.py EINPUT). Cost about 13 x node time: about 17 min at W2, about 70 min at W4.
+
+### G4-K.5b The L64 production row v2 (replaces G4-K.5's runner details; same value gate), registered before running
+- **Changes from G4-K.5:**
+  - the production converged inner path in KT.set_beta and TrM (G4-K.6);
+  - E_input in the criterion (G4-K.7);
+  - pre-condition: SRc and k2w / k3w / k6w (G4-K.4b) PASS.
+- **Unchanged:** the truncated line, cpts 24, 1 process, the guard, pause rules, the 25% check-in at about 3.5 h, stop date launch + 21 h. Projection about 14-15 h (the path set_beta adds about 10-20 s per node).
+- **Control coverage** (controls x production configurations):
+
+| control | L64 W2 | L64 W4 | L96 W2 / W4 | L128 W2 / W4 |
+|---|---|---|---|---|
+| root scan (A6.1) | clean | clean | clean | clean |
+| matvec vs dense / HP (k1', k1'', k1p) | n12 / 16 PASS | k1p n12 (input floor; accepted) | n-independent unit check | n-independent unit check |
+| Krylov F vs dense (k2 / k2w) | n16 / 24 PASS | k2w n16 / 24 (G4-K.4b) | n-independent unit check | n-independent unit check |
+| m 32 -> 64 (k3' / k3w / in-row self-check) | n16 / 24 + in-row | k3w + in-row | in-row | in-row |
+| symmetry k <-> Ny - k (k6 / k6w) | n16 / 24 PASS | k6w n16 / 24 | n-independent | n-independent |
+| plants (k1' / k5' / k1p / k2w; predicted impact/ratio: as registered in each) | PASS (1.00 x prediction) | k1p plant PASS; k2w plant | unit | unit |
+| sum rule (SR / SRc) | SRc | SRc | - | - |
+| E_float / E_input | in-row | in-row | in-row | in-row |
+| HP sign / precision horizon | n12 HP (W2) | - | - | - |
+| K0 census (m flat in n) | n16-28 | - | - | - |
+
+- gap: **sum rule at L96 / L128.** Not run yet. SRc is registered to run before each of those rows (about 40 min at L64, scaling about L^4).
+- gap: **HP sign test at W4.** Every dense W4 torus up to L28 has a sector-0 on-line root, and the HP original route at n 12 W4 would straddle it. At W4 s >= 9 there are no near -1 eigenvalues (min|1 + lambda| about 26, smax probe), and the floor there is weight-suppressed (E_k's log cap).
+- gap: **K0 census at W4.** The dense small W4 tori carry on-line roots that would confound a C-line-free census less than a C-line object would, but the census was registered at W2 only. At W4, k3w plus the in-row m 32 -> 64 self-check bound the truncation instead.

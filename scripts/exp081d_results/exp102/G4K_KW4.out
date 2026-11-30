@@ -1,0 +1,23 @@
+PRE n 16 s 0.25: F_dense -3.7898944914e+00; k2w tol 5.73e-04; k2w plant predicted |dF| 7.64e-06 (rel 2.0e-06, eps_lin 7.7e-07)
+k2w n 16 W4 s 0.25: |F_Krylov - F_dense| <= 2 Sum E_k + 2 tail (abs)                         PASS  |d| 2.87e-04 vs 5.73e-04 (rel 7.6e-05)
+k3w n 16 W4 s 0.25: |F64 - F32| <= E(64) + E(32) (abs)                                       FAIL  |d| 1.59e-04 vs 6.46e-14
+PRE n 16 s 2.0: F_dense -5.1967484083e+04; k2w tol 4.32e+00; k2w plant predicted |dF| 1.85e-01 (rel 3.6e-06, eps_lin 9.3e-03)
+k2w n 16 W4 s 2.0: |F_Krylov - F_dense| <= 2 Sum E_k + 2 tail (abs)                          PASS  |d| 2.16e+00 vs 4.32e+00 (rel 4.2e-05)
+k3w n 16 W4 s 2.0: |F64 - F32| <= E(64) + E(32) (abs)                                        FAIL  |d| 1.20e+00 vs 6.56e-08
+k6w n 16 W4 s 2: dense |(X_k - X_(Ny-k)) v| <= 2 x k1' bound                                 PASS  max / bound 5.11e-05
+PRE n 16 s 3.0: F_dense -1.7304923670e+07; k2w tol 4.67e+00; k2w plant predicted |dF| 7.57e+01 (rel 4.4e-06, eps_lin 3.4e+00)
+k2w n 16 W4 s 3.0: |F_Krylov - F_dense| <= 2 Sum E_k + 2 tail (abs)                          PASS  |d| 2.36e+00 vs 4.67e+00 (rel 1.4e-07)
+k3w n 16 W4 s 3.0: |F64 - F32| <= E(64) + E(32) (abs)                                        FAIL  |d| 1.35e+00 vs 9.34e-03
+PRE n 24 s 0.25: F_dense -6.4413911928e+00; k2w tol 1.35e-05; k2w plant predicted |dF| 1.31e-05 (rel 2.0e-06, eps_lin 1.0e-06)
+k2w n 24 W4 s 0.25: |F_Krylov - F_dense| <= 2 Sum E_k + 2 tail (abs)                         PASS  |d| 6.76e-06 vs 1.35e-05 (rel 1.0e-06)
+k3w n 24 W4 s 0.25: |F64 - F32| <= E(64) + E(32) (abs)                                       FAIL  |d| 2.83e-06 vs 1.04e-13
+PRE n 24 s 2.0: F_dense -9.6388897847e+04; k2w tol 3.64e+00; k2w plant predicted |dF| 3.21e-01 (rel 3.3e-06, eps_lin 1.3e-02)
+k2w n 24 W4 s 2.0: |F_Krylov - F_dense| <= 2 Sum E_k + 2 tail (abs)                          PASS  |d| 1.82e+00 vs 3.64e+00 (rel 1.9e-05)
+k3w n 24 W4 s 2.0: |F64 - F32| <= E(64) + E(32) (abs)                                        FAIL  |d| 7.34e-01 vs 1.53e-07
+k6w n 24 W4 s 2: dense |(X_k - X_(Ny-k)) v| <= 2 x k1' bound                                 PASS  max / bound 1.47e-04
+PRE n 24 s 3.0: F_dense -3.1092280533e+07; k2w tol 3.97e+00; k2w plant predicted |dF| 1.31e+02 (rel 4.2e-06, eps_lin 4.7e+00)
+k2w n 24 W4 s 3.0: |F_Krylov - F_dense| <= 2 Sum E_k + 2 tail (abs)                          PASS  |d| 2.02e+00 vs 3.97e+00 (rel 6.5e-08)
+k3w n 24 W4 s 3.0: |F64 - F32| <= E(64) + E(32) (abs)                                        FAIL  |d| 8.45e-01 vs 1.98e-02
+PRE k2w plant placed at (n, s) = (16, 2.0): predicted |dF| 1.85e-01, ratio to k2w tol 4.3e-02
+k2w plant Tq x (1 + 1e-6) at (16, 2.0): fires >= 1e2 x tol, within x2 of predicted 1.85e-01  FAIL  |d| 2.00e+00 (ratio 4.6e-01; / predicted 10.81)
+FAILED: ['k3w n 16 W4 s 0.25: |F64 - F32| <= E(64) + E(32) (abs)', 'k3w n 16 W4 s 2.0: |F64 - F32| <= E(64) + E(32) (abs)', 'k3w n 16 W4 s 3.0: |F64 - F32| <= E(64) + E(32) (abs)', 'k3w n 24 W4 s 0.25: |F64 - F32| <= E(64) + E(32) (abs)', 'k3w n 24 W4 s 2.0: |F64 - F32| <= E(64) + E(32) (abs)', 'k3w n 24 W4 s 3.0: |F64 - F32| <= E(64) + E(32) (abs)', 'k2w plant Tq x (1 + 1e-6) at (16, 2.0): fires >= 1e2 x tol, within x2 of predicted 1.85e-01']

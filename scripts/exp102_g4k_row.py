@@ -43,11 +43,41 @@ if mode == "RUN":
         print(f"[{(time.time() - T0) / 60:7.1f} min] L{L} W{W} s {s:8.4f}: F {Fs:+.6e}  TrM {rec['TrM']:+.6e}  TB {rec['TB']:+.6e}  mv max {max(v['mv'] for v in rec['sectors'].values())}  "
               f"node {rec['sec'] / 60:.2f} min (proj {PROJ:.2f}, x{rec['sec'] / 60 / PROJ:.2f}){'  selfcheck ' + str([round(c['d'] / c['tol'], 3) for c in rec['selfcheck']]) if 'selfcheck' in rec else ''}  RSS {rss():.2f} GiB", flush=True)
     print(f"ROW DONE L{L} W{W}: {done} nodes this run", flush=True)
+if mode == "EINPUT":                                                                    # G4-K.7
+    K = KT(L, W); T = K.T; kap = {}
+    for s, w in nodes:
+        b = 0.5 + 1j * s
+        pn = path_nodes(b, 0.125 if s <= 12 else 0.5) if s >= 1.5 else [(ui * b, (1 - ui) * b, 0) for ui in 0.5 * (leggauss(40)[0] + 1)] + [(b + ui * (1 - b), 1 - ui * (1 - b), 0) for ui in 0.5 * (leggauss(40)[0] + 1)]
+        mx = 0.0
+        for a1, a2, _ in pn:
+            for a in (a1, a2):
+                z = np.exp(2j * np.pi * a)
+                for c in C:
+                    Ci = np.linalg.inv(T.sl[c].C(z)); mx = max(mx, np.linalg.cond(Ci + T.sl[c].M))
+        kap[s] = mx
+    pick = sorted(kap, key=lambda q: -kap[q])[:3]
+    if W == 4: pick.append(min((s for s, _ in nodes), key=lambda q: abs(q - 9.0)))
+    print(f"EINPUT L{L} W{W}: nodes by kappa {[(round(q, 4), f'{kap[q]:.1e}') for q in pick]}", flush=True)
+    M0 = {c: T.sl[c].M.copy() for c in C}; out = []
+    for i, s in enumerate(pick):
+        K.set_beta(0.5 + 1j * s, path=True); F0 = sum(mult[c] * K.F(c, 32, v0=vrand(L, s, c, 0).reshape(-1))[0] for c in C)
+        for d in range(3):
+            r = np.random.default_rng([L, W, i, d])
+            for c in C:
+                xi = r.uniform(-1, 1, M0[c].shape); xi = 0.5 * (xi + xi.T); T.sl[c].M = M0[c] * (1 + 2 * u_ * xi)
+            K.set_beta(0.5 + 1j * s, path=True); Fp = sum(mult[c] * K.F(c, 32, v0=vrand(L, s, c, 0).reshape(-1))[0] for c in C)
+            for c in C: T.sl[c].M = M0[c].copy()
+            out.append(dict(s=s, draw=d, kappa=kap[s], F0=F0, Fp=Fp, rel=abs(Fp - F0) / abs(F0)))
+            print(f"   s {s:.4f} draw {d}: |dF| / |F| {abs(Fp - F0) / abs(F0):.2e} (kappa {kap[s]:.1e})", flush=True)
+    json.dump(dict(pick=pick, kappa={str(k_): v for k_, v in kap.items()}, draws=out, rho=max(o["rel"] for o in out)), open(os.path.join(OUT, "EINPUT.json"), "w"), indent=1)
+    print(f"EINPUT L{L} W{W}: rho {max(o['rel'] for o in out):.2e}", flush=True)
 if mode == "READ":
     recs = [json.load(open(fn(s))) for s, _ in nodes if os.path.exists(fn(s))]; assert len(recs) == len(nodes), f"{len(recs)} of {len(nodes)} nodes present"
     F = lambda r: sum(mult[int(k)] * v["F"] for k, v in r["sectors"].items()); E = lambda r: sum(mult[int(k)] * v["E"] for k, v in r["sectors"].items())
     R2a = 0.5 * sum(r["w"] * F(r) for r in recs) / Ny; CTB = sum(r["w"] * r["TB"] for r in recs); CTrM = sum(r["w"] * r["TrM"] for r in recs) / Ny
     R2b = CTB + 0.5 * (sum(r["w"] * (F(r) + r["TrM"]) for r in recs) / Ny); Ef = 0.5 * sum(r["w"] * E(r) for r in recs) / Ny
+    ei = os.path.join(OUT, "EINPUT.json"); Ein = json.load(open(ei))["rho"] * 0.5 * sum(r["w"] * abs(F(r)) for r in recs) / Ny if os.path.exists(ei) else float("nan")
     last = [r for r in recs if r["s"] >= seg[-2]]; lastp = 0.5 * abs(sum(r["w"] * F(r) for r in last)) / Ny
     print(f"L{L} W{W} line {seg} cpts {cpts}: R2 = 1/2 C[g - TrM] = {R2a:+.12e};  Term B + 1/2 C[g] = {R2b:+.12e} (diff {R2a - R2b:+.2e} = sum-rule residual on this line; 1/2 C[TrM/Ny] + C[TB] {0.5 * CTrM + CTB:+.2e})", flush=True)
-    print(f"   E_float {Ef:.2e}; last-panel |1/2 C| {lastp:.2e} (remainder proxy); criterion E_float + last <= 2e-6 |R2|: {(Ef + lastp) / abs(R2a):.2e} -> {'PASS' if Ef + lastp <= 2e-6 * abs(R2a) else 'FAIL'}", flush=True)
+    tot = Ef + Ein + lastp
+    print(f"   E_float {Ef:.2e}; E_input {Ein:.2e}; last-panel |1/2 C| {lastp:.2e} (remainder proxy); criterion (G4-K.7) E_float + E_input + last <= 2e-6 |R2|: {tot / abs(R2a):.2e} -> {'PASS' if tot <= 2e-6 * abs(R2a) else 'FAIL (or E_input missing)'}", flush=True)
