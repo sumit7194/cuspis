@@ -1609,3 +1609,29 @@
 - **B1 (G4-K.9, cubic):** ALL 66 sectors PASS. PRE ratio 50.08 > 10, so pregate OK; the B1p plant fired at 1.5e-7 against a 3.0e-9 bound, i.e. 50x as predicted. Closure gain: median 76x (min 5x). Cost 292-364 matvecs per sector.
   - (B) is VALIDATED but NOT needed at L64 W4. It stays available for L128 if probe D says so.
 - **So:** the L64 W4 row can run as registered (m 32), at a measured W2 pace of about 0.65x projection, i.e. about 7.5 h. The packet's W4 cost is no longer a lower bound at L64.
+
+### Record: Bridge rulings on the W2 row (2026-11-30 11:20 IST)
+- **(a) E_input:** the registered G4-K.7 rule's FAIL (1.8e-4 against 2e-6) stays VERBATIM. Reason: the max relative sensitivity at floor-regime nodes (weight about 1e-15) was transferred onto the weight-carrying nodes. The impact-weighted rule is ADOPTED, labelled POST-RESULT (G4-K.7b).
+- (b) GO for the L64 W4 row as registered (m 32), through the guard. (c) GO for the L128 probe D as prep, alongside if load and RAM allow.
+- **Mechanism (normalisation, its 2nd appearance):** scripts/exp102_sums.py, a shared helper that is unnormalised by construction (Fsum / R2_forms / sum_rule_flag / per_Ny). READ imports it. Self-test 2/2, including the flag firing on a /Ny slip. READ through the helper reproduces the corrected W2 numbers exactly.
+
+### G4-K.7b E_input, the impact-weighted rule (POST-RESULT, Bridge ruling a), registered before its first run
+- **Per panel of the row's line:** sample the ONE node with the largest w(s) |F(s)| kappa(s) (kappa as G4-K.7). Run 3 draws of M_c -> M_c o (1 + 2u xi), with xi symmetric uniform [-1, 1] and seeds fixed per (L, W, panel, draw); rho_panel = the max |dF| / |F| over the draws.
+- **E_input = Sum_panels rho_panel x (1/2 Sum_{panel} w |F|).**
+  - derived from: u x cond x |K| sensitivity (G4-K.7), now applied panel by panel, so a node's relative sensitivity only scales the weighted |F| of its own panel. The node choice follows the by-impact placement rule.
+- **Criterion unchanged:** E_float + E_input + remainder <= 2e-6 |R2|.
+  - derived from: G4-K.3 (1% of the A4d decision bound). It can still FAIL; if so it is reported, not reshaped (Bridge).
+- **Prediction (before running):** W2 about 1e-12 to 1e-10 rel; W4 about 1e-9 to 1e-8 rel.
+  - derived from: kappa about 4.5e3 (W2) and about 2.5e6 (W4) x 2u, times the near -1 amplification at mid-s; an order-of-magnitude statement. Small-s panels carry the weight but have small kappa; large-s panels carry kappa but little weight.
+- Runs: EINPUT2 64 2 now (alongside the W4 row), EINPUT2 64 4 after it.
+
+### G4-K.8b Probe (D) at L128 W4 (prep, Bridge ruling c), registered before running
+- As G4-K.8 at L128: sectors 0 / 1 / 32, s 0.25 / 2 / 3 / 6, m 32 / 64 / 128, and the SAME fixed A / B / C decision rule. The per-node target is 1e-8 rel.
+  - derived from: G4-K.8.
+- Cost: about 25x L64's per-sector time; about 1 h (measured in the run). Runs after EINPUT2 64 2, alongside the W4 row.
+
+### Record: L64 W4 row value gate (Bridge ruling b)
+- RUN 64 4 on (0, 0.5, 1.5, 3, 6, 9, 12, 16), cpts 24, 168 nodes, m 32, through the guard.
+- Projection 4.07 min per node, about 11.4 h; at W2's measured 0.65x, about 7.5 h.
+- 25% check-in at about 1.9 h (node times, RSS, ARPACK, self-checks).
+- PAUSE (never kill) on a control FAIL, a non-finite F, an ARPACK failure, or > 1.5x node times. Stop date = launch + 11 h.

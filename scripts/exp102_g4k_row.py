@@ -71,15 +71,39 @@ if mode == "EINPUT":                                                            
             print(f"   s {s:.4f} draw {d}: |dF| / |F| {abs(Fp - F0) / abs(F0):.2e} (kappa {kap[s]:.1e})", flush=True)
     json.dump(dict(pick=pick, kappa={str(k_): v for k_, v in kap.items()}, draws=out, rho=max(o["rel"] for o in out)), open(os.path.join(OUT, "EINPUT.json"), "w"), indent=1)
     print(f"EINPUT L{L} W{W}: rho {max(o['rel'] for o in out):.2e}", flush=True)
+if mode == "EINPUT2":                                                                   # G4-K.7b (post-result, Bridge ruling a): impact-weighted, per panel
+    recs = {r["s"]: r for r in (json.load(open(fn(s))) for s, _ in nodes if os.path.exists(fn(s)))}; assert len(recs) == len(nodes), "row incomplete"
+    K = KT(L, W); T = K.T; Fn = {s: sum(mult[int(k)] * v["F"] for k, v in recs[s]["sectors"].items()) for s in recs}
+    def kappa(s):
+        b = 0.5 + 1j * s
+        pn = path_nodes(b, 0.125 if s <= 12 else 0.5) if s >= 1.5 else [(ui * b, (1 - ui) * b, 0) for ui in 0.5 * (leggauss(40)[0] + 1)] + [(b + ui * (1 - b), 1 - ui * (1 - b), 0) for ui in 0.5 * (leggauss(40)[0] + 1)]
+        return max(np.linalg.cond(np.linalg.inv(T.sl[c].C(np.exp(2j * np.pi * a))) + T.sl[c].M) for a1, a2, _ in pn for a in (a1, a2) for c in C)
+    M0 = {c: T.sl[c].M.copy() for c in C}; panels = []
+    for lo, hi in zip(seg[:-1], seg[1:]):
+        pn_nodes = [(s, w) for s, w in nodes if lo <= s < hi or (hi == seg[-1] and s == hi)]
+        imp = {s: w * abs(Fn[s]) * kappa(s) for s, w in pn_nodes}; s0 = max(imp, key=imp.get); rel = []
+        K.set_beta(0.5 + 1j * s0, path=True); F0 = sum(mult[c] * K.F(c, 32, v0=vrand(L, s0, c, 0).reshape(-1))[0] for c in C)
+        for d in range(3):
+            r = np.random.default_rng([L, W, int(lo * 1000), d, 11])
+            for c in C:
+                xi = r.uniform(-1, 1, M0[c].shape); xi = 0.5 * (xi + xi.T); T.sl[c].M = M0[c] * (1 + 2 * u_ * xi)
+            K.set_beta(0.5 + 1j * s0, path=True); Fp = sum(mult[c] * K.F(c, 32, v0=vrand(L, s0, c, 0).reshape(-1))[0] for c in C)
+            for c in C: T.sl[c].M = M0[c].copy()
+            rel.append(abs(Fp - F0) / abs(F0))
+        hw = 0.5 * sum(w * abs(Fn[s]) for s, w in pn_nodes); panels.append(dict(lo=lo, hi=hi, s0=s0, impact=imp[s0], rho=max(rel), rels=rel, half_wF=hw, contrib=max(rel) * hw))
+        print(f"   panel [{lo}, {hi}]: node s {s0:.4f} (max w|F| kappa {imp[s0]:.1e}); rho {max(rel):.2e} (draws {[f'{x:.1e}' for x in rel]}); 1/2 Sum w|F| {hw:.2e}; contribution {max(rel) * hw:.2e}", flush=True)
+    Ein = sum(p_["contrib"] for p_ in panels); json.dump(dict(panels=panels, E_input=Ein), open(os.path.join(OUT, "EINPUT2.json"), "w"), indent=1)
+    print(f"EINPUT2 L{L} W{W}: E_input = {Ein:.3e}", flush=True)
 if mode == "READ":
     recs = [json.load(open(fn(s))) for s, _ in nodes if os.path.exists(fn(s))]; assert len(recs) == len(nodes), f"{len(recs)} of {len(nodes)} nodes present"
     F = lambda r: sum(mult[int(k)] * v["F"] for k, v in r["sectors"].items()); E = lambda r: sum(mult[int(k)] * v["E"] for k, v in r["sectors"].items())
-    # normalisation (fixed post-result, 2026-11-30): F, TrM and TB_node are all UNnormalised sums over sectors (SRc: 1/2 C[TrM] + C[TB] = 0)
-    R2a = 0.5 * sum(r["w"] * F(r) for r in recs); CTB = sum(r["w"] * r["TB"] for r in recs); CTrM = sum(r["w"] * r["TrM"] for r in recs)
-    R2b = CTB + 0.5 * sum(r["w"] * (F(r) + r["TrM"]) for r in recs); Ef = 0.5 * sum(r["w"] * E(r) for r in recs)
-    srl = abs(R2a - R2b) / abs(R2a)
+    import exp102_sums as SUMS                                                        # the shared, unnormalised-by-construction sums (Bridge mechanism)
+    R2a, R2b, CTB, CTrM, Ef, cancel = SUMS.R2_forms(recs, mult); srl, _ = SUMS.sum_rule_flag(R2a, R2b)
+    print(f"   cancellation factor Sum w|F| / |Sum w F| = {cancel:.2f}", flush=True)
     print(f"   sum-rule consistency on this line |R2a - R2b| / |R2a| = {srl:.1e} -> {'OK' if srl <= 1e-8 else 'FLAG: normalisation or sum-rule problem (SRc tol 1e-8)'}", flush=True)
-    ei = os.path.join(OUT, "EINPUT.json"); Ein = json.load(open(ei))["rho"] * 0.5 * sum(r["w"] * abs(F(r)) for r in recs) if os.path.exists(ei) else float("nan")
+    ei2 = os.path.join(OUT, "EINPUT2.json"); ei = os.path.join(OUT, "EINPUT.json")
+    Ein = json.load(open(ei2))["E_input"] if os.path.exists(ei2) else float("nan")                       # G4-K.7b rule (the registered G4-K.7 value is reported below)
+    if os.path.exists(ei): print(f"   (registered G4-K.7 E_input, FAILED rule, for the record: {json.load(open(ei))['rho'] * 0.5 * sum(r['w'] * abs(F(r)) for r in recs):.2e})", flush=True)
     last = [r for r in recs if r["s"] >= seg[-2]]; lastp = 0.5 * abs(sum(r["w"] * F(r) for r in last))
     print(f"L{L} W{W} line {seg} cpts {cpts} (unnormalised; / Ny {R2a / Ny:+.12e}): R2 = 1/2 C[g - TrM] = {R2a:+.12e};  Term B + 1/2 C[g] = {R2b:+.12e} (diff {R2a - R2b:+.2e} = 1/2 C[TrM] + C[TB] on this line {0.5 * CTrM + CTB:+.2e})", flush=True)
     tot = Ef + Ein + lastp
