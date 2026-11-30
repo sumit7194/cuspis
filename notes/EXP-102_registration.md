@@ -1550,3 +1550,35 @@
     - derived from: r = 0.4 per doubling keeps T(128) >= 0.16 T(32), so (A) cannot reach 1e-8 from T(32) about 1e-6 within 4x.
   - **(C)** only if (B)'s validation fails.
 - **Cost:** about 3 x 4 x (5 + 10 + 25 s) plus set_beta, about 10 min. Runs after the W2 row (1 process). Descriptive with a fixed decision rule; no deliberate perturbation, so pregate does not apply.
+
+### G4-K.9 (B) prototype: deflated stochastic tail closure at W4, registered before any code runs (2026-11-30 09:17 IST; Bridge GO i)
+- **Deflation:**
+  - ARPACK returns the m = 32 dominant Ritz pairs (seeded v0). Q = an orthonormal basis of their span (QR of the Ritz vectors). That span is an invariant subspace, so Q is a partial-Schur basis, and P = I - Q Q^H.
+  - Then X22 = Q_perp^H X Q_perp carries exactly the remaining eigenvalues (non-normal X included), and Tr(X22^2) = Tr((P X P)^2).
+- **Hutchinson:** p = 64 real Rademacher probes z per sector (seeded per (L, W, s, k, i)). Per probe: w = P X P z (1 matvec); est2 = z^T (P X P) w (1 more matvec); frob = |w|^2. Cost: 2 matvecs and 4 projections per probe.
+- **Closure:** F_k^B = F_k(m) - 1/2 Re mean(est2).
+- **Per-sector error bar:** E_tail,k = 3 sigma_k + B3_k, where sigma_k = std(est2) / sqrt(p) / 2 and B3_k = |lambda_m| / (3 (1 - |lambda_m|)) x mean(frob).
+  - derived from:
+    - the CLT for the Hutchinson mean, at 3 sigma (99.7% two-sided);
+    - the Taylor remainder |log|1 + lambda| - Re lambda + 1/2 Re lambda^2| <= |lambda|^3 / (3 (1 - |lambda|)) for |lambda| < 1;
+    - Sum_tail |lambda|^2 <= ||X22||_F^2 (Schur), which mean(frob) estimates;
+    - every tail |lambda| <= |lambda_m| (the m largest are kept).
+  - **Refusal:** if |lambda_m| >= 0.5 at a node, (B) is invalid there and the runner refuses that node.
+- **How it enters the criterion (Bridge):** E_tail = 1/2 Sum_nodes w Sum_k m_k E_tail,k / Ny, a LINEAR sum of per-sector 3 sigma bars (conservative; not root-sum-square). The row criterion becomes E_float + E_input + E_tail + remainder <= 2e-6 |R2|.
+  - derived from: G4-K.3 / G4-K.7 (1% of the A4d decision bound).
+- **Validation gate (B1):** dense n 16 / 24 W4 (kernel inputs, production inner; G4-K.4b construction), s 0.25 / 2 / 3 (away from the sector-0 roots), every class.
+  - The exact tail T_k = Sum_{j > 32} [log|1 + lambda_j| - Re lambda_j] (dense eigenvalues, sorted by |lambda|). The gate is |T_k - (-1/2 Re est2_k)| <= E_tail,k + 2 floor_k for EVERY sector.
+  - floor_k = Sum_{j > 32} u ||X|| / |1 + lambda_j| (the G4-K.3 linear-regime E model over the tail).
+  - derived from: the error bar above plus the dense reference's floor (two computations). Since 3 sigma is a 99.7% bar per sector, a single exceedance in 2 x 3 x 9-13 sectors is possible by chance; the gate still reads FAIL and goes to the Bridge.
+- **Plant B1p (must fire):** drop the 1/2, i.e. use -Re est2.
+  - predicted impact/ratio: |1/2 Re est2| / (E_tail + 2 floor) per sector, computed from the estimator alone BEFORE the dense comparison; the max over sectors is taken.
+  - tools/pregate.require(ratio, 10): the runner REFUSES if it is below 10. It must fire (exceed its bound) in the predicted sector.
+- **Cost (measured in B1):** matvecs per sector, so the W4 row cost becomes (ARPACK + 128) / ARPACK of the m 32 row.
+- **Pre-run amendment to G4-K.9 (after a SMOKE only: n 12 W4, s 2, sector 1, not a registered grid point; disclosed):**
+  - Smoke: T = -6.21e-2, quadratic closure -6.53e-2, |d| 3.1e-3 against E_tail 1.56e-2 (3 sigma 6.9e-3, B3 8.8e-3; |lambda_m| 0.089; 228 matvecs).
+  - The cubic Taylor bound DOMINATES the bar. So the closure is extended to CUBIC order.
+  - Per probe: w = P X P z, y = P X P w, y3 = P X P y (3 matvecs); est2 = z^T y, est3 = z^T y3, frob = |w|^2.
+  - The closure is F_k^B = F_k(m) + mean(c_i), with c_i = -1/2 Re est2_i + 1/3 Re est3_i. sigma_k = std(c_i) / sqrt(p). B4_k = |lambda_m|^2 / (4 (1 - |lambda_m|)) x mean(frob). E_tail,k = 3 sigma_k + B4_k.
+    - derived from: as G4-K.9, with the remainder |log(1 + x) - x + x^2/2 - x^3/3| <= |x|^4 / (4 (1 - |x|)).
+  - The validation gate, plant rule (predicted impact/ratio: as registered for B1p, pregate threshold 10) and criterion entry are unchanged in form, with E_tail as now defined.
+  - Descriptive, added: E_tail / |F_k| per sector (how far the bar sits from the 1e-8 per-node target of G4-K.8), and the closure's reduction factor.
