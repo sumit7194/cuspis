@@ -12,6 +12,19 @@ warnings.simplefilter("ignore"); rss = lambda: resource.getrusage(resource.RUSAG
 F2, IF2 = np.fft.fft2, np.fft.ifft2
 def cls(p, Ny): return min(p, Ny - p)
 
+def path_nodes(beta, h, cpts=10):
+    """(a1, a2, ww) of exp102_core.inner_path (legs 0 -> 1/4 -> 1/4 + i Im b -> b, b -> 3/4 + i Im b -> 3/4 -> 1; sub-panels <= h), with
+    inner()'s convention coef = 2 ww (inner_path's coef is 2 wi (hi - lo), so ww = wi (hi - lo))."""
+    x, w = leggauss(cpts); u = 0.5 * (x + 1); wu = 0.5 * w; yb = beta.imag; out = []
+    legs1 = [(0.0, 0.25), (0.25, 0.25 + 1j * yb), (0.25 + 1j * yb, beta)]; legs2 = [(beta, 0.75 + 1j * yb), (0.75 + 1j * yb, 0.75), (0.75, 1.0)]
+    for legs, partner in ((legs1, lambda a: beta - a), (legs2, lambda a: 1 + beta - a)):
+        for p, q in legs:
+            m = max(1, int(np.ceil(abs(q - p) / h)))
+            for k in range(m):
+                lo = p + (q - p) * k / m; hi = p + (q - p) * (k + 1) / m
+                for ui, wi in zip(u, wu): a1 = lo + ui * (hi - lo); out.append((a1, partner(a1), wi * (hi - lo)))
+    return out
+
 class KT:
     """FFT/low-rank operator X_k(beta) on the full periodic L x L slice, Ny = L sectors (as PTorus(L, L, W))."""
     def __init__(s, L, W, kern=None, npt=40):
@@ -21,11 +34,13 @@ class KT:
         s.C = sorted({cls(p, L) for p in range(L)})
         s.U = {c: np.array([np.roll(np.roll(g[c], cx[a], 0), ct[a], 1) for a in range(s.n2)]) for c in s.C}     # U_c[a](x) = g_c(x - c_a)
         s.gh = F2(g); s.Bih = F2(Binv); s.Bh = F2(B)
-    def set_beta(s, beta, plant=None):
+    def set_beta(s, beta, plant=None, path=False):
         x, w = leggauss(s.npt); u = 0.5 * (x + 1); wu = 0.5 * w; n2 = s.n2
         nodes = []
-        for ui, wi in zip(u, wu):
-            nodes += [(ui * beta, (1 - ui) * beta, wi * beta), (beta + ui * (1 - beta), 1 - ui * (1 - beta), wi * (1 - beta))]
+        if path and beta.imag >= 1.5: nodes = path_nodes(beta, 0.125 if beta.imag <= 12 else 0.5)          # G4-K.6: production converged inner_path
+        else:
+            for ui, wi in zip(u, wu):
+                nodes += [(ui * beta, (1 - ui) * beta, wi * beta), (beta + ui * (1 - beta), 1 - ui * (1 - beta), wi * (1 - beta))]
         Ka = {c: [s.T.sl[c].K(a1) for a1, _, _ in nodes] for c in s.C}; Kb = {c: [s.T.sl[c].K(a2) for _, a2, _ in nodes] for c in s.C}
         ww = np.array([2 * x_[2] for x_ in nodes])
         s.Lam = {}; s.LamAbs = {}; s.npieces = {}

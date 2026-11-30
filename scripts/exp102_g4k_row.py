@@ -8,6 +8,7 @@ import sys, os, json, time, resource, numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); _a = sys.argv[1:]; sys.argv = [sys.argv[0], "NONE"]
 exec(open(os.path.join(HERE, "exp102_g4_K1.py")).read())
 src = open(os.path.join(HERE, "exp102_g4k_sumrule.py")).read(); exec(src[src.index("def TrM_node"):src.index("def chk(")])        # TrM_node verbatim (SR)
+src = open(os.path.join(HERE, "exp102_g4k_sr_diag.py")).read(); exec(src[src.index("def TrM_conv"):src.index("L = 64; kern")])    # TrM_conv (G4-K.6: converged inner_path)
 exec(open(os.path.join(HERE, "exp102_g2w.py")).read().split("mode = sys.argv[1]")[0])                                     # A8 LR verbatim
 u_ = np.finfo(float).eps / 2; rss = lambda: resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 2 ** 30
 def Ek(lam, s):
@@ -23,7 +24,7 @@ if mode == "RUN":
     K = KT(L, W); T = X.PTorus(L, L, W); lr = LR(L, W, K.kern, T); T0 = time.time(); done = 0
     for s, w in nodes:
         if os.path.exists(fn(s)): continue
-        t = time.time(); K.set_beta(0.5 + 1j * s); rec = dict(s=s, w=w, L=L, W=W, cpts=cpts, sectors={}); pause = None
+        t = time.time(); K.set_beta(0.5 + 1j * s, path=True); rec = dict(s=s, w=w, L=L, W=W, cpts=cpts, sectors={}); pause = None
         try:
             for k in C:
                 f, lam, nmv = K.F(k, 32, v0=vrand(L, s, k, 0).reshape(-1)); rec["sectors"][str(k)] = dict(F=f, E=Ek(lam, s), mv=nmv, lam_re=lam.real.tolist(), lam_im=lam.imag.tolist())
@@ -36,7 +37,7 @@ if mode == "RUN":
         except Exception as ex: pause = f"ARPACK / numeric failure at s {s}: {ex!r}"
         if pause is not None:
             open(os.path.join(OUT, f"PAUSE_{L}_{W}.txt"), "w").write(pause + "\n"); print("PAUSE: " + pause, flush=True); sys.exit(3)
-        rec["TrM"] = float(np.real(TrM_node(lr, T, s))); rec["TB"] = float(lr.TB_node(s)); rec["sec"] = time.time() - t
+        rec["TrM"] = float(np.real(TrM_conv(lr, T, s))); rec["TB"] = float(lr.TB_node(s)); rec["sec"] = time.time() - t
         json.dump(rec, open(fn(s) + ".tmp", "w")); os.replace(fn(s) + ".tmp", fn(s)); done += 1
         Fs = sum(mult[int(k)] * v["F"] for k, v in rec["sectors"].items())
         print(f"[{(time.time() - T0) / 60:7.1f} min] L{L} W{W} s {s:8.4f}: F {Fs:+.6e}  TrM {rec['TrM']:+.6e}  TB {rec['TB']:+.6e}  mv max {max(v['mv'] for v in rec['sectors'].values())}  "

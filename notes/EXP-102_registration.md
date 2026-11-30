@@ -1381,3 +1381,26 @@
 - **Pre-condition:** control SR (G4-K.4) PASSES at L64. If it fails, the row does not launch.
 - **Reading at the end (READ):** both R2 forms per W, their difference (the sum-rule residual on this line), and the G4-K.3 criterion E_float + remainder <= 2e-6 |R2| (the remainder proxy is the last panel, as A4d's error bar). Descriptive until Sumit fixes the gate meaning.
   - derived from: G4-K.3 (1% of the A4d decision bound 2e-4).
+
+### Record: control SR at L64 (G4K_SR_L64.out/.json, G4K_SR_diag.out; 2026-11-30 07:58 IST). FAILED AS REGISTERED -> STOP; the row NOT launched
+- **As registered:** e_SR = 0.984 at W2 and W4, cpts 24 and 48 (all FAIL). The plant also FAILED (e 0.984, not about 1e-5).
+- **POST-RESULT diagnosis (1), the normalisation, my bug:** -C[TB] / (1/2 C[TrM/Ny]) = 64.000000 (W2) and 64.000719 (W4), and Ny = 64.
+  - TrM_node returns the UNnormalised Sum_k Tr X_k (SR0 verified that against dense). A8's TB_node is already per Ny. So the registered comparison's "/Ny" was one too many; the right form is 1/2 C[TrM] + C[TB] = 0.
+  - Without it: W2 at 4.99e-11 (closes), W4 at 1.12e-5 (does NOT close; stable cpts 24 -> 48).
+- **POST-RESULT diagnosis (2), W4 is the inner quadrature:**
+  - TrM with the ORIGINAL straight-path inner (npt 40, every s) against production's converged inner_path (h 0.125 to s 12, as G1 run 3 / A4e) differs at L64 W4 by 2.0e-7 / 5.3e-5 / 4.0e-5 / 1.1e-3 rel at s 1.5 / 3 / 6 / 9.
+  - With the converged path, **1/2 C[TrM] = +33.00065351187 vs -C[TB] = +33.00065351928: 2.25e-10 at W4** (cpts 24, s_max 28; 36 min).
+  - **So Fable's sum rule HOLDS on the production torus at L64, W2 (5e-11) and W4 (2.3e-10).** Grade: verified post-result, with the normalisation corrected and the converged inner.
+- **Consequence for the K route (a defect found BEFORE production):** KT.set_beta used the same npt-40 straight path at every s, so the Krylov F at W4, s >= 1.5, carried 5e-5 to 1e-3 rel quadrature error.
+  - K0 / K1 never saw it: every K control compared against a dense inner on the SAME npt-40 path, so each checked consistency, not quadrature convergence. A check that could not fire for this defect; mine.
+  - Fix (G4-K.6): the production nodes (original npt 40 for s < 1.5, inner_path beyond), plus a matvec control against dense inner_path.
+- The L64 row stays unlaunched until G4-K.6 passes and the Bridge rules.
+
+### G4-K.6 Converged inner path in the K route, registered before running
+- KT.set_beta(beta, path=True) takes its (a1, a2, ww) nodes from exp102_core.inner_path's legs: Gauss sub-panels of length <= h, 10 points, h 0.125 for s <= 12 and 0.5 beyond. Below s 1.5 it keeps the original npt 40, exactly as G1 run 3. The pole tails are unchanged.
+- TrM in the row uses the same nodes (the diagnostic's TrM_conv).
+- **k1p (gate):** at n 12, W2 and W4, s 3 and 6, all sectors, 3 vrand v: FFT X_k v (path) == dense X_k v built from exp102_core.inner_path(dense PTorus, h 0.125, 10) - B1, <= 1e-12 rel.
+  - derived from: the k1' s >= 1 registered tolerance (FFT vs dense <= 5.6e-13 there). n 12 W4's on-line pole (s 0.5527) does not enter a matvec at s 3 / 6.
+- **k1p plant (must fire):** drop the class pair with the largest Tq contribution at n 12 W4, s 3, k 1, v0.
+  - predicted impact/ratio: |Delta X v| / (1e-12 |X v|), from the FFT alone, printed before the gate in the same run. It must be >= 1e2.
+- **Path-vs-npt40 effect (descriptive):** |F(path) - F(npt 40)| / |F| at L64 W4, s 3, sector 0.

@@ -1,0 +1,7 @@
+(1) W2 cpts 24, ORIGINAL inner: |1/2 C[TrM] + C[TB]| / |C[TB]| = 4.99e-11  (ratio -C[TB] / (1/2 C[TrM/Ny]) = 64.000000)
+(1) W4 cpts 24, ORIGINAL inner: |1/2 C[TrM] + C[TB]| / |C[TB]| = 1.12e-05  (ratio -C[TB] / (1/2 C[TrM/Ny]) = 64.000719)
+(2) W4 s 1.5: TrM original npt 40 +1.826989176270e+04 vs inner_path +1.826989540067e+04: rel 2.0e-07 (6 s)
+(2) W4 s 3.0: TrM original npt 40 +9.363209325489e+07 vs inner_path +9.362714492625e+07: rel 5.3e-05 (9 s)
+(2) W4 s 6.0: TrM original npt 40 +1.597023050387e+15 vs inner_path +1.597087536574e+15: rel 4.0e-05 (14 s)
+(2) W4 s 9.0: TrM original npt 40 +4.328086989283e+18 vs inner_path +4.323209957167e+18: rel 1.1e-03 (21 s)
+(2) W4 cpts 24, CONVERGED inner_path: 1/2 C[TrM] +3.300065351187e+01 vs -C[TB] +3.300065351928e+01: rel 2.25e-10 (s_max 28.0; 2178 s)
