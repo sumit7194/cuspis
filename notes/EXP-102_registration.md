@@ -1658,3 +1658,25 @@
   - probeD carries it now. exp102_g4k_row.py gets it once the running W4 row has exited (never edit a running script). New runners import it.
   - My 30x-high E_input prediction at W2 is recorded as a miss (above).
   - The queued L128 load_wait (pid 13167, still waiting, no compute) and chain4 (pid 13367, waiting on the W4 row) were stopped by PID so the code could change; they are relaunched on the new hash.
+
+### Record: probe D at L128 W4 (G4K_probeD_L128.out; config echo "L=128 W=4 ... sectors '0/1/32'"; finished 2026-11-30 15:00 IST)
+- Sectors 0 / 1 / 32, s 0.25 / 2 / 3 / 6: d1 = 9e-16 to 1.1e-9, d2 <= 6e-14, r <= 0.04, so T32 <= 1.1e-9.
+- **DECISION (G4-K.8 rule): (A) with m* = 32.** m 32 suffices at L128 W4 as at L64. The (B) closure is validated (B1) and held in reserve, not needed.
+- Timing: about 1450-1550 s per s for 3 sectors x (m 32 + 64 + 128), about 25x L64's probe, consistent with the L128 / L64 node-time ratio (about 18-22x) plus the m 128 runs.
+- **Consequence for the packet:** the W4 cost entries are no longer a lower bound. Every row runs at m 32 (no closure overhead), at the measured pace (W2 0.6-0.86x, W4 about 0.7x of the packet projections).
+- **Fleet (19:07):** OFFICE DONE; the Mac core rule is lifted (the guards, RAM floor, pause-only and value gates still apply). Sumit may need the Mac about 22:00, so I prefer single-core launches for anything running then. The Air hold stands.
+
+### Record: the blind prediction problem statement (notes/PREDICTION_PROBLEM_dkappa.md; Bridge / Sumit side request, 2026-11-30 21:20 IST)
+- A one-page statement for Neon: the quantity (delta kappa and the k = 1 pair estimator, R_D = delta kappa / kappa_free), what is known (citations checked at source today via ar5iv / arXiv HTML, with verbatim vs extraction marked), and the hit criteria.
+- **WITHHELD from the doc (blinding; recorded here only):**
+  - every EXP-102 value (the L64 W2 R2, W4 row values, E terms, Term B, Tr M, t0, T_sad, Y, A_trace, G3 values);
+  - every earlier project value of delta kappa or R_D, including the PUBLIC ones in README.md / STATUS.md / report.md (convention-A R_D for k = 1-3; the EXP-100 delta kappa(2, 4) box values; kappa_lat / kappa_free ratios);
+  - the tuning and geometry sets beyond the definition (box sizes, c, cpts, s-lines);
+  - the sign of any partial result.
+  - The doc also does not point to the repo.
+- **Blinding caveat:** older, IR-unconverged project values ARE public in README / STATUS. A reader who finds the repo could see them. They are not the G4 number, but they could anchor a prediction. The Bridge should keep Neon off the repo for this test.
+- Citation checks today (three fetch agents):
+  - verbatim: CH07 eqs. 41 / 43 / 44, WWS17 eq. 24, BMW15 eq. 4, Petkou eq. 6.7, Tarnopolsky eq. 1.8 + fn. 1;
+  - extraction only: CH09 Table 2, WWS17 eq. 39;
+  - from references.md (2026-09-04): BWK16.
+  - Corrections the agents found to my working recollection: Tarnopolsky's journal ref is PRD 96, 025017 (not 95, 085011), and the title begins "On".
