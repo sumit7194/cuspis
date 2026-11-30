@@ -1,0 +1,11 @@
+D1 n 12 s 0.25 k 1: |Xv| 6.66e-01; dense self-diff 3.16e-15; FFT - dense 2.17e-12; FFT - dense(2) 2.17e-12; |B1 v| 1.42e+00
+D1 n 12 s 3.0 k 1: |Xv| 2.87e+04; dense self-diff 3.75e-12; FFT - dense 5.15e-10; FFT - dense(2) 5.11e-10; |B1 v| 1.51e+00
+D2 n 16 s 1 class 0: |Lam_c| 1.86e-10  vs  |K_c(1/2+i)| 1.01e+02;  |Tq(c,c)| 3.24e+03
+D2 n 16 s 1 class 1: |Lam_c| 4.10e-10  vs  |K_c(1/2+i)| 1.34e+02;  |Tq(c,c)| 3.31e+03
+D2 n 16 s 1 class 2: |Lam_c| 4.48e-10  vs  |K_c(1/2+i)| 2.28e+02;  |Tq(c,c)| 4.01e+03
+D2 n 16 s 1 class 3: |Lam_c| 6.52e-10  vs  |K_c(1/2+i)| 3.58e+02;  |Tq(c,c)| 5.52e+03
+D3 n 16 s 3 k 0: 1+lam0: m32 5.191192e-07-1.987165e-14j, m64 5.191193e-07-2.869210e-13j, dense eig 5.191196e-07-9.961854e-21j; dlog|1+lam0| (32-64) -8.68e-08; F32 - F64 +3.50e-07; F32 - dense slogdet -2.16e-07
+D3 n 16 s 3 k 1: 1+lam0: m32 5.735976e-07+7.604765e-14j, m64 5.735971e-07-5.296085e-14j, dense eig 5.735975e-07-1.103192e-20j; dlog|1+lam0| (32-64) +7.67e-07; F32 - F64 +8.01e-07; F32 - dense slogdet +8.54e-07
+D3 n 16 s 3 k 15: 1+lam0: m32 5.735977e-07+1.522073e-13j, m64 5.735977e-07-3.504146e-14j, dense eig 5.735975e-07-1.094635e-20j; dlog|1+lam0| (32-64) +5.63e-08; F32 - F64 -1.56e-07; F32 - dense slogdet +8.01e-07
+D1b n 12 s 0.25: k0: FFT-dense 2.3e-12, FFT(Lam=0)-dense 1.9e-12, FFT-FFT(Lam=0) 2.9e-12; k1: FFT-dense 2.1e-12, FFT(Lam=0)-dense 2.5e-12, FFT-FFT(Lam=0) 1.5e-12; k5: FFT-dense 9.3e-13, FFT(Lam=0)-dense 6.0e-12, FFT-FFT(Lam=0) 6.3e-12
+D1b n 12 s 3.0: k0: FFT-dense 2.9e-10, FFT(Lam=0)-dense 1.4e-03, FFT-FFT(Lam=0) 1.4e-03; k1: FFT-dense 2.7e-10, FFT(Lam=0)-dense 1.7e-03, FFT-FFT(Lam=0) 1.7e-03; k5: FFT-dense 2.7e-09, FFT(Lam=0)-dense 1.7e-03, FFT-FFT(Lam=0) 1.7e-03

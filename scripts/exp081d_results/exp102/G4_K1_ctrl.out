@@ -1,0 +1,32 @@
+k1 n 12 s 0.25: FFT matvec == dense X_k v (all sectors, 3 random v; 1e-12 rel)               FAIL  max rel 5.8e-12
+k1 n 12 s 3.0: FFT matvec == dense X_k v (all sectors, 3 random v; 1e-12 rel)                PASS  max rel 1.6e-13
+k1 n 16 s 0.25: FFT matvec == dense X_k v (all sectors, 3 random v; 1e-12 rel)               FAIL  max rel 6.1e-12
+k1 n 16 s 3.0: FFT matvec == dense X_k v (all sectors, 3 random v; 1e-12 rel)                PASS  max rel 2.5e-14
+k2 n 16 s 0.25: Krylov F (m 32) == dense slogdet F (1e-10 rel)                               PASS  rel 7.9e-13  (F -1.6266704119e+00; 66 matvecs/sector; 4 s)
+k3 n 16 s 0.25: m 32 -> 64 changes F by <= 1e-11 rel                                         PASS  rel 3.4e-15
+k4 n 16 s 0.25: dense plain tail beyond m 32 <= 1e-11 rel                                    PASS  rel 2.6e-15
+k2 n 16 s 1.0: Krylov F (m 32) == dense slogdet F (1e-10 rel)                                PASS  rel 2.6e-14  (F -9.5978937489e+01; 66 matvecs/sector; 3 s)
+k3 n 16 s 1.0: m 32 -> 64 changes F by <= 1e-11 rel                                          PASS  rel 3.0e-16
+k4 n 16 s 1.0: dense plain tail beyond m 32 <= 1e-11 rel                                     PASS  rel 1.7e-16
+k2 n 16 s 2.0: Krylov F (m 32) == dense slogdet F (1e-10 rel)                                PASS  rel 2.7e-13  (F -7.7303862110e+03; 99 matvecs/sector; 6 s)
+k3 n 16 s 2.0: m 32 -> 64 changes F by <= 1e-11 rel                                          PASS  rel 4.9e-14
+k4 n 16 s 2.0: dense plain tail beyond m 32 <= 1e-11 rel                                     PASS  rel 1.2e-15
+k2 n 16 s 3.0: Krylov F (m 32) == dense slogdet F (1e-10 rel)                                PASS  rel 7.8e-11  (F -3.8957549288e+04; 83 matvecs/sector; 5 s)
+k3 n 16 s 3.0: m 32 -> 64 changes F by <= 1e-11 rel                                          FAIL  rel 1.7e-11
+k4 n 16 s 3.0: dense plain tail beyond m 32 <= 1e-11 rel                                     PASS  rel 8.1e-12
+   near -1 sectors (min|1+lam| < 1e-5), Krylov - dense per sector, absolute: k0 -7.7e-07, k1 +8.0e-07, k2 +3.0e-07, k3 +5.4e-07, k4 -4.3e-09, k5 +4.6e-07, k6 -5.2e-08, k7 +5.9e-07, k8 -3.5e-07, k9 +3.5e-07, k10 +9.2e-08, k11 +5.1e-07, k12 -5.5e-07, k13 +3.5e-07, k14 -2.9e-07, k15 +1.1e-06
+k5 n 16 s 1: plant Lam_1 x (1 + 1e-6) makes k2 FAIL with residual >= 1e2 x tol               FAIL  rel 2.6e-14 (ratio to tol 2.6e-04)
+k2 n 24 s 0.25: Krylov F (m 32) == dense slogdet F (1e-10 rel)                               PASS  rel 8.6e-13  (F -2.8439309720e+00; 66 matvecs/sector; 10 s)
+k3 n 24 s 0.25: m 32 -> 64 changes F by <= 1e-11 rel                                         PASS  rel 1.5e-14
+k4 n 24 s 0.25: dense plain tail beyond m 32 <= 1e-11 rel                                    PASS  rel 6.6e-15
+k2 n 24 s 1.0: Krylov F (m 32) == dense slogdet F (1e-10 rel)                                PASS  rel 9.9e-13  (F -1.5066199920e+02; 66 matvecs/sector; 10 s)
+k3 n 24 s 1.0: m 32 -> 64 changes F by <= 1e-11 rel                                          PASS  rel 2.5e-15
+k4 n 24 s 1.0: dense plain tail beyond m 32 <= 1e-11 rel                                     PASS  rel 1.1e-15
+k2 n 24 s 2.0: Krylov F (m 32) == dense slogdet F (1e-10 rel)                                PASS  rel 2.0e-13  (F -1.1575716189e+04; 116 matvecs/sector; 19 s)
+k3 n 24 s 2.0: m 32 -> 64 changes F by <= 1e-11 rel                                          PASS  rel 9.4e-15
+k4 n 24 s 2.0: dense plain tail beyond m 32 <= 1e-11 rel                                     PASS  rel 3.7e-15
+k2 n 24 s 3.0: Krylov F (m 32) == dense slogdet F (1e-10 rel)                                PASS  rel 9.5e-11  (F -5.9305020855e+04; 84 matvecs/sector; 12 s)
+k3 n 24 s 3.0: m 32 -> 64 changes F by <= 1e-11 rel                                          FAIL  rel 5.2e-11
+k4 n 24 s 3.0: dense plain tail beyond m 32 <= 1e-11 rel                                     PASS  rel 2.3e-12
+   near -1 sectors (min|1+lam| < 1e-5), Krylov - dense per sector, absolute: k0 +1.5e-06, k1 +6.1e-07, k2 +7.9e-07, k3 +3.0e-07, k4 -2.0e-07, k5 +3.9e-07, k6 -4.9e-07, k7 -3.6e-07, k8 -1.3e-08, k9 +5.1e-07, k10 +2.7e-07, k11 -5.9e-08, k12 +7.7e-09, k13 -1.2e-07, k14 +2.1e-07, k15 +3.2e-07, k16 +7.6e-08, k17 -1.1e-07, k18 -1.6e-07, k19 +2.9e-07, k20 -4.7e-07, k21 +2.3e-07, k22 -1.7e-07, k23 +2.3e-06
+FAILED: ['k1 n 12 s 0.25: FFT matvec == dense X_k v (all sectors, 3 random v; 1e-12 rel)', 'k1 n 16 s 0.25: FFT matvec == dense X_k v (all sectors, 3 random v; 1e-12 rel)', 'k3 n 16 s 3.0: m 32 -> 64 changes F by <= 1e-11 rel', 'k5 n 16 s 1: plant Lam_1 x (1 + 1e-6) makes k2 FAIL with residual >= 1e2 x tol', 'k3 n 24 s 3.0: m 32 -> 64 changes F by <= 1e-11 rel']

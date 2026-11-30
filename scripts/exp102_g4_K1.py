@@ -43,7 +43,6 @@ class KT:
                 for f4, Rp, Rm, sj in poles:
                     t4 = t4 + f4 * (np.einsum('ab,cd->acbd', Rp, s.T.sl[d].K(beta - 1j * sj)) - np.einsum('ab,cd->acbd', Rm, s.T.sl[d].K(beta + 1j * sj)))
                 s.Tq[(c, d)] = t4.reshape(n2 * n2, n2 * n2)
-        s.V = {(c, d): (s.U[c][:, None] * s.U[d][None, :]).reshape(n2 * n2, -1) for c in s.C for d in s.C}
     def dB(s, k, v):
         """Ny-normalised dB_k v, v of shape (L, L)."""
         L, Ny = s.L, s.Ny; y = np.zeros((L, L), dtype=complex)
@@ -51,7 +50,8 @@ class KT:
             c = cls(r, Ny); d = cls((k - r) % Ny, Ny); Uc = s.U[c]
             Z = np.tensordot(s.Lam[c], Uc * v, axes=(1, 0))                                     # z_a = Sum_b Lam_ab U_b v
             y += np.sum(Uc * IF2(F2(Z) * s.gh[(k - r) % Ny]), axis=0)
-            Vv = s.V[(c, d)] @ v.reshape(-1); y += (s.V[(c, d)].T @ (s.Tq[(c, d)] @ Vv)).reshape(L, L)
+            V = (Uc[:, None] * s.U[d][None, :]).reshape(s.n2 * s.n2, -1)                          # on the fly (a (c, d) table is ~35 GiB at L128 W4)
+            y += (V.T @ (s.Tq[(c, d)] @ (V @ v.reshape(-1)))).reshape(L, L)
         return y / Ny
     def Xv(s, k, v): return IF2(F2(s.dB(k, v)) * s.Bih[k])
     def ritz(s, k, m, ncv=None):

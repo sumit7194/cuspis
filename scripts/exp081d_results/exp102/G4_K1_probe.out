@@ -1,0 +1,31 @@
+PROBE L 64 W 2 s 1.0: setup 0.0 s, set_beta 0.1 s, one matvec 0.02 s; k 0: F -1.167820e+01 (66 matvecs, 1 s); k 1: F -1.161736e+01 (66 matvecs, 1 s); k 16: F -5.928196e+00 (66 matvecs, 1 s); est. node (Ny/2+1 classes... all 64 sectors) 1.4 min; RSS 0.11 GiB
+Traceback (most recent call last):
+  File "/Users/sumit/Github/corner_function/scripts/exp102_g4_K1.py", line 113, in <module>
+    L, W, s = int(sys.argv[2]), int(sys.argv[3]), float(sys.argv[4]); t = time.time(); K = KT(L, W); t1 = time.time(); K.set_beta(0.5 + 1j * s); t2 = time.time()
+              ~~~^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '64 4 1.0'
+Traceback (most recent call last):
+  File "/Users/sumit/Github/corner_function/scripts/exp102_g4_K1.py", line 113, in <module>
+    L, W, s = int(sys.argv[2]), int(sys.argv[3]), float(sys.argv[4]); t = time.time(); K = KT(L, W); t1 = time.time(); K.set_beta(0.5 + 1j * s); t2 = time.time()
+              ~~~^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '64 4 3.0'
+Traceback (most recent call last):
+  File "/Users/sumit/Github/corner_function/scripts/exp102_g4_K1.py", line 113, in <module>
+    L, W, s = int(sys.argv[2]), int(sys.argv[3]), float(sys.argv[4]); t = time.time(); K = KT(L, W); t1 = time.time(); K.set_beta(0.5 + 1j * s); t2 = time.time()
+              ~~~^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '128 2 1.0'
+Traceback (most recent call last):
+  File "/Users/sumit/Github/corner_function/scripts/exp102_g4_K1.py", line 113, in <module>
+    L, W, s = int(sys.argv[2]), int(sys.argv[3]), float(sys.argv[4]); t = time.time(); K = KT(L, W); t1 = time.time(); K.set_beta(0.5 + 1j * s); t2 = time.time()
+              ~~~^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '128 4 1.0'
+Traceback (most recent call last):
+  File "/Users/sumit/Github/corner_function/scripts/exp102_g4_K1.py", line 113, in <module>
+    L, W, s = int(sys.argv[2]), int(sys.argv[3]), float(sys.argv[4]); t = time.time(); K = KT(L, W); t1 = time.time(); K.set_beta(0.5 + 1j * s); t2 = time.time()
+              ~~~^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '128 4 3.0'
+PROBE L 64 W 4 s 1.0: setup 0.1 s, set_beta 1.6 s, one matvec 0.06 s; k 0: F -3.792717e+01 (66 matvecs, 4 s); k 1: F -3.775054e+01 (66 matvecs, 4 s); k 16: F -1.408605e+01 (66 matvecs, 4 s); est. node (Ny/2+1 classes... all 64 sectors) 4.6 min; RSS 0.19 GiB
+PROBE L 64 W 4 s 3.0: setup 0.1 s, set_beta 1.6 s, one matvec 0.07 s; k 0: F -1.609311e+06 (66 matvecs, 4 s); k 1: F -1.608378e+06 (66 matvecs, 4 s); k 16: F -1.702339e+06 (66 matvecs, 4 s); est. node (Ny/2+1 classes... all 64 sectors) 4.6 min; RSS 0.19 GiB
+PROBE L 128 W 2 s 1.0: setup 0.3 s, set_beta 0.6 s, one matvec 0.18 s; k 0: F -1.194481e+01 (66 matvecs, 12 s); k 1: F -1.191472e+01 (66 matvecs, 12 s); k 32: F -6.054406e+00 (66 matvecs, 12 s); est. node (Ny/2+1 classes... all 128 sectors) 25.5 min; RSS 0.40 GiB
+PROBE L 128 W 4 s 1.0: setup 0.4 s, set_beta 6.1 s, one matvec 0.70 s; k 0: F -3.877929e+01 (66 matvecs, 47 s); k 1: F -3.873203e+01 (66 matvecs, 45 s); k 32: F -1.444071e+01 (66 matvecs, 47 s); est. node (Ny/2+1 classes... all 128 sectors) 99.0 min; RSS 0.70 GiB
+PROBE L 128 W 4 s 3.0: setup 0.3 s, set_beta 5.6 s, one matvec 0.67 s; k 0: F -1.602964e+06 (66 matvecs, 43 s); k 1: F -1.602483e+06 (66 matvecs, 43 s); k 32: F -1.744245e+06 (83 matvecs, 56 s); est. node (Ny/2+1 classes... all 128 sectors) 101.3 min; RSS 0.70 GiB

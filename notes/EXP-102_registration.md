@@ -1075,3 +1075,57 @@
   - (k3) m 32 -> 64 changes F by <= 1e-11 rel (same grid).
   - (k5) plant: Lambda_c (the linear coefficient) x (1 + 1e-6) in class 1 only. k2 must FAIL with residual >= 1e2 x tol (predicted: about 1e-6 x the class-1 linear share of F, i.e. >= 1e-8 rel).
 - **Then** PROBE: one node (s = 1) at L64 and L128, W2 and W4, giving the time per sector matvec, ARPACK steps and RSS. Root scans before any production geometry.
+
+### Record: K1 controls (G4_K1_ctrl.out; 2026-11-30 05:48 IST by `date`). FIVE REGISTERED CONTROLS FAILED -> STOP, to the Bridge
+- **As registered:**
+  - k2 PASS at all 8 (n, s): max 9.5e-11 at n 24 s 3, 7.8e-11 at n 16 s 3, <= 1e-12 elsewhere. k4 PASS at all 8.
+  - **FAIL:**
+    - k1 at s 0.25, n 12 / 16: 5.8e-12 / 6.1e-12 against 1e-12. It passes at s 3 (1.6e-13 / 2.5e-14).
+    - k3 at s 3, n 16 / 24: 1.7e-11 / 5.2e-11 against 1e-11.
+    - **k5 (the plant) FAILED to fire:** rel 2.6e-14, ratio 2.6e-4 to tol.
+  - ARPACK used 66-116 matvecs per sector at m 32.
+  - The near -1 sectors at s 3 differ Krylov - dense by up to 1.1e-6 (n 16) and 2.3e-6 (n 24) absolute. My stated expectation (1e-8 to 4e-7) was low by about 6x.
+- **POST-RESULT diagnoses (exp102_g4_K1_diag.py, G4_K1_diag.out; written after the result):**
+  - **k5, my design error:** the plant was on the LINEAR coefficient Lam_c, which is about 1e-10 at s 1 against |K| about 1e2 and |Tq| about 3e3 (D2).
+    - Consistent with A4.2: the n = 1 single-factor sum is an empty sum. At s 3, Lam is NOT negligible (forcing it to 0 moves Xv by 1.4e-3 abs; D1b), so Lam stays in the code; its analytic value is unverified.
+    - A fixed-target plant with no impact prediction is the exact slip the plants-by-impact rule exists for. Mine.
+  - **k1:**
+    - The dense side is self-consistent at s 0.25 (3e-15), which FALSIFIES my first guess (dense subtraction).
+    - The FFT - dense gap there (about 2e-12 abs, |Xv| 0.67) is the SAME size as the linear term's whole contribution at s 0.25 (FFT - FFT(Lam = 0) = 1.5-6.3e-12; D1b). That is a sum of O(|K|) pieces cancelling to about 1e-10, which the two constructions round differently.
+    - At s 3, where all terms are large, FFT == dense to 1.8e-14 rel. So no structural matvec error is seen.
+    - Grade: the size match is verified; that it is the CAUSE is partially verified.
+  - **k3 and the near -1 sectors:**
+    - The near -1 factor 1 + lambda_0 is about 5.2e-7 at s 3. Ritz (m 32), Ritz (m 64) and dense eig agree on it to about 3e-13 abs, i.e. u ||X|| (||X|| about 2.5e3) (D3).
+    - The resulting log|1 + lambda_0| spread, about 6e-7, is u ||X|| / |1 + lambda_0|: the FLOAT64 FLOOR of the problem, shared by dense, since the rounded I + X matrix carries it too.
+    - **This CORRECTS my c1 post-result reading:** slogdet is "exact" only for the rounded float64 matrix. Against the true operator, both slogdet and eig sit on the same u ||X|| / min|1 + lambda| floor (about 5e-7 per sector at s 3).
+- **FINDING: a precision horizon (descriptive; unverified beyond s 3).**
+  - min|1 + lambda| falls about e^{-2 pi s} (K0) while ||X|| grows. The float64 floor on log|1 + lambda_0| is about 1e-6 at s 3, about 1e-3 at s 4 (extrapolated) and O(1) at s 5. Beyond that the SIGN of 1 + lambda_0 is noise.
+  - **Hypothesis (UNVERIFIED):** W1's "genuine negative-det sectors of the FULL g at s >= 7.7" (n 16) are this float64 artifact, not real crossings. That bears directly on the s_max design.
+  - Proposed test: build X at one (n 12, s 6-8) node in higher precision (mpmath / flint for K and the inner sum) and read the sign.
+  - The weight at s 4 is 1.5e-10, so the floor's impact on C[g] is <= about 1e-8 abs on a per-sector O(1) error. Stated, not measured.
+- **Timing probe (descriptive; RAN WITH THE K1 CONTROLS NOT ALL PASSED; no value used; G4_K1_probe.out).**
+  - My first loop passed the arguments unsplit (zsh), so 5 tracebacks are kept in the file; no compute ran there.
+  - V is now built on the fly (a (c, d) table would be about 35 GiB at L128 W4); the re-smoke is unchanged.
+  - Per node, all sectors, m 32:
+
+    | L, W | per node | matvec | RSS |
+    |---|---|---|---|
+    | L64 W2 | 1.4 min | 0.02 s | 0.11 GiB |
+    | L64 W4 | 4.6 min (s 1 and s 3) | 0.07 s | 0.19 GiB |
+    | L128 W2 | 25.5 min | 0.18 s | 0.40 GiB |
+    | L128 W4 | 99-101 min | 0.70 s | 0.70 GiB |
+
+  - 66-83 ARPACK matvecs per sector.
+  - At L64 W4 s 3, F is about -1.6e6 per sector, so W4's near -1 floor must be measured before production.
+- **Re-cost (projection from the probe; one process; the pair W2 + W4):**
+  - L64: 6.0 min per node, so 14.4 h at 144 nodes (cpts 24 to s 12) or 7.2 h at 72 nodes (to s 3).
+  - L128: 125 min per node, so 301 h (144 nodes) or 151 h (72 nodes).
+  - The k <-> Ny - k symmetry (unverified) would halve these; 3 processes divide by about 3.
+  - So L64 is cheap (hours). L128 at 72 nodes with symmetry is about 75 h, or about 25 h on 3 processes. The 24 -> 48 doubling rule is extra.
+  - The s range should follow the precision horizon (s_max about 3-3.5) with a weight bound beyond. That is to be designed, not chosen here.
+- **Proposed amendments (need the Bridge's GO; NOT run):**
+  - **k1':** FFT == dense to 1e-12 rel at s 1 / 2 / 3, where the matvec is not dominated by the empty linear sum. At s 0.25, report the absolute gap against the linear-term size. Plus a plant that must fire: drop one class pair's Tq; k1' must fail by >= 1e2 x tol.
+  - **k3':** m 32 -> 64 at 1e-11 rel for s <= 2. At s 3, against the per-sector computed floor Sum_k u ||X_k|| / min|1 + lambda| (stated before the run).
+  - **k5':** plant BY IMPACT on Tq (which carries dB): all class pairs x (1 + 1e-6). Predicted dF / F about 1e-6, so a ratio of about 1e4 to tol; the margin is stated before the run.
+  - **k6 (new):** k <-> Ny - k symmetry at n 16 / 24, to 1e-12, before it is used to halve cost.
+  - Also an m 32 -> 64 self-check on 3 sectors at L64 and L128 in production (no dense there).
