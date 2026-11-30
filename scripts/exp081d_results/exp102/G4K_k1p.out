@@ -1,0 +1,8 @@
+k1p n 12 W2 s 3.0: FFT (inner_path nodes) == dense inner_path X v, 1e-12 rel                 PASS  max rel 1.6e-13
+k1p n 12 W2 s 6.0: FFT (inner_path nodes) == dense inner_path X v, 1e-12 rel                 PASS  max rel 1.6e-13
+PRE k1p plant: drop pair (1, 2) at n 12 W4 s 3 k 1 v0: predicted ratio 2.4e+11
+k1p n 12 W4 s 3.0: FFT (inner_path nodes) == dense inner_path X v, 1e-12 rel                 FAIL  max rel 1.7e-10
+k1p plant drop (1, 2) must fire >= 1e2 x tol (predicted 2.4e+11)                             PASS  ratio 2.4e+11
+k1p n 12 W4 s 6.0: FFT (inner_path nodes) == dense inner_path X v, 1e-12 rel                 FAIL  max rel 1.3e-08
+descriptive L64 W4 s 3 sector 0: F npt40 -1.6093114124e+06 vs path -1.6093066922e+06: rel 2.9e-06 (17 s incl. set_beta)
+FAILED: ['k1p n 12 W4 s 3.0: FFT (inner_path nodes) == dense inner_path X v, 1e-12 rel', 'k1p n 12 W4 s 6.0: FFT (inner_path nodes) == dense inner_path X v, 1e-12 rel']
