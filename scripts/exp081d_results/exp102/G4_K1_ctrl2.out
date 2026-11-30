@@ -1,0 +1,31 @@
+k1' n 12 s 0.25: |FFT - dense| <= c u |y_abs| + 10 u |Xv| (derived, abs)                     FAIL  max gap / bound 4.83e+00
+k1' plant (drop pair (0, 1)) must fire >= 1e2 x bound (predicted 1.5e+11)                    PASS  ratio 1.5e+11
+k1' n 12 s 1.0: FFT == dense, 1e-12 rel                                                      PASS  max rel 3.6e-13
+k1' n 12 s 2.0: FFT == dense, 1e-12 rel                                                      PASS  max rel 2.1e-13
+k1' n 12 s 3.0: FFT == dense, 1e-12 rel                                                      PASS  max rel 1.6e-13
+k1' n 16 s 0.25: |FFT - dense| <= c u |y_abs| + 10 u |Xv| (derived, abs)                     FAIL  max gap / bound 5.88e+00
+k1' n 16 s 1.0: FFT == dense, 1e-12 rel                                                      PASS  max rel 5.6e-13
+k1' n 16 s 2.0: FFT == dense, 1e-12 rel                                                      PASS  max rel 5.4e-14
+k1' n 16 s 3.0: FFT == dense, 1e-12 rel                                                      PASS  max rel 2.5e-14
+k2 n 16 s 0.25: Krylov F == dense slogdet F (1e-10 rel; unchanged)                           PASS  rel 7.9e-13 (derived 2 floor + tail would be 2.2e-14, descriptive)
+k3' n 16 s 0.25: |F32 - F64| <= 2 Sum u||X||/min|1+lam| + 2 tail (abs)                       PASS  |dF| 7.11e-15 vs 3.50e-14
+k2 n 16 s 1.0: Krylov F == dense slogdet F (1e-10 rel; unchanged)                            PASS  rel 2.6e-14 (derived 2 floor + tail would be 1.3e-14, descriptive)
+k3' n 16 s 1.0: |F32 - F64| <= 2 Sum u||X||/min|1+lam| + 2 tail (abs)                        PASS  |dF| 9.95e-14 vs 1.21e-12
+k2 n 16 s 2.0: Krylov F == dense slogdet F (1e-10 rel; unchanged)                            PASS  rel 2.7e-13 (derived 2 floor + tail would be 2.8e-12, descriptive)
+k3' n 16 s 2.0: |F32 - F64| <= 2 Sum u||X||/min|1+lam| + 2 tail (abs)                        PASS  |dF| 1.46e-09 vs 2.14e-08
+k2 n 16 s 3.0: Krylov F == dense slogdet F (1e-10 rel; unchanged)                            FAIL  rel 1.1e-10 (derived 2 floor + tail would be 1.6e-09, descriptive)
+k3' n 16 s 3.0: |F32 - F64| <= 2 Sum u||X||/min|1+lam| + 2 tail (abs)                        PASS  |dF| 1.16e-06 vs 6.23e-05
+k6 n 16 s 0.25: dense |(X_k - X_(Ny-k)) v| <= 2 x k1' bound                                  PASS  max / bound 3.45e-03
+k6 n 16 s 3.0: dense |(X_k - X_(Ny-k)) v| <= 2 x k1' bound                                   PASS  max / bound 2.47e-02
+k2 n 24 s 0.25: Krylov F == dense slogdet F (1e-10 rel; unchanged)                           PASS  rel 8.6e-13 (derived 2 floor + tail would be 4.5e-14, descriptive)
+k3' n 24 s 0.25: |F32 - F64| <= 2 Sum u||X||/min|1+lam| + 2 tail (abs)                       PASS  |dF| 3.60e-14 vs 1.27e-13
+k2 n 24 s 1.0: Krylov F == dense slogdet F (1e-10 rel; unchanged)                            PASS  rel 9.9e-13 (derived 2 floor + tail would be 1.8e-14, descriptive)
+k3' n 24 s 1.0: |F32 - F64| <= 2 Sum u||X||/min|1+lam| + 2 tail (abs)                        PASS  |dF| 3.69e-13 vs 2.68e-12
+k2 n 24 s 2.0: Krylov F == dense slogdet F (1e-10 rel; unchanged)                            PASS  rel 1.5e-13 (derived 2 floor + tail would be 3.1e-12, descriptive)
+k3' n 24 s 2.0: |F32 - F64| <= 2 Sum u||X||/min|1+lam| + 2 tail (abs)                        PASS  |dF| 7.86e-10 vs 3.54e-08
+k5' plant Tq x (1 + 1e-6) at 24_2.0: k2 must FAIL >= 1e2 x tol, within x2 of predicted 8.0e-06 PASS  rel 7.97e-06 (ratio to tol 8.0e+04; / predicted 1.00)
+k2 n 24 s 3.0: Krylov F == dense slogdet F (1e-10 rel; unchanged)                            FAIL  rel 1.2e-10 (derived 2 floor + tail would be 1.7e-09, descriptive)
+k3' n 24 s 3.0: |F32 - F64| <= 2 Sum u||X||/min|1+lam| + 2 tail (abs)                        PASS  |dF| 2.52e-06 vs 9.98e-05
+k6 n 24 s 0.25: dense |(X_k - X_(Ny-k)) v| <= 2 x k1' bound                                  PASS  max / bound 8.73e-03
+k6 n 24 s 3.0: dense |(X_k - X_(Ny-k)) v| <= 2 x k1' bound                                   PASS  max / bound 3.63e-02
+FAILED: ["k1' n 12 s 0.25: |FFT - dense| <= c u |y_abs| + 10 u |Xv| (derived, abs)", "k1' n 16 s 0.25: |FFT - dense| <= c u |y_abs| + 10 u |Xv| (derived, abs)", 'k2 n 16 s 3.0: Krylov F == dense slogdet F (1e-10 rel; unchanged)', 'k2 n 24 s 3.0: Krylov F == dense slogdet F (1e-10 rel; unchanged)']

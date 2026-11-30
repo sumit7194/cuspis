@@ -1164,3 +1164,24 @@
   - New rule: place k5' at the largest predicted |dF / F| among (n, s) with eps_lin = max_j |1e-6 lambda_j / (1 + lambda_j)| <= 1e-2.
     - derived from: the second-order term is about eps_lin / 2 of the first, so the prediction holds to about 0.5%, well inside the registered factor-2 window.
     - predicted impact/ratio: printed by PRECHECK2b; expected (24, 2) at about 8e4, where eps_lin is about 1e-6 / 2e-4 = 5e-3.
+
+### Record: K1 amended controls (G4-K.2b; G4_K1_ctrl2.out; 2026-11-30 06:02 IST). FOUR REGISTERED FAILS -> STOP, to the Bridge
+- **PASS:**
+  - k1' at s 1 / 2 / 3 (<= 5.6e-13 rel).
+  - **k1' plant fired at ratio 1.5e11, exactly its prediction (1.5e11).**
+  - k3' at all 8 (n, s), e.g. s 3: |dF| 1.2e-6 / 2.5e-6 against 6.2e-5 / 1.0e-4. At s 3 the derived floor is about 40-50x the observed difference: loose, stated.
+  - **k5' fired at rel 7.97e-6 = 1.00 x its prediction** (ratio to tol 8.0e4).
+  - k6 symmetry at <= 3.6e-2 of its bound, so the k <-> Ny - k halving is cleared for use.
+  - k2 PASS at s <= 2.
+- **FAIL:**
+  - k1' at s 0.25, n 12 / 16: gap / derived bound 4.83 / 5.88.
+  - k2 at s 3, n 16 / 24: 1.1e-10 / 1.2e-10 against the registered (not derived) 1e-10. The SAME gate passed in the first K1 run at 7.8e-11 / 9.5e-11: ARPACK's random start vector makes it vary run to run.
+- **POST-RESULT diagnoses (exp102_g4_K1_diag2.py, G4_K1_diag2.out):**
+  - **k1':**
+    - My next hypothesis, that the bound omitted B1's conditioning, is FALSIFIED: cond(B1_k) <= 1.8, and the B1^-1 path carries <= 1.2e-15 of the gap.
+    - The whole gap is in dB: |dB_FFT - dB_dense| is 1-4e-13 abs, about 5e-12 of |dB v|, amplified about 8x by B1^-1.
+    - **D2b (decisive for location):** a dense REFORMULATED dB, built from the same Lam / Tq pieces with no G0 o G0 background, matches the FFT matvec to 4e-17 to 4e-16. It differs from the ORIGINAL dense route (inner - B1) by 1.5-5.6e-13, which is the gap.
+    - So the excess is in the original dense construction, i.e. the reference: it sums the O(1) G0 o G0 background over 80 nodes and FFTs it over the sector axis before subtracting B1. My derived bound covered only the linear-term pieces. Location verified (D2b); the exact rounding mechanism unverified.
+    - Caveat: D2b checks FFT arithmetic against the same pieces. The decomposition algebra is checked by k1' at s >= 1 and by both plants.
+  - **k2 at s 3:** it sits on the float64 floor. The derived 2 floor + tail is 1.6e-9 / 1.7e-9 rel, 15x the registered 1e-10. Fix for reproducibility: a SEEDED ARPACK start vector (v0) from now on.
+- **Status:** K1 as a gate is FAILED as registered (4 of 31). Every FAIL has a located cause, and no FFT / Krylov defect is seen. The route's correctness rests on k1' at s >= 1, k2 at s <= 2, k3', both plants firing at 1.00 x prediction, and D2b.
