@@ -1,0 +1,2 @@
+CONFIG (as parsed): L=128 W=4
+L128 W4: KT 1 s, LR 357 s, set_beta(path, s 3) 40 s, TrM+TB 26 s, one sector F (m 32) 64 s (66 matvecs); PEAK RSS 0.76 GiB

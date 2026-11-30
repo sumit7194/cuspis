@@ -1,0 +1,8 @@
+L64 W2 measured: [0,0.5] 24 nodes x 0.74 min; [0.5,1.5] 24 nodes x 0.83 min; [1.5,3] 24 nodes x 0.78 min; [3,6] 24 nodes x 0.87 min; [6,9] 24 nodes x 0.89 min  -> row 1.64 h
+L64 W4 measured: [0,0.5] 24 nodes x 2.75 min; [0.5,1.5] 24 nodes x 2.77 min; [1.5,3] 24 nodes x 3.89 min; [3,6] 24 nodes x 3.17 min; [6,9] 24 nodes x 4.90 min; [9,12] 24 nodes x 5.40 min; [12,16] 24 nodes x 5.02 min  -> row 11.16 h
+node-time L-exponent (measured L64 -> L128 at s 1): W2 4.19, W4 4.44; probe D L128/L64 per-s time ratio about 11 (1450 s vs 130 s, 3 sectors, m 32+64+128)
+L64: W2    1.6 h, W4   11.2 h, pair   12.8 h single-process  (MEASURED)
+L96: W2    9.0 h, W4   67.6 h, pair   76.5 h single-process  (projected: L64 measured per-panel x measured L-exponent)
+L128: W2   29.9 h, W4  242.5 h, pair  272.4 h single-process  (projected: L64 measured per-panel x measured L-exponent)
+(i) 64 + 128: remaining (L64 done) 272 h single = 11.4 d on 1 proc, 5.7 d on 2, 3.8 d on 3; + the 24->48 doubling on L64 (about 2 x 12.8 h)
+(iii) 64 + 96 + 128: remaining (L64 done) 349 h single = 14.5 d on 1 proc, 7.3 d on 2, 4.8 d on 3; + the 24->48 doubling on L64 (about 2 x 12.8 h)

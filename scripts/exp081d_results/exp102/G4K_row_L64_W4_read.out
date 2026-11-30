@@ -1,0 +1,5 @@
+CONFIG (as parsed): mode='READ' L=64 W=4 seg='0/0.5/1.5/3/6/9/12/16' cpts=24 m=32
+   cancellation factor Sum w|F| / |Sum w F| = 1.00
+   sum-rule consistency on this line |R2a - R2b| / |R2a| = 2.0e-10 -> OK
+L64 W4 line (0.0, 0.5, 1.5, 3.0, 6.0, 9.0, 12.0, 16.0) cpts 24 (unnormalised; / Ny -5.804540053417e-01): R2 = 1/2 C[g - TrM] = -3.714905634187e+01;  Term B + 1/2 C[g] = -3.714905634928e+01 (diff +7.41e-09 = 1/2 C[TrM] + C[TB] on this line -7.41e-09)
+   E_float 3.00e-06; E_input 6.17e-08; last-panel |1/2 C| 7.78e-15 (remainder proxy); criterion (G4-K.7) E_float + E_input + last <= 2e-6 |R2|: 8.24e-08 -> PASS

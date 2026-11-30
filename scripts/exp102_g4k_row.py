@@ -14,9 +14,11 @@ u_ = np.finfo(float).eps / 2; rss = lambda: resource.getrusage(resource.RUSAGE_S
 def Ek(lam, s):
     nx = float(np.max(np.abs(lam))); r = u_ * nx / np.abs(1 + lam)
     return float(np.sum(np.where(r <= 0.1, r, abs(np.log(u_ * nx)) + 20 * s)))
+part = None
+if "--part" in _a: j = _a.index("--part"); part = tuple(int(x) for x in _a[j + 1].split("/")); _a = _a[:j] + _a[j + 2:]       # --part i/n (G4-K.5c)
 mode, L, W = _a[0], int(_a[1]), int(_a[2]); seg = tuple(float(x) for x in _a[3:]); cpts = 24
 sys.path.insert(0, os.path.join(HERE, "..", "tools")); from runcfg import check                                    # config echo + assert (Bridge mechanism)
-check(requested=dict(mode=_a[0], L=_a[1], W=_a[2], seg="/".join(_a[3:])), parsed=dict(mode=mode, L=L, W=W, seg="/".join(f"{x:g}" for x in seg), cpts=cpts, m=32), label=os.environ.get("RUN_LABEL", ""))
+check(requested=dict(mode=_a[0], L=_a[1], W=_a[2], seg="/".join(_a[3:])), parsed=dict(mode=mode, L=L, W=W, seg="/".join(f"{x:g}" for x in seg), cpts=cpts, m=32, part="-" if part is None else f"{part[0]}/{part[1]}"), label=os.environ.get("RUN_LABEL", ""))
 OUT = os.path.join(HERE, "exp081d_results", "exp102", "g4k_row", f"L{L}_W{W}"); os.makedirs(OUT, exist_ok=True)
 nodes = X.cline_nodes(cpts, seg); Ny = L; C = sorted({cls(p, Ny) for p in range(Ny)}); mult = {c: sum(1 for p in range(Ny) if cls(p, Ny) == c) for c in C}
 fn = lambda s: os.path.join(OUT, f"node_c{cpts}_s{s:.12f}.json")
@@ -24,7 +26,9 @@ if mode == "RUN":
     PROJ = {2: 1.24, 4: 4.07}[W]                                                         # min per node, packet projection (truncated line, cpts 24)
     chk_s = sorted({min(nodes, key=lambda nw: abs(nw[0] - t))[0] for t in (3.0, 6.0, 9.0) if t <= seg[-1]} | {nodes[-1][0]})
     K = KT(L, W); T = X.PTorus(L, L, W); lr = LR(L, W, K.kern, T); T0 = time.time(); done = 0
-    for s, w in nodes:
+    mine = nodes if part is None else nodes[part[0]::part[1]]                               # interleaved subset: balances s across processes
+    for s, w in mine:
+        if os.path.exists(os.path.join(OUT, "STOP_REQUESTED")): print("STOP_REQUESTED found: pausing at a node boundary (checkpointed)", flush=True); sys.exit(0)
         if os.path.exists(fn(s)): continue
         t = time.time(); K.set_beta(0.5 + 1j * s, path=True); rec = dict(s=s, w=w, L=L, W=W, cpts=cpts, sectors={}); pause = None
         try:

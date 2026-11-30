@@ -1754,3 +1754,165 @@
 - Node-time ratio: mean about 1.0x, max 1.69x at large s, where matvecs run up to 304. RSS peak 0.43 GiB. No PAUSE, no ARPACK failure.
 - Self-checks (|F64 - F32| / tol) at s 3 / 6 / 9 / 16: <= 0.057 / 0.0 / 0.019 / 0.007. All pass.
 - The row runner now carries runcfg (its own runner-level must-refuse: a W4 label over parsed W2 is REFUSED). EINPUT2 64 4 and READ 64 4 follow through load_wait + the guard.
+
+## G4-K packet COST UPDATE (2026-11-30 22:31 IST; G4K_costtable.out). Replaces the earlier projection table
+- **Measured (L64, cpts 24, truncated line, m 32, k6 halving, 1 process):** W2 1.64 h, W4 11.16 h.
+  - Per-panel mean node times: W2 0.74-0.89 min; W4 2.75 / 2.77 / 3.89 / 3.17 / 4.90 / 5.40 / 5.02 min on [0,.5] / [.5,1.5] / [1.5,3] / [3,6] / [6,9] / [9,12] / [12,16].
+- **Projection to L96 / L128:** L64's measured per-panel node times x an L-scaling of node time.
+  - derived from: (a) the s = 1 node probe L64 -> L128 (exponents W2 4.19, W4 4.44: the UPPER estimate); (b) probe D's measured L128 / L64 per-s time ratio of about 11 (the LOWER estimate for W4); per-panel structure from this row (Bridge lesson).
+
+  | Row (pair, single-process) | Upper (a) | Lower (b) |
+  |---|---|---|
+  | L96 | 76.5 h | 52 h |
+  | L128 | 272 h | 141 h |
+
+  - Lower (b) is exact arithmetic: exponent log2(11) = 3.46, so L96 = 12.8 h x 4.07 and L128 = 12.8 h x 11.
+
+- **Totals remaining (L64 done), wall time:**
+
+  | Option | Upper (a), 1 / 2 / 3 processes | Lower (b), 1 / 2 / 3 processes |
+  |---|---|---|
+  | (i) 64 -> 128 | 11.4 / 5.7 / 3.8 d | 5.9 / 2.9 / 2.0 d |
+  | (iii) 64 / 96 / 128 | 14.5 / 7.3 / 4.8 d | 8.0 / 4.0 / 2.7 d |
+
+  - The 24 -> 48 doubling on L64 adds about 25 h single (both W, at cpts 48 about 2x).
+  - RAM <= 0.7 GiB per process at L128. Rows split by nodes across processes (independent, checkpointed).
+- **The W4 entries are no longer a lower bound:** probe D at L64 and L128 says m 32 suffices.
+- **First thing a launch would measure:** L128 W4 node times per panel at the 25% check-in, to choose between (a) and (b).
+- **Neon's LOOPED prediction (account 2, Python allowed) READ at 2026-11-30 23:27 IST** (Bridge request). The G4 readings remain rule-fixed; table rows are deferred.
+
+### Record: grades of Neon's LOOPED run (account 2, Python allowed), 2026-11-30 23:28 IST, to the Bridge, NOT to Neon
+- **(1) Controls and machinery:**
+  - Watson G(0) = 0.252731009858663: RIGHT. Its finite-L law G_L = W/2 - 0.225785/L predicts our measured L64 value EXACTLY (0.249203; grade_neon_C0_L64.out).
+  - F_s and delta F = -zeta(3)/(8 pi^2): RIGHT (Tarnopolsky, verified today).
+  - The free kappa_1 Peschel values 0.040420 (2,4) / 0.040028 (4,8) and the free Renyi kappa_n(2,4): plausible, NOT checked by me (we never computed lattice free Renyi strips).
+  - The Z_n block-diagonalisation: RIGHT in structure (our y-sector convolution is the same Parseval structure; its L = 4 brute-force check is its own).
+  - **The counterterm delta(1/g_c)_true = -(2/V) Sum G~^2 [Sigma(k) - Sigma(0)]: RIGHT, and it IS our Gate 0(a) c formula** in a different B normalisation. Its L = 12 / 64 values -0.05323 / -0.09919 agree with ours (G0.out c(12) = -0.0532253; A8 cA(64) = -0.0991860). Its L -> infinity value -0.1153 is an extrapolation, not equal to our stored c(384) = -0.11411.
+  - **The saddle treatment AGREES with our Gate 0(b) structure:** the linear response's IR-finite piece cancels the counterterm, leaving -Sigma(0) Sum delta G_n, which pairs with the mass shift inside 1/2 Tr log B_n[0]. That is our uniform Lambda = Sigma~1(0)/4 pairing against the t0 (beta = 0) sector. Same scheme content, different bookkeeping.
+  - Its KILLED items match our record: "bare bubble without the saddle" gives O(L) growth (our EXP-101 IR growth of the separate pieces); the naive counterterm's -Sigma(0) IR piece (our Sigma - Sigma(0) subtraction).
+- **(2) The n = 2 Renyi number:** our production code is n -> 1 (C-line) only. It has inner(n, beta) for the replica blocks, but its saddle is LINEAR response (T_sad); integer n = 2 needs the NONLINEAR saddle.
+  - What it would take: a dense n = 2 replica solver on our PTorus slices (W2 / W4, L 8..32).
+    - (a) Newton on the gap equation G_2[lambda](r, r) = G_1(0, 0), with a diagonal lambda(x, t) potential plus the twist (dense per y-sector; Woodbury no longer suffices);
+    - (b) the Z_2 blocks B^(0) = 1/2 (G_0 o G_0 + G_1/2 o G_1/2) and B^(1/2) = G_0 o G_1/2, with no path integral at integer n;
+    - (c) F_2 = 1/2 Sum log det B - counterterm x Sum lambda - 2 F_1;
+    - (d) the W pair and the L-extrapolation, in our zero-mode-excluded scheme (its Scheme 1-like).
+  - Cost: code about 3-4 h; compute below 1 h up to L 24, about 1-2 h at L 32 (peak about 3 GiB, n^5 dense; L 48 dense about 23 GiB, out of reach without a structured route).
+  - It would be a genuine two-implementation check of the counterterm + saddle structure, NOT of our C-line n -> 1 continuation.
+- **(3) The 60 / 100 premise error: FIXED by the looped run.** It keeps the saddle shift, and its attack waves killed both the "bare bubble" premise and the naive counterterm, i.e. exactly the 60 / 100-pass error. The attack waves did their job.
+- **(4) Table rows:** deferred, beside the 60 / 100 rows.
+  - Note: its k = 1 interval [-1.05, -0.35] is an n -> 1 extrapolation from n = 2..5, and it says so, having killed naive 1/n and Pade extrapolation on the free control.
+- **(5) New and correct for me:**
+  - the explicit n-dependence of R_D(n) (|R_D| grows as n decreases), with a physical mechanism (the nonlinear saddle gaps the strip at larger n). We never computed Renyi; it is plausible and NOT verified by me.
+  - the three-scheme bracketing as an IR-systematics method (worth adopting for any n = 2 cross-check);
+  - the clean statement that even the free Renyi kappa_2(2,4) sits about 32% below kappa_2(12,24), a strong k = 1 lattice-artifact warning for Renyi (n -> 1 is much milder: about 2%).
+  - Not new: the counterterm form (our Gate 0(a) came from an earlier Neon read), the Watson / S^3 controls.
+- **(6) Leak check:** I searched all notes / *.md / EXP-102 outputs and TheBridge/fleet for its intermediate numbers (-0.1153, -0.09919, -0.08553, -0.05323, 0.225785, its G_L values, its kappa values, its n = 2 table). There are NO exact string matches outside its own file, except two substring false positives ("0.1153" inside "0.11539" in report.md; "0.0085" inside "-0.008514").
+  - Its L = 12 / 64 counterterm values AGREE with our G0.out / A8 values to its 4 significant figures, as any correct computation of the same deterministic lattice sum must.
+  - Caveat: the counterterm FORMULA originated with Neon in an earlier referee read (Gate 0(a) "Neon's delta(1/g_c)"), so the form is not independent; only the computed numbers can be.
+  - I cannot see the referee packets themselves; the Bridge should check whether c(12) / cA(64) / G0 numbers were ever relayed.
+
+### G4-K.5c The L128 production rows on the Air, registered before running (2026-11-30 23:42 IST; Bridge approval in principle; final go after this is read)
+- **What:** SRc at L128 (W2, W4; G4-K.4b, unchanged: tol 1e-8, plant C[TB] x (1 + 1e-5)), then the L128 rows W2 + W4.
+  - derived from: the G4-K.4b registration (the A1.3 identity tolerance); predicted impact/ratio: e = 1e-5 by construction, ratio 1e3 to tol (G4-K.4b).
+  - The rows: truncated line (W2 to s 9, W4 to s 16), cpts 24, m 32 (probe D at L128: (A) m* 32), the converged inner path, seeded v0, per-node self-checks at s 3 / 6 / 9 / last, E_float / E_input (G4-K.7b) / READ (shared sums helper).
+  - Runner exp102_g4k_row.py with --part i/4 (interleaved node subsets) and a cooperative STOP_REQUESTED file (exit at the next node boundary: a pause; nodes are checkpointed). runcfg echoes and asserts L, W, the line, cpts, m and the part.
+- **Order (Bridge):**
+  - (1) chain5 done;
+  - (2) code (SRC L / W args, --part, STOP) committed;
+  - (3) this registration;
+  - (4) the commit, deploy list and memory plan to the Bridge, then the go;
+  - (5) SRc on the Air only after ansatz's B2-7 lanes have ENDED (PIDs gone, not just the time);
+  - (6) SRc PASS, then the rows. If SRc FAILS: report, no rows.
+- **Resources (measured on the Mac, G4K_mem128_W4.out):** one L128 W4 process peaks at 0.76 GiB RSS.
+  - 4 row processes = 3.0 GiB, 3.65 GiB with 20%, inside the Air's about 5 GiB. memory_pressure is checked at launch.
+  - SRc: 2 processes (W2, W4), <= 0.8 GiB each.
+- **Value gate (Bridge, in full; the run is over 12 h):**
+  - **Pilot on the Air under REAL concurrency:** all 4 row processes start together. The projection is rebuilt from their first 2 completed nodes each, at the Air's throttled pace, NOT from the Mac's 69 min per node.
+    - If that pilot projection (with the L64 per-panel profile) puts the UPPER case past the Thu 3 Dec 23:59 hand-back, I say so and the Bridge decides (checkpoints make running on safe).
+  - **Outside view (our previous projections against actual):**
+    - the W2 prep: 52 min projected, 51.5 min actual;
+    - the L64 W2 row: 2.5 h projected, 1.64 h actual (0.66x);
+    - the L64 W4 row: 11.4 h projected, 11.16 h actual (0.98x overall), but large-s nodes up to 1.69x (the flat per-node model was wrong; fixed by per-panel modelling);
+    - RAM projections missed twice (G3 n512 +22%; W2 prep +18% over the margin), fixed by the max(fit, structural) + 20% rule;
+    - so per-node time models are now per panel, and the Air adds an unmeasured throttling factor, hence the pilot.
+    - **Bridge data point:** ansatz's B2-7 on the Air ran about 1.5x slower per cell with 7 of 8 cores busy than single-lane. Applied to the central 200-225 h single-process: x 1.5 / 4 processes = 75-84 h wall, OVER the Bridge's 72 h limit (the lower bracket of 141 h gives about 53 h).
+    - **Mitigations offered BEFORE launch (Bridge's choice):**
+      - (a) run W4 (the long row; about 75% of the cost) on the Air and W2 (about 25-30 h single) on the Mac at 1 core;
+      - (b) 5 Air processes if memory allows (5 x 0.76 x 1.2 = 4.6 GiB, tight);
+      - (c) run as is, and let the pilot pace decide at the 2-node mark;
+      - (d) anything past the 72 h / hand-back pauses and resumes on the Mac (checkpointed).
+  - **Premortem, most likely first:**
+    - (1) Air throttling under 4 sustained cores makes nodes 1.5-2x slower than the Mac; the hand-back then interrupts.
+    - (2) SRc fails at L128 (e.g. the residue-input floor or the inner path at larger L); no rows.
+    - (3) Large-s ARPACK at L128 needs more matvecs than at L64 (up to 300+), lengthening the last panels.
+    - (4) Memory pressure with tabula's leg plus 4 processes.
+    - (5) A deploy mismatch (content / mode): the guard and runcfg refuse.
+- **Stop rules:**
+  - The pause-only stop date is Thu 3 Dec 23:59 IST (the hand-back): STOP_REQUESTED is written at 23:30 so every process exits at its next node boundary; any process still running at 23:59 is reported.
+  - The 25% check-in comes after about 25% of each process's nodes: pilot-vs-actual pace, RSS, self-checks, ARPACK, Air load / thermal.
+  - Pause (STOP file) on any control FAIL, non-finite F or ARPACK failure. Total wall must stay under about 72 h (Bridge); longer goes to Sumit.
+- **Resume plan:** the node JSONs (g4k_row/L128_W*/node_*.json) are copied back to the Mac (rsync, checksums verified). The same runner at the same commit resumes, skipping existing nodes. The Mac's guards and core rules apply then.
+- **Control coverage** (this run):
+
+| control | L128 W2 | L128 W4 |
+|---|---|---|
+| root scan (A6.1) | clean (G4K_rootscan) | clean (G4K_rootscan) |
+| sum rule SRc (G4-K.4b) | runs first (gate) | runs first (gate) |
+| m 32 sufficiency (probe D) | covered by W4 (W2 tail exponential, K0) | probe D L128: (A) m* 32 |
+| matvec vs dense / HP (k1', k1'', k1p) | n-independent unit check | n-independent unit check |
+| in-row self-check m 32 -> 64 | s 3 / 6 / 9 / last | s 3 / 6 / 9 / last |
+| E_float / E_input (G4-K.7b) | per row | per row |
+| sum-rule consistency in READ (helper flag) | per row | per row |
+| runcfg config assert | every process | every process |
+
+- The plants are unchanged from their registrations; predicted impact/ratio: as registered in G4-K.4b (SRc plant ratio 1e3) and G4-K.2b / G4-K.6.
+- **Bridge (23:42):** leak check (b) found no hits for -0.0532253 / -0.0991860 / -0.11411 / 0.249203 in any Bridge prompt file or transcript (the earliest scratchpads are gone). The n = 2 cross-check is APPROVED IN PRINCIPLE, sequenced AFTER the L128 launch, as a separate script, registered first (procedure, three-scheme bracketing, L range, an agreement rule derived from both error bars, the controls; stated NOT blind).
+
+### G4-R2 The n = 2 Renyi cross-check against Neon's looped run, registered before any code (2026-11-30 23:43 IST; Bridge approval in principle; after the L128 launch)
+- **NOT BLIND:** I have seen Neon's numbers (delta kappa_2(2,4) = -0.0085 +/- 0.0020; its per-L table). The protection is this pre-registered procedure and agreement rule.
+- **Purpose:** a two-implementation check of the O(N^0) counterterm + saddle structure at integer n = 2. It does NOT check our C-line n -> 1 continuation.
+- **Separate script** (scripts/exp102_renyi2.py). It does not touch the row runner.
+- **Procedure:**
+  - The L x L x L torus as our PTorus dense slices ((x, t) periodic, Ny = L y-sectors). Strip W = 2, 4 on the middle t-link, as production.
+  - The Z_2 replica blocks: a in {0, 1/2} (twist z = +1, -1 on the cut links).
+  - **Nonlinear saddle:** lambda(x, t) (y-independent, replica-symmetric), solved by Newton on the gap equation (1/Ny) Sum_k 1/2 Sum_a G^(a)_k[lambda](r, r) = G_1(r, r), to a residual <= 1e-12 (derived from: see c3). The Jacobian is -(1/Ny) Sum_k 1/2 Sum_a G^(a)_k o G^(a)_k.
+  - F_2^(0) = 1/2 Sum_k [log det B^(0)_k + log det B^(1/2)_k] at lambda*, with B^(0) = 1/2 (G^(0) o G^(0) + G^(1/2) o G^(1/2)) and B^(1/2) = G^(0) o G^(1/2) (the y-sector convolution as production). Then minus 1/2 delta(1/g_c) x n Sum lambda*, minus 2 F_1^(0).
+  - S_2^(0) = -(F_2^(0) - 2 F_1^(0)) / (2 - 1), and delta kappa_2(2,4) = -(S(2) - S(4)) / (1/2 - 1/4) per unit y-length (the sign conventions are checked by control c1).
+  - **Three IR / counterterm schemes, as the looped run:**
+    - S1: the zero mode excluded, counterterm c(L) at the same L (our c_of_n);
+    - S2: the zero mode excluded, counterterm c(infinity);
+    - S3: an explicit IR mass m0^2 = 1/L^2, with no projection and a counterterm at that mass.
+  - **L range:** 8, 10, 12, 16, 20, 24, and 32 if the RAM rule (max(fit, structural n^5) + 20%) projects <= 4 GiB free left.
+  - **Extrapolation per scheme:** a + b/L + c/L^2 on three windows (L 8-16, 10-20, 12-24 / 12-32). The scheme value = the median window. sigma_ours = half the full spread over schemes and windows.
+- **Agreement rule (fixed now):** AGREE if |dk_2(ours) - (-0.0085)| <= 2 sqrt(sigma_ours^2 + 0.0020^2); otherwise DISAGREE, reported with the per-scheme tables.
+  - derived from: both error bars combined in quadrature at 2 sigma (Neon's +/- 0.0020 and our scheme / window spread).
+- **Controls that can fail:**
+  - **(c1) Free control:** the free Renyi kappa_2^free(2,4) at L 8-24 from the same code (the n = 2 free part F_2^free = -1/2 log det G-blocks), against Neon's per-L free table (0.098547 at L8 ... 0.036346 at L24). Agree to <= 1e-6 rel per L if the IR schemes coincide.
+    - derived from: deterministic lattice sums in float64 (about 1e3 u accumulated). A mismatch is first diagnosed as a scheme / zero-mode difference before anything else.
+  - **(c2) Counterterm:** the script's c(L) == our G0.out c_of_n(L) (c(12) = -0.0532253...) to 1e-12 rel.
+    - derived from: the same formula in float64; G0 matched Neon's formula to 1e-10.
+  - **(c3)** Newton residual <= 1e-12, with quadratic convergence printed.
+    - derived from: about 1e4 u on O(0.25) diagonal entries; Neon reported 1e-12 in 5-6 iterations; quadratic convergence makes it reachable.
+  - **(c4) Plant:** the counterterm x (1 + 1e-3) at L 16, S1, must move delta kappa_2 by its prediction, -1/2 x 1e-3 x c x Delta_W(n Sum lambda*), computed from lambda* before the comparison, within x2.
+    - predicted impact/ratio: printed before the gate; pregate.require(ratio to the S1 L-to-L drift, >= 10).
+- **Cost:** code about 3-4 h; compute < 1 h to L 24 and about 1-2 h at L 32 (dense; peak about 3 GiB). 1 process, through the guard and load_wait.
+- **G4-K.5c PLAN (Bridge-approved option a, 23:50):** L128 W4 on the Air with 4 processes (--part i/4); L128 W2 on the Mac with 1 core, in parallel, through the launch guard and the Mac's load checks.
+  - The Air pilot (2 nodes per process, all 4 up) decides the Air projection; 1.5x (measured at 7 of 8 cores) is only a prior. If the pilot projects the W4 run past 72 h: report before continuing past the pilot (it goes to Sumit).
+  - (d) holds on both machines: STOP-file pause, checkpointed resume.
+  - SRc L128 (W2, W4) still gates both rows.
+- **Sumit (relayed by the Bridge, 2026-12-01 00:07 IST):** 72 vs 84 h is fine, so the 72 h cap is lifted for L128 (up to about 84 h). Split (a) is kept (faster, and the Air part stays inside the Thu 3 Dec 23:59 hand-back). If the Air pilot projects past about 84 h or past the hand-back: REPORT with the projection and CONTINUE (no stop at the pilot); unfinished nodes pause and resume on the Mac under (d).
+- **Sumit's standing Mac rule (via the Bridge, 2026-12-01 00:12):** every Mac launch leaves >= 2 of 10 cores free at all times (fleet <= 8 cores), with load checked at launch (uptime + ps). My Mac launches go through tools/load_wait.sh (limit 7.5 <= 8). The L128 W2 Mac process (1 core) launches only through it; if it would break the margin, I ask the Bridge first.
+- **CORRECTION (Bridge, 00:13, Sumit's word):** the 2-free-core rule applies only during daytime office work, after Sumit says so (relayed). Until then, including overnight, all 10 Mac cores are available, under the usual load and memory checks; ask before any long full-load stretch. My 1-core launches stay behind load_wait (7.5) regardless.
+
+### Record: L64 W4 E_input (G4-K.7b) and READ (2026-12-01 00:22 IST)
+- **EINPUT2 64 4:** per-panel rho runs from 7e-11 to 9e-8; E_input = 6.17e-8 abs (1.7e-9 rel). My prediction (about 1e-9 to 1e-8 rel) holds.
+- **READ (shared helper; guard OK at ade9a1a):**
+  - **R2(L64, W4) = 1/2 C[g - Tr M] = -37.14905634187** (per Ny -0.5804540053), on the truncated line, cpts 24;
+  - Term B + 1/2 C[g] = -37.14905634928, so the forms agree to 2.0e-10;
+  - E_float 3.0e-6, E_input 6.2e-8, last panel 7.8e-15, cancellation 1.00;
+  - **criterion 8.24e-8 of |R2| against 2e-6: PASS.**
+- **My slip:** chain5's READ was REFUSED by the guard (HEAD ade9a1a != 2827c2d) because I committed the L128 memory-probe runner while chain5 was running, after saying I would hold commits. The guard did its job; READ was re-run through the guard at ade9a1a.
+- **Both L64 rows are complete and pass their error criteria.**
+- **G4-K.5c code (applied after chain5; no running process uses these scripts):**
+  - SRC takes [L] [W] with runcfg (smoke: L12 W2 SRc PASS 4.5e-11);
+  - the row RUN takes --part i/n (interleaved) and a STOP_REQUESTED file (smoke: --part 1/3 did 8 of 24 nodes; STOP paused before any node).

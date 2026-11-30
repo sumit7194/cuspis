@@ -1,0 +1,9 @@
+CONFIG (as parsed): mode='EINPUT2' L=64 W=4 seg='0/0.5/1.5/3/6/9/12/16' cpts=24 m=32
+   panel [0.0, 0.5]: node s 0.4120 (max w|F| kappa 6.9e+01); rho 7.08e-11 (draws ['7.0e-11', '4.6e-11', '7.1e-11']); 1/2 Sum w|F| 9.19e+00; contribution 6.51e-10
+   panel [0.5, 1.5]: node s 1.4100 (max w|F| kappa 2.1e+04); rho 2.12e-10 (draws ['1.1e-11', '7.0e-11', '2.1e-10']); 1/2 Sum w|F| 1.36e+01; contribution 2.88e-09
+   panel [1.5, 3.0]: node s 2.9148 (max w|F| kappa 3.8e+07); rho 5.39e-09 (draws ['1.4e-09', '2.5e-09', '5.4e-09']); 1/2 Sum w|F| 8.96e+00; contribution 4.83e-08
+   panel [3.0, 6.0]: node s 4.2133 (max w|F| kappa 4.3e+10); rho 1.68e-09 (draws ['1.5e-10', '7.6e-10', '1.7e-09']); 1/2 Sum w|F| 5.14e+00; contribution 8.63e-09
+   panel [6.0, 9.0]: node s 6.3898 (max w|F| kappa 4.5e+09); rho 4.22e-09 (draws ['2.4e-09', '4.2e-09', '1.0e-10']); 1/2 Sum w|F| 2.90e-01; contribution 1.22e-09
+   panel [9.0, 12.0]: node s 9.0926 (max w|F| kappa 3.6e+04); rho 9.37e-08 (draws ['9.4e-08', '2.9e-08', '3.1e-08']); 1/2 Sum w|F| 1.19e-06; contribution 1.12e-13
+   panel [12.0, 16.0]: node s 12.0505 (max w|F| kappa 2.6e-04); rho 8.89e-08 (draws ['6.9e-08', '2.2e-08', '8.9e-08']); 1/2 Sum w|F| 7.78e-15; contribution 6.91e-22
+EINPUT2 L64 W4: E_input = 6.173e-08
