@@ -1244,6 +1244,7 @@
 - **The CTRL2 k1' s 0.25 FAIL stays recorded verbatim.** It is now MEASURED to be the float64 dense reference's own floor (background cancellation): FFT vs HP 5.8e-3 x bound, float64 dense vs FFT 4.8-5.9 x bound.
 - Descriptive, the residue-input floor (production float64 contour residues vs HP residues, on dB): 1.9e-12 rel (s 0.25) and 3.4e-13 rel (s 1) at n 12. This is an input floor of the production operator, shared by every float64 route. Its impact on G4 (2e-4) is negligible; stated, not propagated.
 - Wall: n 12 at about 74 s per s; n 16 at 382 s (300 bits).
+- **Scope (Bridge):** because the float64 residues are taken as DATA, k1'' checks the FFT and dense algebra DOWNSTREAM of the residues, not the residues themselves. The residues' correctness rests on the t0 contour checks (A6.4 and the radius sweeps).
 - **K1 status:** accepted. Carried forward:
   - the s 3 k2 gate uses the derived 2 floor + tail with a seeded ARPACK start (post-result, Bridge);
   - k6 symmetry is cleared;
