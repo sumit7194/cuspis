@@ -1652,3 +1652,9 @@
   - Its output (renamed G4K_probeD_L128_ACTUALLY_L64_argbug.out) is an accidental REPEAT of the L64 probe: identical to the printed digits, DECISION (A) m* 32 again.
   - Fixed: the parse now reads the original arguments (checked: '128' -> 128). The L128 probe D is relaunched through load_wait and the guard.
 - **L64 W4 row 25% check-in (13:15):** 42 of 168 nodes in 112.5 min, at 0.59-0.82x projection. RSS 0.25 GiB; no PAUSE or ARPACK failure. The first self-check is at s 3. Projected end about 19:30, within the 22:20 stop date.
+- **Mechanism (Bridge, after the argv silent null):** tools/runcfg.py check(requested, parsed, label) prints the configuration AS PARSED and refuses (exit 5, tools/runcfg.log) before any compute if a requested key or the label's L / W differs from it.
+  - Self-test 5/5, including today's case ('128' requested, 64 parsed) and an L128 label over parsed L64.
+  - The runner-level test (probeD, label L128, no argument) REFUSED, rc 5.
+  - probeD carries it now. exp102_g4k_row.py gets it once the running W4 row has exited (never edit a running script). New runners import it.
+  - My 30x-high E_input prediction at W2 is recorded as a miss (above).
+  - The queued L128 load_wait (pid 13167, still waiting, no compute) and chain4 (pid 13367, waiting on the W4 row) were stopped by PID so the code could change; they are relaunched on the new hash.

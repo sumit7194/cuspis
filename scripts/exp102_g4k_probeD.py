@@ -3,7 +3,10 @@ converged path with seeded v0; d1, d2, r = d2/d1, T32 ~ d1 / (1 - r); and the re
 import sys, os, time, numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); _arg = sys.argv[1:]; sys.argv = [sys.argv[0], "NONE"] + _arg
 exec(open(os.path.join(HERE, "exp102_g4_K1.py")).read())
-L_ = int(_arg[0]) if _arg and _arg[0].isdigit() else 64; K = KT(L_, 4); worst = dict(r=0.0, T32=0.0, mstar=0)
+L_ = int(_arg[0]) if _arg and _arg[0].isdigit() else 64
+sys.path.insert(0, os.path.join(HERE, "..", "tools")); from runcfg import check                                    # config echo + assert (Bridge mechanism)
+check(requested=dict(L=_arg[0]) if _arg else {}, parsed=dict(L=L_, W=4, m="32/64/128", sectors=f"0/1/{L_ // 4}", s="0.25/2/3/6"), label=os.environ.get("RUN_LABEL", ""))
+K = KT(L_, 4); worst = dict(r=0.0, T32=0.0, mstar=0)
 for s_ in (0.25, 2.0, 3.0, 6.0):
     t = time.time(); K.set_beta(0.5 + 1j * s_, path=True); row = []
     for k in (0, 1, L_ // 4):
