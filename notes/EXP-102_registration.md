@@ -1266,3 +1266,29 @@
 - **Rerun through the launch guard at 2b48fed** (tools/launch_guard.log: 3 OK lines, 06:24:54 / 06:32:17 / 06:40:18; 1 process, 1 BLAS thread, nice 10). The originals were moved to exp081d_results/exp102/g1r3_orig_20261129/ with SHA256_orig.txt.
 - **n_0_66.json, n_66_120.json and G1r3.json are BITWISE IDENTICAL** to the originals. C[Tr M] = 14.548157507589325, e 5.495e-6 -> FAIL as before (this was the G1 run 3 FAIL later resolved by A4h(e)).
 - Grade: VERIFIED that the committed runner reproduces the recorded G1 run 3 outputs bit for bit. That is stronger than a matching mtime, though strictly it shows equivalence of output, not identity of the file.
+
+### Record: G4-K root scans (G4K_rootscan.out, G4K_rootverify.out; A6.1). L 48 W 4 EXCLUDED
+- PTorus L 48 / 64 / 96 / 128 at W 2 / 4. Controls: must-fire T12W4 fires (sector 0, 0.5527); clean T12W2 clean.
+- L 64 / 96 / 128 are clean at both W. L 48 W 2 is clean.
+- **L 48 W 4:** a paired sector-0 candidate at s 1.7037. The 50-digit |K| test gives ratio 9.17 (genuine control 9.36, no-root control 0.95), |K| 6.7e10. A GENUINE on-line pole, so L 48 W 4 is EXCLUDED, and with it the W pair at n 48.
+- Gate-meaning option (iii) becomes n 64 / 96 / 128. L 64 / 128 repeat A6.2 unchanged.
+
+### G4-K.3 s_max and the float-floor error bar, registered before any G4-K production value (2026-11-30 06:52 IST)
+- **Design probe (descriptive, seen before this registration; G4K_smax_probe.out; L 64, sectors 0 / 1 / 16):**
+  - Per sector, F at s 3 / 6 / 9 / 12: W2 -4.3e3 / -4.5e3 / -5.0e3 / -4.7e3 (saturated); W4 -1.6e6 / -2.9e13 / -2.2e17 / -2.4e17.
+  - The C-weighted node size w F_0 Ny: W2 -2.2e-2 / -1.5e-10 / -1e-18 / -7e-27; W4 -8.4 / -1.0 / -5.0e-5 / -3.5e-13.
+  - **At W4 the region s 3-9 carries O(1) weight**, so s_max CANNOT follow the precision horizon (3-4). The float-floor error is suppressed by the weight instead.
+  - m 32 -> 64 drift: W2 about 1e-6 at s 3 and O(1) at s >= 6; W4 2-4e-3 at s 3 and about 1e2 at s >= 9 (on F about 2e17, i.e. 1e-15 rel). At W4 s >= 9, min|1 + lambda| is about 26: no near -1 eigenvalue there. Instead, every |lambda| <= u ||X|| (about 15) is noise.
+  - ARPACK used 66-305 matvecs per sector (more at large s).
+- **s_max (fixed now):** the A4d extended C-line SEG_EXT with A4d's tail rule (exp102_core.cline_adaptive), per (L, W), at the G4 cpts. Panels are added until the last panel's |contribution| <= tol x |running total|.
+  - derived from: A4d's registered tail rule, used unchanged for C[Tr M] in G1 / G2. Its tol of 1e-9 is 1/2000 of the 2e-6 budget below.
+  - **Correction (mine, before commit):** cline_adaptive always computes ALL of SEG_EXT (panels to s 28) and only EXTENDS beyond it. So s_max >= 28 by construction, and every row has 10 panels (240 nodes at cpts 24). The probe says the weight is negligible beyond about 6 (W2) and about 16 (W4).
+  - A truncated line (W2 to 9, W4 to 16, with the A4d remainder bound) would cut about 30-60% of the nodes. That is a COST OPTION for Sumit, NOT registered.
+- **Float-floor error bar (per node and sector, over its m Ritz values):** E_k = Sum_j e_j, with e_j = u ||X|| / |1 + lambda_j| when that is <= 0.1, else e_j = |ln(u ||X||)| + 20 s.
+  - derived from: first-order eigenvalue perturbation under backward error u ||X|| (D3: Ritz and dense agree to about u ||X||) in the linear regime. In the log regime, a cap: the computed |1 + lambda| is O(u ||X||), so its log is within |ln(u ||X||)|, and the true |log|1 + lambda|| is <= 20 s, twice the HP n 12 observation |log det(I + X_k)| <= 10.3 s at s 7 / 8 (unverified at other geometries; weight-suppressed).
+  - ||X|| is proxied by max|lambda| from Ritz. Dense calibration (n 16 / 24) is about 1. Stated, unverified at L 64 / 128.
+- **Pass criterion (per W):** E_float = 1/2 Sum_nodes w Sum_k E_k, plus the tail-rule remainder, <= 2e-6 |R2(W)|.
+  - derived from: 1% of the A4d decision bound (2e-4 rel). The dk amplification caveat (W2 notes) stands.
+- **Production self-check (k3-type):** m 32 -> 64 on sectors 0 / 1 / Ny/4 at s 3 / 6 / 9 (and the last panel's node), at L 64 and L 128, both W. |F64 - F32| <= E_k(64) + E_k(32).
+  - derived from: two computations, each under the E_k model above.
+- **Seeded ARPACK start vector** (v0 = vrand of the node), as ruled post-CTRL2.

@@ -1,0 +1,3 @@
+CONTROL genuine T12W4 sector 0 s 0.5527: |K| 7.58e+06, ratio 9.36
+CONTROL no-root T12W4 sector 0 s 1.7: |K| 1.81e+04, ratio 0.95
+PTorus L 48 W 4 sector 0 s 1.7037 (paired): |K| 6.67e+10, ratio 9.17 -> GENUINE POLE: L48 W4 EXCLUDED
