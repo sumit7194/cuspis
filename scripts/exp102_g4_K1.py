@@ -74,14 +74,14 @@ class KT:
             y += np.sum(Ua * np.abs(np.real(IF2(F2(Z) * s.gah[(k - r) % Ny]))), axis=0)
         return np.abs(np.real(IF2(F2(y / Ny) * s.Biah[k])))
     def Xv(s, k, v): return IF2(F2(s.dB(k, v)) * s.Bih[k])
-    def ritz(s, k, m, ncv=None):
+    def ritz(s, k, m, ncv=None, v0=None):
         N = s.L * s.L; cnt = [0]
         def mv(x): cnt[0] += 1; return s.Xv(k, x.reshape(s.L, s.L)).reshape(-1)
         op = sla.LinearOperator((N, N), matvec=mv, dtype=complex)
-        lam = sla.eigs(op, k=m, which='LM', ncv=ncv or min(N - 1, 2 * m + 1), tol=0, return_eigenvectors=False, maxiter=100000)
+        lam = sla.eigs(op, k=m, which='LM', ncv=ncv or min(N - 1, 2 * m + 1), tol=0, return_eigenvectors=False, maxiter=100000, v0=v0)
         return lam[np.argsort(-np.abs(lam))], cnt[0]
-    def F(s, k, m, ncv=None):
-        lam, nmv = s.ritz(k, m, ncv); return float(np.sum(np.log(np.abs(1 + lam)) - lam.real)), lam, nmv
+    def F(s, k, m, ncv=None, v0=None):
+        lam, nmv = s.ritz(k, m, ncv, v0); return float(np.sum(np.log(np.abs(1 + lam)) - lam.real)), lam, nmv
 
 def dense_ref(n, W, s_list):
     """dense X_k (K0 construction): per s, list over k of (X_k, slogdet(I + X_k) - Re Tr X_k, eigenvalues sorted)."""

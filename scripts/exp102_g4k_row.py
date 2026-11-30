@@ -1,0 +1,52 @@
+"""EXP-102 G4-K production row (registrations G4-K.2a-c, G4-K.3, G4-K.4; Bridge GO for the L64 row): full-torus R2 pieces per C-line node.
+Per (L, W, node s): every sector class k (multiplicity m_k; k6 symmetry) -> F_k = Sum_{m 32 Ritz} [log|1+lam| - Re lam] (seeded ARPACK v0),
+the per-Ritz-value float floor E_k (G4-K.3), exact TrM (A8 LR tau) and TB_node (A8). One JSON per node (resumable; a line extends by adding panels).
+Self-check (G4-K.3): m 64 on sectors 0 / 1 / Ny/4 at the nodes nearest s 3 / 6 / 9 and the last node. PAUSE (never kill): on a self-check FAIL,
+a non-finite F, or an ARPACK failure, write PAUSE_<L>_<W>.txt and exit 3 at the node boundary.
+  RUN L W seg... : e.g. RUN 64 2 0 0.5 1.5 3 6 9        READ L W seg... : C-line sums, both R2 forms, E_float criterion   [model: Opus 5.5]"""
+import sys, os, json, time, resource, numpy as np
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); _a = sys.argv[1:]; sys.argv = [sys.argv[0], "NONE"]
+exec(open(os.path.join(HERE, "exp102_g4_K1.py")).read())
+src = open(os.path.join(HERE, "exp102_g4k_sumrule.py")).read(); exec(src[src.index("def TrM_node"):src.index("def chk(")])        # TrM_node verbatim (SR)
+exec(open(os.path.join(HERE, "exp102_g2w.py")).read().split("mode = sys.argv[1]")[0])                                     # A8 LR verbatim
+u_ = np.finfo(float).eps / 2; rss = lambda: resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 2 ** 30
+def Ek(lam, s):
+    nx = float(np.max(np.abs(lam))); r = u_ * nx / np.abs(1 + lam)
+    return float(np.sum(np.where(r <= 0.1, r, abs(np.log(u_ * nx)) + 20 * s)))
+mode, L, W = _a[0], int(_a[1]), int(_a[2]); seg = tuple(float(x) for x in _a[3:]); cpts = 24
+OUT = os.path.join(HERE, "exp081d_results", "exp102", "g4k_row", f"L{L}_W{W}"); os.makedirs(OUT, exist_ok=True)
+nodes = X.cline_nodes(cpts, seg); Ny = L; C = sorted({cls(p, Ny) for p in range(Ny)}); mult = {c: sum(1 for p in range(Ny) if cls(p, Ny) == c) for c in C}
+fn = lambda s: os.path.join(OUT, f"node_c{cpts}_s{s:.12f}.json")
+if mode == "RUN":
+    PROJ = {2: 1.24, 4: 4.07}[W]                                                         # min per node, packet projection (truncated line, cpts 24)
+    chk_s = sorted({min(nodes, key=lambda nw: abs(nw[0] - t))[0] for t in (3.0, 6.0, 9.0) if t <= seg[-1]} | {nodes[-1][0]})
+    K = KT(L, W); T = X.PTorus(L, L, W); lr = LR(L, W, K.kern, T); T0 = time.time(); done = 0
+    for s, w in nodes:
+        if os.path.exists(fn(s)): continue
+        t = time.time(); K.set_beta(0.5 + 1j * s); rec = dict(s=s, w=w, L=L, W=W, cpts=cpts, sectors={}); pause = None
+        try:
+            for k in C:
+                f, lam, nmv = K.F(k, 32, v0=vrand(L, s, k, 0).reshape(-1)); rec["sectors"][str(k)] = dict(F=f, E=Ek(lam, s), mv=nmv, lam_re=lam.real.tolist(), lam_im=lam.imag.tolist())
+                if not np.isfinite(f): pause = f"non-finite F at s {s} k {k}"; break
+            if pause is None and s in chk_s:
+                for k in (0, 1, L // 4):
+                    f64, l64, _ = K.F(cls(k, Ny), 64, v0=vrand(L, s, cls(k, Ny), 0).reshape(-1)); r32 = rec["sectors"][str(cls(k, Ny))]
+                    tol = r32["E"] + Ek(l64, s); d = abs(f64 - r32["F"]); rec.setdefault("selfcheck", []).append(dict(k=k, d=d, tol=tol, ok=bool(d <= tol)))
+                    if d > tol: pause = f"self-check FAIL at s {s} k {k}: |F64 - F32| {d:.2e} > {tol:.2e}"
+        except Exception as ex: pause = f"ARPACK / numeric failure at s {s}: {ex!r}"
+        if pause is not None:
+            open(os.path.join(OUT, f"PAUSE_{L}_{W}.txt"), "w").write(pause + "\n"); print("PAUSE: " + pause, flush=True); sys.exit(3)
+        rec["TrM"] = float(np.real(TrM_node(lr, T, s))); rec["TB"] = float(lr.TB_node(s)); rec["sec"] = time.time() - t
+        json.dump(rec, open(fn(s) + ".tmp", "w")); os.replace(fn(s) + ".tmp", fn(s)); done += 1
+        Fs = sum(mult[int(k)] * v["F"] for k, v in rec["sectors"].items())
+        print(f"[{(time.time() - T0) / 60:7.1f} min] L{L} W{W} s {s:8.4f}: F {Fs:+.6e}  TrM {rec['TrM']:+.6e}  TB {rec['TB']:+.6e}  mv max {max(v['mv'] for v in rec['sectors'].values())}  "
+              f"node {rec['sec'] / 60:.2f} min (proj {PROJ:.2f}, x{rec['sec'] / 60 / PROJ:.2f}){'  selfcheck ' + str([round(c['d'] / c['tol'], 3) for c in rec['selfcheck']]) if 'selfcheck' in rec else ''}  RSS {rss():.2f} GiB", flush=True)
+    print(f"ROW DONE L{L} W{W}: {done} nodes this run", flush=True)
+if mode == "READ":
+    recs = [json.load(open(fn(s))) for s, _ in nodes if os.path.exists(fn(s))]; assert len(recs) == len(nodes), f"{len(recs)} of {len(nodes)} nodes present"
+    F = lambda r: sum(mult[int(k)] * v["F"] for k, v in r["sectors"].items()); E = lambda r: sum(mult[int(k)] * v["E"] for k, v in r["sectors"].items())
+    R2a = 0.5 * sum(r["w"] * F(r) for r in recs) / Ny; CTB = sum(r["w"] * r["TB"] for r in recs); CTrM = sum(r["w"] * r["TrM"] for r in recs) / Ny
+    R2b = CTB + 0.5 * (sum(r["w"] * (F(r) + r["TrM"]) for r in recs) / Ny); Ef = 0.5 * sum(r["w"] * E(r) for r in recs) / Ny
+    last = [r for r in recs if r["s"] >= seg[-2]]; lastp = 0.5 * abs(sum(r["w"] * F(r) for r in last)) / Ny
+    print(f"L{L} W{W} line {seg} cpts {cpts}: R2 = 1/2 C[g - TrM] = {R2a:+.12e};  Term B + 1/2 C[g] = {R2b:+.12e} (diff {R2a - R2b:+.2e} = sum-rule residual on this line; 1/2 C[TrM/Ny] + C[TB] {0.5 * CTrM + CTB:+.2e})", flush=True)
+    print(f"   E_float {Ef:.2e}; last-panel |1/2 C| {lastp:.2e} (remainder proxy); criterion E_float + last <= 2e-6 |R2|: {(Ef + lastp) / abs(R2a):.2e} -> {'PASS' if Ef + lastp <= 2e-6 * abs(R2a) else 'FAIL'}", flush=True)

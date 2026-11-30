@@ -1,0 +1,6 @@
+SR L 64 W2 cpts 24: 1/2 C[TrM/Ny] + C[TB] == 0 (1e-8 rel)                                        FAIL  e 9.84e-01 (1/2 C[TrM/Ny] +9.612040021514e-02, C[TB] -6.151705613462e+00; s_max 28.0/28.0; 140 s)
+SR L 64 W2 cpts 48: 1/2 C[TrM/Ny] + C[TB] == 0 (1e-8 rel)                                        FAIL  e 9.84e-01 (1/2 C[TrM/Ny] +9.612040021514e-02, C[TB] -6.151705613462e+00; s_max 28.0/28.0; 277 s)
+SR L 64 W4 cpts 24: 1/2 C[TrM/Ny] + C[TB] == 0 (1e-8 rel)                                        FAIL  e 9.84e-01 (1/2 C[TrM/Ny] +5.156294161590e-01, C[TB] -3.300065351928e+01; s_max 28.0/28.0; 245 s)
+SR plant C[TB] x (1 + 1e-5) at W4 cpts 24: e must be >= 1e2 x tol, within x2 of predicted 1e-5   FAIL  e 9.84e-01
+SR L 64 W4 cpts 48: 1/2 C[TrM/Ny] + C[TB] == 0 (1e-8 rel)                                        FAIL  e 9.84e-01 (1/2 C[TrM/Ny] +5.156294163440e-01, C[TB] -3.300065352759e+01; s_max 28.0/28.0; 572 s)
+FAILED: ['SR L 64 W2 cpts 24: 1/2 C[TrM/Ny] + C[TB] == 0 (1e-8 rel)', 'SR L 64 W2 cpts 48: 1/2 C[TrM/Ny] + C[TB] == 0 (1e-8 rel)', 'SR L 64 W4 cpts 24: 1/2 C[TrM/Ny] + C[TB] == 0 (1e-8 rel)', 'SR plant C[TB] x (1 + 1e-5) at W4 cpts 24: e must be >= 1e2 x tol, within x2 of predicted 1e-5', 'SR L 64 W4 cpts 48: 1/2 C[TrM/Ny] + C[TB] == 0 (1e-8 rel)']

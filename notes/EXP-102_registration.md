@@ -1367,3 +1367,17 @@
   - predicted impact/ratio: e_planted is about 1e-5 when the unplanted e_SR << 1e-5, so a ratio of 1e3 to tol. Exact by construction: the plant scales one side.
   - Pre-run fix: at 1e-6 the prediction would have equalled the firing threshold.
 - **Cost:** TrM_node about 2-5 s per s at L64 (80 nodes x 33^2 class-pair contractions). cline_adaptive at cpts 24 + 48 is about 720 nodes, so about 1 h on 1 process (measured on the n 12 control first).
+
+### G4-K.5 The L64 production row: value gate, written before launch (2026-11-30 06:59 IST; Bridge GO on its word)
+- **What:** scripts/exp102_g4k_row.py RUN 64 W <seg> at cpts 24, 1 process, through the launch guard.
+  - W2 on the truncated line (0, 0.5, 1.5, 3, 6, 9), 120 nodes, then W4 on (0, 0.5, 1.5, 3, 6, 9, 12, 16), 168 nodes.
+  - One JSON per node. The nodes are the first panels of SEG_EXT, so the row extends to the A4d line by adding panels; nothing is redone.
+  - Both R2 forms are recorded (1/2 C[g - Tr M], and Term B + 1/2 C[g]). The G4-K.3 floor E_k and the self-check run per node; ARPACK v0 is seeded.
+- **Why it matters:** the L64 row is in every G4-K option. It measures the real node times that the 5-9 d decision rests on, and gives the first full-torus R2 at production size.
+- **Projection:** 1.24 min per node at W2 and 4.07 min at W4, so about 2.5 h + 11.4 h = about 14 h.
+- **25% check-in at about 3.5 h:** node times against projection, RSS, ARPACK failures, self-check ratios. Report to the Bridge.
+- **Pause, never kill:** the runner writes PAUSE_<L>_<W>.txt and exits at a node boundary on a self-check FAIL, a non-finite F, or an ARPACK failure. At the check-in, a node-time ratio > 1.5x pauses the row (between nodes, resumable).
+- **Stop date (pause-only):** launch + 21 h.
+- **Pre-condition:** control SR (G4-K.4) PASSES at L64. If it fails, the row does not launch.
+- **Reading at the end (READ):** both R2 forms per W, their difference (the sum-rule residual on this line), and the G4-K.3 criterion E_float + remainder <= 2e-6 |R2| (the remainder proxy is the last panel, as A4d's error bar). Descriptive until Sumit fixes the gate meaning.
+  - derived from: G4-K.3 (1% of the A4d decision bound 2e-4).

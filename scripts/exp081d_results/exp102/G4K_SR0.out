@@ -1,0 +1,3 @@
+SR0 n 12 W2 s 1.0: LR TrM == dense Sum_k Re Tr X_k (1e-12 rel)                                   PASS  rel 4.4e-13 (LR +6.638356755446e+01, dense +6.638356755449e+01; 0.0 s/node)
+SR0 n 12 W2 s 3.0: LR TrM == dense Sum_k Re Tr X_k (1e-12 rel)                                   PASS  rel 4.4e-14 (LR +2.881092543373e+04, dense +2.881092543373e+04; 0.0 s/node)
+ALL SR CHECKS PASS
