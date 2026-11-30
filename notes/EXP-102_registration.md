@@ -1680,3 +1680,4 @@
   - extraction only: CH09 Table 2, WWS17 eq. 39;
   - from references.md (2026-09-04): BWK16.
   - Corrections the agents found to my working recollection: Tarnopolsky's journal ref is PRD 96, 025017 (not 95, 085011), and the title begins "On".
+- **Neon's 60-pass prediction READ at 2026-11-30 21:49 IST** (Bridge request to grade; TheBridge/fleet/reads/neon_cuspis_deltakappa_60pass_2026-11-30.md). No G4 reading had been computed yet. All remaining G4 readings follow REGISTERED rules (gate meaning still Sumit's), so the read cannot steer a choice. Table rows are graded only once the final (2,4) k = 1 value exists.
