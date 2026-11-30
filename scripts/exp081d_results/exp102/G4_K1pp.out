@@ -1,0 +1,8 @@
+k1'' known-answer n 12 s 1: FFT == HP original route, 1e-12 rel                              PASS  max rel 1.7e-15 (73 s)
+k1'' n 12 s 0.25: |FFT - HP original| <= c u |y_abs| + 10 u |Xv| (derived, abs)              PASS  max gap / bound 5.80e-03 (74 s)
+k1'' plant Lam_1 += 1000 c u Lam_abs_1 must fire >= 10 and >= 0.5 x predicted 90.4           PASS  ratio 90.38
+   descriptive n 12 s 0.25: residue-input floor |dB(hp res) v - dB(f64 res) v| / |dB v| max 1.9e-12
+   descriptive n 12 s 1.0: residue-input floor |dB(hp res) v - dB(f64 res) v| / |dB v| max 3.4e-13
+k1'' n 16 s 0.25: |FFT - HP original| <= c u |y_abs| + 10 u |Xv| (derived, abs)              PASS  max gap / bound 3.13e-03 (382 s)
+ALL k1'' CHECKS PASS
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 nice -n 10   798.70s user 12.45s system 99% cpu 13:34.76 total

@@ -1236,3 +1236,32 @@
 - **My own slip of the same kind tonight:** the k1'' run (34acf66) was chained after the commit with "; (time ...)". The commit succeeded, so it ran on committed code, but by luck of the chain, not by a guard.
 - **Found while installing:** scripts/exp102_g1r3.py, the runner of the RECORDED G1 run 3 (A4e), was never committed. It is committed now, unchanged from disk (mtime 2026-11-29 16:32). Its result commits did not carry it. A reproducibility gap, mine.
 - All new launches go through the guard. The running n = 32 K0 waiting launcher (pid 25624) is NOT edited while it runs.
+
+### Record: k1'' (G4_K1pp.out; 2026-11-30 06:25 IST). ALL PASS -> K1 ACCEPTED per the Bridge's ruling (c)
+- Known-answer: n 12, s 1, FFT == HP original route, max 1.7e-15 rel (tol 1e-12).
+- **Gate:** at s 0.25, max gap / derived bound = 5.8e-3 (n 12) and 3.1e-3 (n 16). So the FFT matvec sits about 170-320x inside its derived bound against the independent original formula at 300 bits.
+- Plant: fired at ratio 90.38 = its prediction (90.38).
+- **The CTRL2 k1' s 0.25 FAIL stays recorded verbatim.** It is now MEASURED to be the float64 dense reference's own floor (background cancellation): FFT vs HP 5.8e-3 x bound, float64 dense vs FFT 4.8-5.9 x bound.
+- Descriptive, the residue-input floor (production float64 contour residues vs HP residues, on dB): 1.9e-12 rel (s 0.25) and 3.4e-13 rel (s 1) at n 12. This is an input floor of the production operator, shared by every float64 route. Its impact on G4 (2e-4) is negligible; stated, not propagated.
+- Wall: n 12 at about 74 s per s; n 16 at 382 s (300 bits).
+- **K1 status:** accepted. Carried forward:
+  - the s 3 k2 gate uses the derived 2 floor + tail with a seeded ARPACK start (post-result, Bridge);
+  - k6 symmetry is cleared;
+  - production self-check: m 32 -> 64 on 3 sectors at L64 and L128.
+
+### Record: HP sign test (G4_hpsign.out, G4_hpsign_scan.out; 2026-11-30 06:34 IST). READING: ARTIFACT
+- Known-answer: n 12, s 1, HP F == float64 dense F to 1.8e-13 rel (tol 1e-10): PASS.
+- **Flagged (s, k):** (7, 0), (7, 1), (7, 11), (8, 0). In every one, Re det(I + X_k) is certified POSITIVE at 300 AND 600 bits, with the HP-residue variant the same. So the reading is **ARTIFACT**.
+- **ALL sectors** (descriptive) are positive. det(I + X_k) is 3.2e-30 to 9.0e-28 at s 7 and 1.6e-36 to 1.7e-34 at s 8; the balls are 1e-88 or tighter at 300 bits.
+- So det(I + X) is positive but exponentially small. It falls about x 2e-6 per unit s (s 7 -> 8), about e^{-4 pi}. Float64 cannot resolve it (u ||X|| about 2.3e-12), so its SIGN and log|det| are noise there.
+- **Correction to W1 (2026-11-30, G4 prep):** W1's "genuine negative-det sectors of the FULL g at s >= 7.7 (n 16)" were float64 ARTIFACTS, not real crossings.
+  - Verified at n 12 (s 7 and 8, every flagged sector, 300 / 600 bits, both residue inputs).
+  - At n 16 this is by extension, unverified by HP. The float64 scan there shows the same min|1 + lambda| (1e-16 to 2e-22) far below u ||X||.
+- **Consequence for s_max:** there are no real crossings to stay below (on this evidence). The binding limit is float64 RESOLUTION: per-sector log|det| error about u ||X|| / min|1 + lambda|, about 1e-6 at s 3, about 1e-3 at s 4 (extrapolated), O(1) by s about 5.
+  - So s_max follows the precision horizon. Beyond it, either a weight bound or HP evaluation (HP n 12 costs about 90 s per s at 300 bits).
+
+### Record: G1 run 3 runner identity (Bridge follow-up), 2026-11-30 06:40 IST
+- No script hash or mtime is recorded in G1 run 3's logs or JSON. The mtimes are consistent: exp102_g1r3.py was last modified 2026-11-29 16:32:57, and the run's outputs were written 16:43-16:46 (result commit 63efdba 16:46).
+- **Rerun through the launch guard at 2b48fed** (tools/launch_guard.log: 3 OK lines, 06:24:54 / 06:32:17 / 06:40:18; 1 process, 1 BLAS thread, nice 10). The originals were moved to exp081d_results/exp102/g1r3_orig_20261129/ with SHA256_orig.txt.
+- **n_0_66.json, n_66_120.json and G1r3.json are BITWISE IDENTICAL** to the originals. C[Tr M] = 14.548157507589325, e 5.495e-6 -> FAIL as before (this was the G1 run 3 FAIL later resolved by A4h(e)).
+- Grade: VERIFIED that the committed runner reproduces the recorded G1 run 3 outputs bit for bit. That is stronger than a matching mtime, though strictly it shows equivalence of output, not identity of the file.
