@@ -1,0 +1,4 @@
+SRc L64 W2 cpts 24: 1/2 C[TrM] + C[TB] == 0 (1e-8 rel; converged inner)                      PASS  e 9.26e-10 (1/2 C[TrM] +6.151705619161e+00, C[TB] -6.151705613462e+00; s_max 28.0/28.0; 1142 s)
+SRc L64 W4 cpts 24: 1/2 C[TrM] + C[TB] == 0 (1e-8 rel; converged inner)                      PASS  e 2.25e-10 (1/2 C[TrM] +3.300065351187e+01, C[TB] -3.300065351928e+01; s_max 28.0/28.0; 2137 s)
+SRc plant C[TB] x (1 + 1e-5) at W4: e >= 1e2 x tol and within x2 of predicted 1e-5           PASS  e 1.00e-05
+ALL CHECKS PASS

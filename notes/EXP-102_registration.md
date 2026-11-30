@@ -1338,6 +1338,7 @@
       - **What WOULD catch it, cheaply:** compute BOTH sides on the production torus. C[Tr M] is exact through A8's first-order tau tensors (no Krylov); Term B is A8's TB_node on the same line. The residual |1/2 C[Tr M] / Ny + Term B| directly tests the step at L 64 W2 / W4. Equivalently, it is the difference between R2 = Term B + 1/2 C[g] and R2 = 1/2 C[g - Tr M].
       - The dense n 12 / 16 W4 check suggested is NOT available: both tori have genuine on-line poles (A6: T12W4 sector 0 at 0.5527; n 16 W4, A6.3).
       - **Registered as control SR (G4-K.4)** and run BEFORE the L64 row: about 1 h, 1 process. Both R2 forms are recorded in production.
+      - **UPDATE: VERIFIED by the clean SRc gate (G4-K.4b):** 1/2 C[Tr M] + Term B = 0 to 9.3e-10 (W2) and 2.25e-10 (W4) at L64, cpts 24, converged inner; the plant fired at 1.00 x its prediction. L96 / L128 run SRc before their rows.
     - (5) RAM: safe.
   - **Pause (never kill)** at:
     - any control FAIL (production self-check, the E_float criterion);
@@ -1484,3 +1485,44 @@
 - gap: **sum rule at L96 / L128.** Not run yet. SRc is registered to run before each of those rows (about 40 min at L64, scaling about L^4).
 - gap: **HP sign test at W4.** Every dense W4 torus up to L28 has a sector-0 on-line root, and the HP original route at n 12 W4 would straddle it. At W4 s >= 9 there are no near -1 eigenvalues (min|1 + lambda| about 26, smax probe), and the floor there is weight-suppressed (E_k's log cap).
 - gap: **K0 census at W4.** The dense small W4 tori carry on-line roots that would confound a C-line-free census less than a C-line object would, but the census was registered at W2 only. At W4, k3w plus the in-row m 32 -> 64 self-check bound the truncation instead.
+
+### Record: KW4 (G4K_KW4.out) and the W4 truncation census (G4K_w4census.out), 2026-11-30 08:19 IST. Registered FAILS -> STOP for the W4 row
+- **PASS:**
+  - k2w at all 6 (n 16 / 24 x s 0.25 / 2 / 3); its tolerance includes the dense tail.
+  - k6w at n 16 / 24 (<= 1.5e-4 of its bound).
+- **FAIL:**
+  - **k3w at all 6:** |F64 - F32| = 2.8e-6 to 1.35 absolute, against an E-only tolerance of 1e-13 to 2e-2.
+  - **k2w plant:** 2.00 observed against 0.185 predicted. It was measured against DENSE, so the unplanted truncation gap (about 2) swamped it.
+- **My slip (plant):** PRE printed the plant's ratio to tol as 0.043, i.e. it could NOT fire by design, and I did not stop on it.
+  - The mechanism gap: reg_lint checks that a predicted ratio is STATED, not that it clears the firing threshold.
+  - Proposed: the runner refuses to evaluate a gate whose own PRE ratio is below its threshold.
+- **Cause (census, descriptive):**
+  - At W4 the eigenvalue tail is POWER-LAW: the max-sector plain tail / |F| falls only about 10-15x from m 32 to 256. For example, n 24 s 2: 1.6e-6 (m 32), 8.6e-7 (64), 3.9e-7 (128), 1.1e-7 (256); n 16 s 0.25: 9.1e-6 to 9.2e-8 (m 192).
+  - W2 is EXPONENTIAL: 4e-15 to 5e-17 at m 32.
+  - So K0's "about 12 eigenvalues per sector, flat in n" is a W2 fact (W2-only census: a coverage gap, now filled), and **m 32 leaves about 1e-6 relative truncation error at W4**: the same order as the 2e-6 |R2| budget, and one-signed.
+- **SRc** was REFUSED by the guard at 08:09:45 (a dirty code file after my edit). It was relaunched at 08:18:37 on 07ffc7e with ctrl4b unchanged.
+- **Options for the W4 tail (to the Bridge; none run):**
+  - (A) Raise m. m 128 still leaves about 4e-7 rel and costs about 4x (ncv 257): the L64 W4 row becomes about 45 h, and L128 W4 out of reach.
+  - (B) A deflated stochastic closure: Tr(X22^2), with X22 = P X P and P = I - QQ^H from ARPACK's partial Schur vectors (an exact deflation of the dominant invariant subspace for non-normal X), by Hutchinson probes.
+    - Cost about +100-200 matvecs per sector; the error bar is statistical.
+    - Validated against dense at n 16 / 24 W4 before use.
+  - (C) Exact Tr X^2 from the low-rank Gram matrices V_r^T B1^-1 V_r'. Deterministic, but about Ny^2 (2W)^4 N flops per sector, i.e. about 20 min per node at L64 W4 (estimate) and much worse at L128.
+  - (D) First, a cheap probe: m 32 / 64 / 128 on 3 sectors at L64 W4 (Krylov only) to see whether the tail at L64 resembles n 16 / 24.
+  - **My recommendation: (D) then (B).**
+  - W2 is unaffected: the W2 rows can run as registered.
+
+### Record: SRc (G4K_SRc.out/.json; finished 2026-11-30 09:14 IST). ALL PASS
+- W2: 1/2 C[Tr M] = +6.151705619161 vs C[TB] = -6.151705613462, e 9.26e-10. W4: +33.00065351187 vs -33.00065351928, e 2.25e-10. Both at cpts 24, s_max 28, converged inner.
+- Plant: e 1.00e-5, equal to its prediction.
+- **Fable's sum rule C[Tr M] = -2 Term B is VERIFIED on the production torus at L64 W2 and W4** (a clean registered gate; the earlier post-result closures agree).
+- Side note: W2 with the converged path (9.3e-10) is slightly looser than the npt-40 original (5e-11); both are far inside 1e-8.
+
+## G4-K packet UPDATE for Sumit (via the Bridge and Neon), 2026-11-30 09:14 IST
+- **Sum rule:** verified at L64 W2 / W4 by the clean SRc (above). Premortem (4) is updated in place. L96 / L128: SRc runs before each row (registered).
+- **Error bar:** E_float + E_input + remainder <= 2e-6 |R2| (G4-K.7). E_input is measured per row by an M-perturbation rule (3 max-cond nodes, plus s 9 at W4; 3 draws). Prediction about 1e-8 at W4.
+- **Control coverage table:** in G4-K.5b. Gaps stated: the sum rule at L96 / L128 (runs before those rows), the HP sign test at W4, and the K0 census at W4, which is now done descriptively and gives the finding below.
+- **NEW FINDING, changes the cost and the design at W4:**
+  - The W4 eigenvalue tail is power-law. m 32 leaves about 1e-6 relative truncation error, the order of the whole budget (KW4 k3w FAIL; census).
+  - W2 is unaffected. The W4 rows need a tail treatment before production: options (A) larger m (about 4x cost, still about 4e-7), (B) a deflated stochastic Tr(X22^2) closure (recommended, about +100-200 matvecs per sector, validated against dense), (C) an exact low-rank Tr X^2 (deterministic, expensive). First a cheap L64 W4 m-probe.
+  - **Until then, the cost table's W4 entries are a LOWER bound.**
+- **Process:** the L64 W2 row could start now as registered (about 2.5 h), and the W4 row after the tail design. The Bridge decides.
