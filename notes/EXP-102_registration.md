@@ -1229,3 +1229,10 @@
   - At 100 c u Lam_abs_1 the predicted ratio is 9.04 (G4_K1pp_pre3_x100.out, kept), below the registered firing threshold of 10. The plant could not have passed even with working code, which is the pre-check's purpose.
   - The scale is now 1000 c u Lam_abs_1.
     - predicted impact/ratio: printed in G4_K1pp_pre3.out (linear in the scale, so about 90). Thresholds unchanged: >= 10 and >= 0.5 x predicted.
+
+### Record: launch guard installed (fleet launch rule, Bridge 2026-11-30)
+- tools/guarded_launch.sh refuses to start unless HEAD == the named hash, and the run files plus every top-level code file in scripts/ and tools/ are tracked and clean. It logs OK / REFUSED to tools/launch_guard.log, then execs. Self-test tools/guarded_launch_selftest.sh: 9/9, 8 of them must-refuse.
+- Written here, not copied: I do not open sister working trees.
+- **My own slip of the same kind tonight:** the k1'' run (34acf66) was chained after the commit with "; (time ...)". The commit succeeded, so it ran on committed code, but by luck of the chain, not by a guard.
+- **Found while installing:** scripts/exp102_g1r3.py, the runner of the RECORDED G1 run 3 (A4e), was never committed. It is committed now, unchanged from disk (mtime 2026-11-29 16:32). Its result commits did not carry it. A reproducibility gap, mine.
+- All new launches go through the guard. The running n = 32 K0 waiting launcher (pid 25624) is NOT edited while it runs.
