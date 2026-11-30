@@ -1,0 +1,12 @@
+PRE k1' n 12 s 0.25: c = 193 (n_p 164); bound abs min / max 2.48e-13 / 2.22e-12
+PRE k1' plant n 12 s 0.25 k 1 v0: drop pair (0, 1): |Delta| 1.77e-01 vs bound 1.15e-12 -> predicted ratio 1.5e+11
+PRE k1' n 16 s 0.25: c = 196 (n_p 164); bound abs min / max 3.47e-13 / 4.22e-12
+PRE n 16 s 0.25: k3' tol abs 3.50e-14 (floor 1.31e-15, tail 1.62e-14; rel 2.2e-14); k5' predicted dF -3.337e-06 (rel 2.1e-06, ratio 2.1e+04, eps_lin 6.1e-07); k6 bound max 8.4e-12
+PRE n 16 s 1.0: k3' tol abs 1.21e-12 (floor 5.49e-13, tail 5.69e-14; rel 1.3e-14); k5' predicted dF -2.174e-04 (rel 2.3e-06, ratio 2.3e+04, eps_lin 1.5e-05); k6 bound max 0.0e+00
+PRE n 16 s 2.0: k3' tol abs 2.14e-08 (floor 1.06e-08, tail 7.79e-11; rel 2.8e-12); k5' predicted dF -5.555e-02 (rel 7.2e-06, ratio 7.2e+04, eps_lin 4.3e-03); k6 bound max 0.0e+00
+PRE n 16 s 3.0: k3' tol abs 6.23e-05 (floor 2.86e-05, tail 2.52e-06; rel 1.6e-09); k5' predicted dF -2.233e+01 (rel 5.7e-04, ratio 5.7e+06, eps_lin 1.9e+00); k6 bound max 5.6e-10
+PRE n 24 s 0.25: k3' tol abs 1.27e-13 (floor 2.21e-15, tail 6.13e-14; rel 4.5e-14); k5' predicted dF -5.892e-06 (rel 2.1e-06, ratio 2.1e+04, eps_lin 7.7e-07); k6 bound max 2.1e-11
+PRE n 24 s 1.0: k3' tol abs 2.68e-12 (floor 8.95e-13, tail 4.43e-13; rel 1.8e-14); k5' predicted dF -3.613e-04 (rel 2.4e-06, ratio 2.4e+04, eps_lin 2.0e-05); k6 bound max 0.0e+00
+PRE n 24 s 2.0: k3' tol abs 3.54e-08 (floor 1.72e-08, tail 4.66e-10; rel 3.1e-12); k5' predicted dF -9.218e-02 (rel 8.0e-06, ratio 8.0e+04, eps_lin 5.5e-03); k6 bound max 0.0e+00
+PRE n 24 s 3.0: k3' tol abs 9.98e-05 (floor 4.81e-05, tail 1.75e-06; rel 1.7e-09); k5' predicted dF -3.769e+01 (rel 6.4e-04, ratio 6.4e+06, eps_lin 2.5e+00); k6 bound max 1.3e-09
+PRE k5' placed by impact at (n, s) = 24_2.0: predicted ratio 8.0e+04

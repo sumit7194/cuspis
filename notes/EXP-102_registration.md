@@ -1129,3 +1129,38 @@
   - **k5':** plant BY IMPACT on Tq (which carries dB): all class pairs x (1 + 1e-6). Predicted dF / F about 1e-6, so a ratio of about 1e4 to tol; the margin is stated before the run.
   - **k6 (new):** k <-> Ny - k symmetry at n 16 / 24, to 1e-12, before it is used to halve cost.
   - Also an m 32 -> 64 self-check on 3 sectors at L64 and L128 in production (no dense there).
+
+### G4-K.2b K1 amended controls, registered before running (2026-11-30 05:52 IST; Bridge GO with one change and one mechanism)
+- **Mechanism (Bridge):** tools/reg_lint.py runs in the commit-msg hook after overclaim_check. A NEW registration section is refused if a tolerance line lacks "derived from:" or a plant line lacks "predicted impact/ratio:".
+  - Self-test 5/5 PASS.
+  - It fires on the real 05:35 K1 registration (9 hits, including k1, k3, k5).
+  - A live commit with a bad section was REFUSED (rc 1; HEAD unchanged).
+- **Run order:** PRECHECK first (bounds, floors and plant impacts, printed and committed; NO gate quantity computed; predicted impact/ratio: per plant, in the k1' plant and k5' lines), then CTRL2 (the gates). Grid as before: k1' at n 12 / 16; k2 / k3' / k5' at n 16 / 24; k6 at n 16 / 24.
+- **k1' (matvec), s 0.25 STAYS IN THE GATE (Bridge):**
+  - At s 1 / 2 / 3: max over sectors and 3 random v of |FFT - dense| / |dense| <= 1e-12 rel.
+    - derived from: the measured gap at s 3 (1.8e-14 rel) is u-level, and K0's (c2) trace agreement is <= 1e-14. 1e-12 = about 10^4 u, room for the about 10 cancelling-free rounding stages (inner sum, two convolutions, B1^-1) at the observed scale. Registered 05:35, kept.
+  - At s 0.25: |FFT - dense| <= c u |y_abs| + 10 u |Xv| (absolute, per sector and v).
+    - derived from: Higham's summation bound gamma_n ~ n u on the linear coefficient Lam_c, a sum of n_p = 4 npt + 2 n_poles pieces (160 + 2 n_poles); plus about log2 N u per FFT convolution, for 2 convolutions (G0 and B1^-1).
+    - So c = n_p + 4 log2 N.
+    - |y_abs| = | |B1^-1| * Sum_r |U_r| (|G0_{k-r}| * (Lam_abs_r |U_r| |v|)) / Ny |, the same operator with every piece in absolute value (Lam_abs = entrywise Sum |pieces|).
+    - The 10 u |Xv| term covers the non-cancelling remainder (quadratic part etc.) at about 10 stages of relative-u rounding.
+  - **k1' plant (must fire):** drop the class pair (c, d) whose Tq contribution to |X_k v| is largest (chosen in PRECHECK, by impact).
+    - predicted impact/ratio: |Delta| / tol from PRECHECK (Delta = that pair's contribution, computed alone). Must be >= 1e2.
+- **k2 (unchanged):** Krylov F (m 32) == dense slogdet F, <= 1e-10 rel.
+  - derived from: NOT derived; registered 05:35, before derivations were required; kept unchanged so a passed gate is not loosened.
+  - The derived bound 2 floor + tail (below) is printed alongside, descriptive.
+- **k3' (Ritz):** |F(m 32) - F(m 64)| <= 2 Sum_k u ||X_k||_2 / min_j |1 + lambda_j| + 2 tail_32 (absolute).
+  - derived from: first-order perturbation of log|1 + lambda_0| under an eigenvalue backward error u ||X|| (D3: Ritz and dense agree on 1 + lambda_0 to about u ||X||). Factor 2 for two independent Ritz computations. tail_32 = the dense plain tail beyond m 32 (K1 k4).
+  - ||X_k||_2 and the eigenvalues are from dense (PRECHECK).
+- **k4 (unchanged):** dense plain tail beyond m 32 <= 1e-11 rel.
+  - derived from: NOT derived; registered 05:35, kept unchanged.
+- **k5' plant (by impact):** every Tq x (1 + 1e-6) at the (n, s) of largest predicted |dF| / |F|. k2 must FAIL there with residual >= 1e2 x tol, and within a factor 2 of the prediction.
+  - predicted impact/ratio: dF = 1e-6 Sum_k Sum_j Re[lambda_j / (1 + lambda_j) - lambda_j], from dense eigenvalues. This takes X -> (1 + 1e-6) X, since Lam is about 1e-10 and Tq carries dB (D2). Ratio = |dF / F| / 1e-10, printed in PRECHECK.
+- **k6 (symmetry, before use):** dense |(X_k - X_{Ny-k}) v| <= 2 (c u |y_abs| + 10 u |Xv|), for every k, 3 random v, s 0.25 / 3.
+  - derived from: two independently assembled dense sums, each under the k1' bound.
+  - Analytically dB_{Ny-k} = dB_k and B1_{Ny-k} = B1_k, because g_p = g_{-p} and the classes are symmetric. So any excess is a construction asymmetry.
+- **Pre-run amendment to the k5' placement (after PRECHECK2, before any gate quantity; G4_K1_precheck2.out kept as it was):**
+  - PRECHECK2 placed k5' at (24, 3) with a predicted ratio of 6.4e6. There the prediction is dominated by the near -1 eigenvalue: lambda_0 / (1 + lambda_0) is about -2e6. A 1e-6 change in X moves 1 + lambda_0 (about 5e-7) by about 1e-6, past zero. So the first-order prediction is INVALID there.
+  - New rule: place k5' at the largest predicted |dF / F| among (n, s) with eps_lin = max_j |1e-6 lambda_j / (1 + lambda_j)| <= 1e-2.
+    - derived from: the second-order term is about eps_lin / 2 of the first, so the prediction holds to about 0.5%, well inside the registered factor-2 window.
+    - predicted impact/ratio: printed by PRECHECK2b; expected (24, 2) at about 8e4, where eps_lin is about 1e-6 / 2e-4 = 5e-3.
