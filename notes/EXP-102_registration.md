@@ -1404,3 +1404,19 @@
 - **k1p plant (must fire):** drop the class pair with the largest Tq contribution at n 12 W4, s 3, k 1, v0.
   - predicted impact/ratio: |Delta X v| / (1e-12 |X v|), from the FFT alone, printed before the gate in the same run. It must be >= 1e2.
 - **Path-vs-npt40 effect (descriptive):** |F(path) - F(npt 40)| / |F| at L64 W4, s 3, sector 0.
+
+### Record: k1p (G4K_k1p.out, G4K_k1p_diag.out; 2026-11-30 08:00 IST). W4 FAILED as registered -> STOP; cause located
+- **As registered:**
+  - W2 PASS (1.6e-13 at s 3 and 6).
+  - **W4 FAIL: 1.7e-10 (s 3) and 1.3e-8 (s 6) against 1e-12.** This is the FIRST W4 matvec test of any K control: K1, k1', k1'' and K0 all ran at W2. A coverage gap of mine; the 1e-12 was derived from W2 evidence only.
+  - The plant fired at 2.4e11, equal to its prediction.
+  - Descriptive: L64 W4 s 3 sector 0, F(npt 40) vs F(path) differs by 2.9e-6 rel.
+- **POST-RESULT diagnosis:**
+  - M (the cut block) differs between dense pinv and the FFT kernel by 6e-16 to 1.6e-15.
+  - Over the path nodes, K_dense vs K_fft differs by up to 9.7e-11, at a = 0.25 + 2.77i (class 1), where cond(C^-1 + M) = 2.5e6.
+  - **DECISIVE:** the dense reference rebuilt from the FFT kernel's G0 / A / M (same residues) matches the FFT matvec to 3.3e-15 / 2.7e-15 at s 3 / 6.
+  - So the W4 gap is INPUT sensitivity: float64 rounding of M, amplified by K's conditioning on the inner_path legs. It is shared by every float64 route (production dense included). No FFT / Krylov defect.
+  - Grade: verified (decisive test).
+- **Consequence:** the W4 production operator carries an input floor of about 1e-10 (s 3) to 1e-8 (s 6) relative on X. The G4-K.3 error bar has NO term for it.
+  - Proposal (for the Bridge): E_input per row, measured by re-running a few nodes with M perturbed by random relative 2u, and added to the 2e-6 |R2| criterion.
+  - Rough size: 1e-8 x a weighted |F| of order 1 at W4 s 3-6, i.e. about 1e-8, against 2e-6 |R2|. Comfortable if R2 is O(1) (estimate, unverified).

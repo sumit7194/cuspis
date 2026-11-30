@@ -1,0 +1,7 @@
+class 0: |M_dense - M_fft| / |M| 1.6e-15
+class 1: |M_dense - M_fft| / |M| 6.0e-16
+class 3: |M_dense - M_fft| / |M| 5.8e-16
+s 3.0: max over path nodes |K_dense - K_fft| / |K| = 9.7e-11 at a = 0.2500+2.7700j (class 1), cond(C^-1 + M) there 2.5e+06
+s 6.0: max over path nodes |K_dense - K_fft| / |K| = 9.7e-11 at a = 0.2500+2.7700j (class 1), cond(C^-1 + M) there 2.5e+06
+DECISIVE s 3.0: FFT vs dense-with-FFT-kernel inputs (same residues): max rel 3.3e-15
+DECISIVE s 6.0: FFT vs dense-with-FFT-kernel inputs (same residues): max rel 2.7e-15
