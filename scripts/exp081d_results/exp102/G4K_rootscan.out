@@ -1,0 +1,10 @@
+CONTROL must-fire T12W4      on-line roots: [(0, [-0.552701, 0.552701])];  |z| = 1 roots: 0;  complex roots: 0
+CONTROL clean T12W2          on-line roots: none;  |z| = 1 roots: 0;  complex roots: 0
+PTorus L 48 W 2              on-line roots: none;  |z| = 1 roots: 0;  complex roots: 0
+PTorus L 48 W 4              on-line roots: [(0, [-1.70371, 1.70371])];  |z| = 1 roots: 0;  complex roots: 0
+PTorus L 64 W 2              on-line roots: none;  |z| = 1 roots: 0;  complex roots: 0
+PTorus L 64 W 4              on-line roots: none;  |z| = 1 roots: 0;  complex roots: 0
+PTorus L 96 W 2              on-line roots: none;  |z| = 1 roots: 0;  complex roots: 0
+PTorus L 96 W 4              on-line roots: none;  |z| = 1 roots: 0;  complex roots: 0
+PTorus L 128 W 2             on-line roots: none;  |z| = 1 roots: 0;  complex roots: 0
+PTorus L 128 W 4             on-line roots: none;  |z| = 1 roots: 0;  complex roots: 0
