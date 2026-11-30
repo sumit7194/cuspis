@@ -1526,3 +1526,27 @@
   - W2 is unaffected. The W4 rows need a tail treatment before production: options (A) larger m (about 4x cost, still about 4e-7), (B) a deflated stochastic Tr(X22^2) closure (recommended, about +100-200 matvecs per sector, validated against dense), (C) an exact low-rank Tr X^2 (deterministic, expensive). First a cheap L64 W4 m-probe.
   - **Until then, the cost table's W4 entries are a LOWER bound.**
 - **Process:** the L64 W2 row could start now as registered (about 2.5 h), and the W4 row after the tail design. The Bridge decides.
+
+### Record: L64 W2 row LAUNCHED 2026-11-30 09:15:12 IST (Bridge GO ii; G4-K.5b as registered, W2 only)
+- The guard logged OK at head d8b4f2e. pid 13426: RUN 64 2 on the line (0, 0.5, 1.5, 3, 6, 9), cpts 24, 120 nodes, converged path, seeded v0. 1 process, nice 10, 1 BLAS thread. Load 3.8, free 5.4 GiB.
+- G4-K.5b's W4 pre-conditions (k3w, the k2w plant) FAILED and do not bear on W2, which the Bridge ruled explicitly.
+- Projection: 1.24 min per node, so about 2.5 h. 25% check-in at about 40 min (30 nodes): node times, RSS, ARPACK, self-checks. Pause-only stop date: 2026-12-01 06:15.
+- EINPUT 64 2 follows through the guard, then READ.
+
+### Mechanism: PRE-ratio refusal (Bridge ruling iii), 2026-11-30 09:16 IST
+- tools/pregate.py require(name, predicted_ratio, threshold): logs OK / REFUSED to tools/pregate.log. On REFUSED (ratio below threshold, or not finite) it exits 4 BEFORE the gate is computed.
+- Self-test 5/5: the KW4 0.043 case and the k1'' x100 case (9.04 < 10) both REFUSE; NaN REFUSES; 1e3 and at-threshold both run.
+- Every new runner with a gate or plant calls it after its PRE phase.
+
+### G4-K.8 Probe (D): the W4 tail at L64, registered before running (descriptive; decides between A / B / C)
+- **What:** L64 W4, sectors 0 / 1 / 16, s 0.25 / 2 / 3 / 6. KT on the converged path, seeded v0; F(m) for m 32 / 64 / 128.
+  - d1 = |F(64) - F(32)| / |F|; d2 = |F(128) - F(64)| / |F|; r = d2 / d1.
+  - Tail estimate at m 32: T32 about d1 / (1 - r) for r < 1 (geometric-in-doubling model).
+- **Per-node target:** truncation <= 1e-8 relative of F.
+  - derived from: 1/200 of the 2e-6 |R2| budget. That leaves room for a cancellation factor Sum w |F| / |Sum w F| of up to about 20 at W4 (unmeasured; the L64 W2 row will give the W2 value), plus E_float and E_input.
+- **Decision rule (fixed now; worst sector and s):**
+  - **(A) larger m** if T(m*) <= 1e-8 for some m* <= 128 (extrapolated by r), i.e. at most 4x the cost.
+  - **(B) the deflated stochastic closure** if r >= 0.4 (slow, as at n 16 / 24) or m* > 128.
+    - derived from: r = 0.4 per doubling keeps T(128) >= 0.16 T(32), so (A) cannot reach 1e-8 from T(32) about 1e-6 within 4x.
+  - **(C)** only if (B)'s validation fails.
+- **Cost:** about 3 x 4 x (5 + 10 + 25 s) plus set_beta, about 10 min. Runs after the W2 row (1 process). Descriptive with a fixed decision rule; no deliberate perturbation, so pregate does not apply.
