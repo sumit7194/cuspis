@@ -74,10 +74,13 @@ if mode == "EINPUT":                                                            
 if mode == "READ":
     recs = [json.load(open(fn(s))) for s, _ in nodes if os.path.exists(fn(s))]; assert len(recs) == len(nodes), f"{len(recs)} of {len(nodes)} nodes present"
     F = lambda r: sum(mult[int(k)] * v["F"] for k, v in r["sectors"].items()); E = lambda r: sum(mult[int(k)] * v["E"] for k, v in r["sectors"].items())
-    R2a = 0.5 * sum(r["w"] * F(r) for r in recs) / Ny; CTB = sum(r["w"] * r["TB"] for r in recs); CTrM = sum(r["w"] * r["TrM"] for r in recs) / Ny
-    R2b = CTB + 0.5 * (sum(r["w"] * (F(r) + r["TrM"]) for r in recs) / Ny); Ef = 0.5 * sum(r["w"] * E(r) for r in recs) / Ny
-    ei = os.path.join(OUT, "EINPUT.json"); Ein = json.load(open(ei))["rho"] * 0.5 * sum(r["w"] * abs(F(r)) for r in recs) / Ny if os.path.exists(ei) else float("nan")
-    last = [r for r in recs if r["s"] >= seg[-2]]; lastp = 0.5 * abs(sum(r["w"] * F(r) for r in last)) / Ny
-    print(f"L{L} W{W} line {seg} cpts {cpts}: R2 = 1/2 C[g - TrM] = {R2a:+.12e};  Term B + 1/2 C[g] = {R2b:+.12e} (diff {R2a - R2b:+.2e} = sum-rule residual on this line; 1/2 C[TrM/Ny] + C[TB] {0.5 * CTrM + CTB:+.2e})", flush=True)
+    # normalisation (fixed post-result, 2026-11-30): F, TrM and TB_node are all UNnormalised sums over sectors (SRc: 1/2 C[TrM] + C[TB] = 0)
+    R2a = 0.5 * sum(r["w"] * F(r) for r in recs); CTB = sum(r["w"] * r["TB"] for r in recs); CTrM = sum(r["w"] * r["TrM"] for r in recs)
+    R2b = CTB + 0.5 * sum(r["w"] * (F(r) + r["TrM"]) for r in recs); Ef = 0.5 * sum(r["w"] * E(r) for r in recs)
+    srl = abs(R2a - R2b) / abs(R2a)
+    print(f"   sum-rule consistency on this line |R2a - R2b| / |R2a| = {srl:.1e} -> {'OK' if srl <= 1e-8 else 'FLAG: normalisation or sum-rule problem (SRc tol 1e-8)'}", flush=True)
+    ei = os.path.join(OUT, "EINPUT.json"); Ein = json.load(open(ei))["rho"] * 0.5 * sum(r["w"] * abs(F(r)) for r in recs) if os.path.exists(ei) else float("nan")
+    last = [r for r in recs if r["s"] >= seg[-2]]; lastp = 0.5 * abs(sum(r["w"] * F(r) for r in last))
+    print(f"L{L} W{W} line {seg} cpts {cpts} (unnormalised; / Ny {R2a / Ny:+.12e}): R2 = 1/2 C[g - TrM] = {R2a:+.12e};  Term B + 1/2 C[g] = {R2b:+.12e} (diff {R2a - R2b:+.2e} = 1/2 C[TrM] + C[TB] on this line {0.5 * CTrM + CTB:+.2e})", flush=True)
     tot = Ef + Ein + lastp
     print(f"   E_float {Ef:.2e}; E_input {Ein:.2e}; last-panel |1/2 C| {lastp:.2e} (remainder proxy); criterion (G4-K.7) E_float + E_input + last <= 2e-6 |R2|: {tot / abs(R2a):.2e} -> {'PASS' if tot <= 2e-6 * abs(R2a) else 'FAIL (or E_input missing)'}", flush=True)

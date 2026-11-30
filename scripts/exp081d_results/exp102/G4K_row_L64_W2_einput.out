@@ -1,0 +1,11 @@
+EINPUT L64 W2: nodes by kappa [(np.float64(5.6102), '4.5e+03'), (np.float64(5.73), '4.5e+03'), (np.float64(5.9074), '4.5e+03')]
+   s 5.6102 draw 0: |dF| / |F| 1.05e-04 (kappa 4.5e+03)
+   s 5.6102 draw 1: |dF| / |F| 1.06e-04 (kappa 4.5e+03)
+   s 5.6102 draw 2: |dF| / |F| 3.63e-05 (kappa 4.5e+03)
+   s 5.7300 draw 0: |dF| / |F| 6.48e-05 (kappa 4.5e+03)
+   s 5.7300 draw 1: |dF| / |F| 8.25e-05 (kappa 4.5e+03)
+   s 5.7300 draw 2: |dF| / |F| 3.84e-05 (kappa 4.5e+03)
+   s 5.9074 draw 0: |dF| / |F| 1.00e-04 (kappa 4.5e+03)
+   s 5.9074 draw 1: |dF| / |F| 7.42e-05 (kappa 4.5e+03)
+   s 5.9074 draw 2: |dF| / |F| 1.78e-04 (kappa 4.5e+03)
+EINPUT L64 W2: rho 1.78e-04

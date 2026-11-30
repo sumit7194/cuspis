@@ -814,3 +814,8 @@ Everything is committed and pushed. Nothing is running. Where things stand:
 - [ ] WAITING: Bridge on testing inner()'s "anchored second-factor tails (equal) 2x2" shortcut at W4 (a production-relevant suspect), or G4 via 1/2 C[g - Tr M] with inner_path.
 - [x] EXP-102 G1 run 4 (87ced6d): FAIL, identical to run 3 (9e-10); all numerical confounds out; the sum rule fails at W4 by 5.5e-6 (W2 8.7e-10). Bridge hypothesis (ii) boundary poles of Tr M_beta at i(s_j +- s_k): prediction +8.0e-5 at W4, < 1e-9 at W2.
 - [ ] WAITING: Bridge's word on the boundary-pole residue test (and the outside read of Fable's derivation). G4 suspended. If (ii) closes it: a production C[g] boundary-pole check at W >= 4 goes to the Bridge first.
+
+## Parked for the next write-up update (Sumit ruling 2026-11-30, via the Bridge)
+- [ ] One-line methods note: s_cut = inf on the installed path and contour radius >= 1e-4 for future production. Labelled post-registration method changes, with the plain construction's instability above s = 3 stated.
+- [ ] Fix the 4th-decimal entries in report.md and the audit note (1.9440 -> 1.9439, etc.; R_D 2.9481 -> 2.9479; r 1.7368 -> 1.7370). Cite 1666cda / 05722ee / 8fcf85d (the A7 table).
+- [ ] Public text: field terms (fleet rule 7) and the full citation list, each checked at source (cite-everything rule).

@@ -1,0 +1,2 @@
+L64 W2 line (0.0, 0.5, 1.5, 3.0, 6.0, 9.0) cpts 24: R2 = 1/2 C[g - TrM] = -1.541145001002e-01;  Term B + 1/2 C[g] = -6.209699713263e+00 (diff +6.06e+00 = sum-rule residual on this line; 1/2 C[TrM/Ny] + C[TB] -6.06e+00)
+   E_float 2.74e-12; E_input 2.74e-05; last-panel |1/2 C| 1.10e-13 (remainder proxy); criterion (G4-K.7) E_float + E_input + last <= 2e-6 |R2|: 1.78e-04 -> FAIL (or E_input missing)

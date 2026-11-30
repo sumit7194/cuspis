@@ -1,0 +1,14 @@
+POST-RESULT corrected READ (no /Ny on F and TrM; TB_node and TrM both unnormalised, as SRc): 120 nodes
+  R2 = 1/2 C[g - TrM] = -9.863328006414e+00;  Term B + 1/2 C[g] = -9.863328000715e+00;  diff (= 1/2 C[TrM] + C[TB] on this line) -5.70e-09 (rel 5.8e-10)
+  per unit y-length (/Ny): R2 = -1.541145001002e-01
+  E_float 1.75e-10 (rel 1.8e-11); cancellation factor Sum w|F| / |Sum w F| = 1.00
+  E_input as registered = rho 1.78e-04 x 1/2 Sum w|F| = 1.76e-03 (rel 1.8e-04)
+     node s 5.6102 draw 0: kappa 4.5e+03 rel 1.1e-04  weight x |dF| = 1.4e-14
+     node s 5.6102 draw 1: kappa 4.5e+03 rel 1.1e-04  weight x |dF| = 1.4e-14
+     node s 5.6102 draw 2: kappa 4.5e+03 rel 3.6e-05  weight x |dF| = 4.8e-15
+     node s 5.7300 draw 0: kappa 4.5e+03 rel 6.5e-05  weight x |dF| = 3.4e-15
+     node s 5.7300 draw 1: kappa 4.5e+03 rel 8.3e-05  weight x |dF| = 4.4e-15
+     node s 5.7300 draw 2: kappa 4.5e+03 rel 3.8e-05  weight x |dF| = 2.0e-15
+     node s 5.9074 draw 0: kappa 4.5e+03 rel 1.0e-04  weight x |dF| = 1.1e-15
+     node s 5.9074 draw 1: kappa 4.5e+03 rel 7.4e-05  weight x |dF| = 7.8e-16
+     node s 5.9074 draw 2: kappa 4.5e+03 rel 1.8e-04  weight x |dF| = 1.9e-15

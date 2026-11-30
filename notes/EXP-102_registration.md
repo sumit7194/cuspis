@@ -1582,3 +1582,30 @@
     - derived from: as G4-K.9, with the remainder |log(1 + x) - x + x^2/2 - x^3/3| <= |x|^4 / (4 (1 - |x|)).
   - The validation gate, plant rule (predicted impact/ratio: as registered for B1p, pregate threshold 10) and criterion entry are unchanged in form, with E_tail as now defined.
   - Descriptive, added: E_tail / |F_k| per sector (how far the bar sits from the 1e-8 per-node target of G4-K.8), and the closure's reduction factor.
+
+### Record: Sumit's ruling on s_cut / contour radius (relayed by the Bridge, 2026-11-30 11:11 IST)
+- **NO public correction:** no printed headline changes.
+- **For future production:** s_cut = inf on the installed path, and contour radius >= 1e-4. Both are labelled POST-REGISTRATION method changes, with the plain construction's instability above s 3 stated.
+- **At the next write-up update:**
+  - a one-line methods note;
+  - fix the 4th-decimal entries in report.md and the audit note (e.g. 1.9440 -> 1.9439), citing the table commits 1666cda / 05722ee / 8fcf85d.
+  - Not done now; parked in TODO.md.
+
+### Record: the L64 W2 row and its chain (G4K_row_L64_W2*.out, G4K_probeD.out, G4K_B1.out; finished 11:15 IST)
+- **Row:** 120 nodes, 98.5 min (0.59-0.86x projection), RSS 0.13 GiB. No pause or ARPACK failure. Self-checks at s 3 / 6 / 9 and the last node are <= 0.003 of tolerance.
+- **READ as first run (G4K_row_L64_W2_read.out, kept): my normalisation bug AGAIN.** READ divided F and TrM by Ny but not TB_node, the same slip as the registered SR. Its printed "sum-rule residual 6.06" is that bug.
+  - POST-RESULT fix: READ now uses unnormalised sums throughout, and AUTO-FLAGS |R2a - R2b| / |R2a| > 1e-8 (the SRc tol). That flag would have caught the slip at once.
+  - Corrected (G4K_row_L64_W2_read_corrected.out):
+    - **R2(L64, W2) = 1/2 C[g - Tr M] = -9.863328006414** (per Ny: -0.1541145001002) on the truncated line, cpts 24;
+    - Term B + 1/2 C[g] = -9.863328000715: the forms agree to 5.8e-10;
+    - E_float 1.75e-10 (1.8e-11 rel); last panel 7.1e-12; cancellation factor 1.00.
+- **E_input (G4-K.7, as registered): rho = 1.78e-4, so E_input = 1.76e-3 = 1.8e-4 rel, and the criterion FAILS as registered (1.78e-4 against 2e-6).**
+  - POST-RESULT diagnosis: the max-kappa nodes are s 5.61 / 5.73 / 5.91 (kappa 4.5e3), where w is about 1e-15 and F's near -1 eigenvalue is in the float-floor regime, so |dF| / |F| reaches about 1e-4. Their weighted contributions w |dF| are 1e-15 to 1.4e-14.
+  - The rule "max relative sensitivity x the whole row's weighted |F|" transfers a weight-negligible node's floor-regime sensitivity to the small-s nodes that carry the weight. The rule is the problem: a design flaw of mine within the Bridge's spec.
+  - Proposed for the Bridge: choose nodes by predicted IMPACT, w(s) |F(s)| x kappa(s) (the plants-by-impact analogue), and set E_input = Sum over panels of (max sampled rho in the panel) x the panel's 1/2 Sum w |F|.
+- **Probe D (G4-K.8):** at L64 W4, sectors 0 / 1 / 16, s 0.25 / 2 / 3 / 6: d1 = 4e-15 to 7.6e-10, d2 <= 4e-14, r <= 0.01.
+  - **DECISION by the rule: (A) with m* = 32.** The current m 32 suffices at L64 W4 (T32 <= 7.6e-10 < 1e-8).
+  - The power-law tail at n 16 / 24 is a small-torus effect: every small W4 torus carries a sector-0 on-line root nearby. L128 W4 needs its own probe D before its row.
+- **B1 (G4-K.9, cubic):** ALL 66 sectors PASS. PRE ratio 50.08 > 10, so pregate OK; the B1p plant fired at 1.5e-7 against a 3.0e-9 bound, i.e. 50x as predicted. Closure gain: median 76x (min 5x). Cost 292-364 matvecs per sector.
+  - (B) is VALIDATED but NOT needed at L64 W4. It stays available for L128 if probe D says so.
+- **So:** the L64 W4 row can run as registered (m 32), at a measured W2 pace of about 0.65x projection, i.e. about 7.5 h. The packet's W4 cost is no longer a lower bound at L64.
