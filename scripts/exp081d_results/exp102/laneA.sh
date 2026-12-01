@@ -1,0 +1,4 @@
+#!/bin/bash
+cd "$(dirname "$0")/../.."; export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 RUN_LABEL=g4k_row/L128_W4
+../tools/load_wait.sh 1 -- ../tools/guarded_launch.sh 7c6de06 --files exp102_g4k_row_v2.py exp102_g4_K1.py exp102_g4k_sumrule.py exp102_g4k_sr_diag.py exp102_g2w.py exp102_sums.py exp102_core.py sigma3d.py ../tools/runcfg.py -- nice -n 10 ../.venv/bin/python exp102_g4k_row_v2.py RHO 128 4 0 0.5 1.5 3 6 9 12 16 --only 0.0012 --draw 0 --tag rho > exp081d_results/exp102/G4K_rho_d0.out 2>&1
+../tools/load_wait.sh 1 -- ../tools/guarded_launch.sh 7c6de06 --files exp102_g4k_row_v2.py exp102_g4_K1.py exp102_g4k_sumrule.py exp102_g4k_sr_diag.py exp102_g2w.py exp102_sums.py exp102_core.py sigma3d.py ../tools/runcfg.py -- nice -n 10 ../.venv/bin/python exp102_g4k_row_v2.py RHO 128 4 0 0.5 1.5 3 6 9 12 16 --only 0.0012 --draw 2 --tag rho > exp081d_results/exp102/G4K_rho_d2.out 2>&1
