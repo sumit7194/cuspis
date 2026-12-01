@@ -2005,3 +2005,30 @@
 | in-row self-check | s 3 / 6 / 9 / last | s 3 / 6 / 9 / last |
 | cross-machine reproducibility | reference node (s 0.0012) | recompute at the new commit |
 | runcfg / guard | 9b2b728 | new commit |
+
+### Record: the cross-machine reproducibility node (G4-K.5d), 2026-12-01 09:01 IST. FAILED AS REGISTERED -> option (B) NOT started
+- Node s = 0.001203195001 (L128 W4): Air (9b2b728, 140.9 min) vs Mac (38842be, 55.9 min; Mac RSS 0.92 GiB).
+- **F_node:** Air -25.35813843214211, Mac -25.35813843222123, |d| = 7.91e-11 (3.1e-12 rel) against the registered E budget 3.06e-13: **FAIL.**
+  - Worst sector |dF_k| is 1.8e-11 (k 0).
+- **TrM** rel 3.3e-14, **TB** rel 0 (tol 1e-10): PASS.
+- Per G4-K.5d: no Mac W4 processes started (none had); the merge loop NOT started; the Air continues untouched. Reported to the Bridge.
+- **POST-RESULT diagnosis (an incompletely derived tolerance, mine):** the registered budget counted only the per-Ritz-value eigenvalue floor (Ek). It OMITTED input rounding: the kernels (G0, M, K) are computed independently on each chip, so they differ at the u level. That is exactly what E_input's perturbation measures.
+  - At L64 W4, the same panel [0, 0.5], the measured relative input sensitivity is rho = 7.1e-11 (G4-K.7b, EINPUT2 64 4). The cross-chip difference, 3.1e-12 rel, is about 20x BELOW it: consistent with input rounding, not a defect.
+  - The 3.06e-13 budget was too tight by construction; this belongs to the gate-parity / derived-tolerance lessons.
+- **Proposed re-registration (needs the Bridge):** cross-machine tolerance = E_node(Mac) + E_node(Air) + 2 rho_panel |F_node|.
+  - derived from: two independent computations, each with the per-Ritz floor (G4-K.3) plus input-rounding sensitivity at relative 2u (G4-K.7b).
+  - rho_panel taken from L64 W4's measured panel value, or better measured at L128 by one EINPUT-style perturbation at this node first (about 3 x 56 min Mac).
+  - Under it the observed 7.9e-11 would pass (2 x 7.1e-11 x 25.4 = 3.6e-9), but that is post hoc. So the Bridge rules, and a FRESH node is used for the re-check.
+
+### G4-K.5e Amendment: the cross-machine tolerance (Bridge approval), registered BEFORE any measurement (2026-12-01 09:05 IST)
+- **Reason (post-result):** the G4-K.5d reproducibility node (s 0.0012) FAILED its registered budget (7.9e-11 vs 3.06e-13), which omitted input rounding. **That node's FAIL stands and is NOT re-graded.**
+- **New cross-machine tolerance:** |F_node(Mac) - F_node(Air)| <= E_node(Mac) + E_node(Air) + 2 rho_panel(L128) |F_node|.
+  - derived from: two independent computations, each carrying (a) the per-Ritz-value float floor (G4-K.3 Ek) and (b) input-rounding sensitivity at relative 2u (the G4-K.7b perturbation). rho is measured at L128, NOT borrowed from L64.
+  - The TrM / TB tolerance is unchanged (1e-10 rel; derived from: G4-K.5d, deterministic sums x10 for chip orderings).
+- **rho_panel(L128) measurement:** mode RHO in exp102_g4k_row_v2.py at node s 0.0012 (panel [0, 0.5]). 3 draws of M_c -> M_c o (1 + 2u xi), xi symmetric uniform [-1, 1], seeds [L, W, round(s * 1e6), d, 13]. rho = max |F_d - F_0| / |F_0|.
+  - F_0 is the Mac repro node's F (computed at 38842be). The RHO mode adds code but changes no node computation, so F_0 is the same deterministic Mac computation.
+  - 3 parallel single-core processes, about 56 min, under load_wait.
+- **Re-check on a FRESH Air-finished node** that no one has compared: s 0.0063 (Air part 1's first node), Mac recompute with --only 0.0063 --tag repro2, using the same panel's rho (both nodes are in [0, 0.5]).
+  - PASS: start (B) as approved (G4-K.5d).
+  - FAIL: report; (B) stays off; the Air plan (A) continues.
+- The Mac W2 row continues untouched. Projected W4 end with (B): about Thu 13:00.
