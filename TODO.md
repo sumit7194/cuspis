@@ -819,3 +819,8 @@ Everything is committed and pushed. Nothing is running. Where things stand:
 - [ ] One-line methods note: s_cut = inf on the installed path and contour radius >= 1e-4 for future production. Labelled post-registration method changes, with the plain construction's instability above s = 3 stated.
 - [ ] Fix the 4th-decimal entries in report.md and the audit note (1.9440 -> 1.9439, etc.; R_D 2.9481 -> 2.9479; r 1.7368 -> 1.7370). Cite 1666cda / 05722ee / 8fcf85d (the A7 table).
 - [ ] Public text: field terms (fleet rule 7) and the full citation list, each checked at source (cite-everything rule).
+
+## EXP-102 G4-K open items (2026-12-01)
+- [ ] **Before ANY L256 proposal (Bridge):** measure the W2 SRc residual's L-scaling and find its source, so the L256 tolerance comes with a derivation. Points in hand: L12 4.5e-11 (smoke, 9b2b728 code), L64 9.3e-10, L128 7.8e-9 (registered, both PASS at 1e-8). The local exponent is about 1.8 (L12 -> 64) and about 3.1 (L64 -> 128): ACCELERATING. Suspects (unverified): the residue-input floor (float64 contour residues), or the inner_path quadrature at large s growing with L.
+- [ ] Grade the table rows of the three Neon runs (60 / 100 / looped) once the final (2,4) k = 1 value exists.
+- [ ] G4-R2 n = 2 cross-check: code after the L128 launch (approved in principle; registered, NOT blind).

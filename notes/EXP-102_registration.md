@@ -1916,3 +1916,92 @@
 - **G4-K.5c code (applied after chain5; no running process uses these scripts):**
   - SRC takes [L] [W] with runcfg (smoke: L12 W2 SRc PASS 4.5e-11);
   - the row RUN takes --part i/n (interleaved) and a STOP_REQUESTED file (smoke: --part 1/3 did 8 of 24 nodes; STOP paused before any node).
+
+### Record: L128 launch state (2026-12-01 00:25 IST; Bridge GO a + b)
+- **SRc L128 on the Mac:** W2 pid 39705 and W4 pid 39838; guard OK at 9b2b728, 00:24:01 / 00:24:04; load 4.5.
+- **Air deploy:** git bundle of main, scp, clone into ~/Github/fleet-air/corner_function_9b2b728, checkout 9b2b728 (clean). **12 of 12 files verified identical in sha256 + mode** against the Mac list. venv ~/Github/fleet-air/.venv (numpy 2.4.3 / scipy 1.17.1); CUSPIS env count 0; memory 71% free at 00:24.
+- **Guard and output:** the clean-tree check covers only top-level scripts/*.py|*.sh and tools/*.py|*.sh. Node JSONs (scripts/exp081d_results/...) are ignored, so the 4 launches are order-independent.
+- **Air launcher ~/Github/fleet-air/l128_w4_launch.sh (outside the repo):**
+  - refuses if CUSPIS_* is set;
+  - waits for 0 ansatz-air-b2fix processes on two checks 300 s apart (read-only ps; 12 at 00:25);
+  - waits for the marker SRC_PASSED_9b2b728 (written by me only after SRc PASSES);
+  - requires memory_pressure free >= 50%;
+  - then 4 x guarded_launch.sh 9b2b728 RUN 128 4 ... --part i/4.
+- **The Mac W2 row** launches after SRc passes, through load_wait + the guard.
+
+### Record: SRc at L128 (G4K_SRc_L128_W2/W4.out) and the L128 launches, 2026-12-01 02:56 IST
+- **SRc L128: PASS.**
+  - W2: e = 7.78e-9 (1/2 C[Tr M] = +12.59770430883, C[TB] = -12.59770440685; 6008 s).
+  - W4: e = 4.40e-9 (+67.61646856621 / -67.61646826877; 8631 s).
+  - Plant e = 1.00e-5 (= prediction).
+  - Watch item: the W2 residual grew from 9.3e-10 (L64) to 7.8e-9 (L128), close to the 1e-8 tolerance. It passed as registered. A likely source is the residue-input / quadrature floor growing with L (unverified); it is weight-relevant for an L256 extension, if ever.
+- **Launches (all guard OK at 9b2b728; config echoes match):**
+  - Air W4 parts 0-3: pids 92888 / 92994 / 93100 / 93204 at 02:55:14-20 (B2-7 cleared on two checks; memory_pressure free 71%; SRC_PASSED marker written by me after the PASS).
+  - Mac W2: pid 83031 at 02:56:11 (load_wait: load 3.7).
+- Pilot = the first 2 completed nodes per Air process; then the projection is reported (and the run continues, per Sumit). 25% check-in after about 25% of each process's nodes.
+
+### Gate-parity check (Bridge rule after tabula §215b; 2026-12-01 03:52 IST): every target gate also runs in each control, or is listed target-only with a reason
+- **(1) Row self-check |F64 - F32| <= E(64) + E(32) (G4-K.5b / 5c; targets L64 / L128):**
+  - Its control k3w (dense n 16 / 24 W4, G4-K.4b) ran under the SAME rule (same Ek code) and FAILED (the small-torus power-law tail; recorded).
+  - The targets pass because their tail is tiny, but that is certified by a DIFFERENT gate: probe D (T32 <= 1e-8 rel, G4-K.8 / 8b) at L64 and L128.
+  - Parity statement: on L64 / L128 the self-check holds; it is supported by probe D, not by k3w. On small W4 tori the self-check rule FAILS, so it is NOT a geometry-independent certificate.
+  - A tail term is not added post hoc (no reshaping). The pair (probe D + self-check) is the certificate at each production L, and probe D must run at every new L before its rows (it did for L64 and L128).
+- **(2) The criterion E_float + E_input + remainder <= 2e-6 |R2| (G4-K.3 / 7 / 7b): TARGET-ONLY.**
+  - Reason: it is an error budget on the C-line-integrated production R2; the controls (k1-k6, k2w / k3w / k6w, SRc) are node-level or identity-level and have no R2 to budget.
+  - Its component models (Ek, E_input) were exercised in controls: Ek in k3w / k2w, the E_input perturbation in the EINPUT smoke.
+- **(3) G4-R2 (n = 2), AMENDED before any code:**
+  - The free control (c1) now also runs the TARGET's pipeline and rule: the same three-window a + b/L + c/L^2 extrapolation and scheme handling on our free kappa_2(2,4), and the same agreement rule against Neon's free extrapolated value 0.016535, i.e. |ours - 0.016535| <= 2 sqrt(sigma_ours^2 + sigma_N^2).
+    - derived from: the target rule (G4-R2), applied verbatim. sigma_N is not given by Neon for the free value, so sigma_N = 0 here, which makes it the stricter case.
+  - The per-L 1e-6 comparison stays as an additional diagnostic.
+  - If the free control FAILS the target rule while the per-L values agree, the extrapolation itself is suspect and the target reading is not trusted.
+- **Unaffected (parity holds):**
+  - the SRc tolerance (1e-8) and the READ sum-rule flag (1e-8, the same helper / threshold);
+  - the runcfg / guard / pregate mechanisms (the same code everywhere);
+  - the k1' / k1'' / k1p matvec gates (the controls ARE the gates).
+
+### Record: the Air PILOT for L128 W4 (2026-12-01 07:57 IST; 2 nodes per process, all 4 up)
+- **Air node time:** 140.3-142.5 min per node, all 8 pilot nodes (panel [0, 0.5]); RSS 0.57-0.61 GiB; Air load 4.9-5.5; memory 42% free.
+  - The Mac-equivalent for this panel is about 49 min (L64 measured 2.75 min x the measured L64 -> L128 ratio of about 17.8). **The Air is about 2.9x slower per core under 4-way load**, worse than the 1.5x prior (ansatz's B2-7).
+- **Projection:** L64's per-panel profile puts the mean node at about 1.45x the first panel, so about 205 min. 42 nodes per process gives **about 143 h (about 6.0 d) per process.**
+  - This is FAR past the Thu 3 Dec 23:59 hand-back (about 69 h after launch) and past about 84 h.
+  - By the hand-back, about 20 of 42 nodes per process (the small-s half) will be done.
+- **Mac W2:** 10.8-11.1 min per node in panel [0, 0.5] (8.9x the L64-based flat projection); the row about 25 h (L64 1.64 h x the measured 15x); ends about Wed 04:00.
+- **Per Sumit: REPORTED, and the run CONTINUES.**
+- Options to the Bridge:
+  - (A) As is: the Air does the small-s half by the hand-back; the rest resumes on the Mac (about 120 h Mac single, about 30 h on 4) -> about Sat.
+  - (B) Mac W4 processes NOW, taking nodes from the TOP of the s-grid downward (needs a small --reverse runner option; a new commit for the Mac only, with the Air unchanged at 9b2b728). Air node JSONs are synced to the Mac before each Mac node, and the runner skips existing nodes. With 3 Mac processes the combined rate is about 0.052 nodes/min, so W4 ends about 54 h after launch (about Thu 09:00), BEFORE the hand-back. Duplication is limited to the meeting point.
+  - (C) Move W4 entirely to the Mac (5 processes, about 40 h); the Air's finished nodes are kept.
+  - Recommendation: (B).
+
+### G4-K.5d Amendment to G4-K.5c (Bridge approval of option B), registered before the --reverse code (2026-12-01 07:58 IST)
+- **Outside view, added:** the Air pilot measured about 2.9x the Mac per core under 4-way load (140-142 min per node in panel [0, 0.5] against a Mac-equivalent of about 49 min). The ansatz-based 1.5x prior did not transfer.
+- **Two-sided split for L128 W4:**
+  - the Air keeps its 4 processes, UNTOUCHED at 9b2b728 (ascending, --part i/4);
+  - the Mac adds 3 processes running scripts/exp102_g4k_row_v2.py, a COPY of exp102_g4k_row.py (so the running W2 row's script is never edited) with:
+    - --reverse (walk the grid from the top),
+    - --only S (compute a single node, for the reproducibility check),
+    - --tag T (write to g4k_row/L128_W4_T);
+  - the Mac processes are RUN 128 4 ... --part j/3 --reverse.
+  - **The diff to the original touches ORDER and OUTPUT LOCATION ONLY:** no change to any node computation, path, tolerance or gate (the diff stat goes in the commit).
+- **Merge rule (Bridge):**
+  - a bidirectional rsync loop (every 10 min, node_*.json only, --ignore-existing) between the Air and the Mac L128_W4 directories, so each runner skips nodes the other has finished;
+  - when both sides produce the same node, the FIRST COMPLETED copy is kept, and the other is compared and logged as an extra reproducibility point. Never averaged.
+  - When the union covers all 168 nodes, STOP_REQUESTED is written on both sides.
+- **Cross-machine reproducibility check (FIRST Mac W4 node; nothing is merged until it passes):** recompute an Air-finished node (s 0.0012, part 0) at the new commit with --only 0.0012 --tag repro, and compare with the Air JSON.
+  - Sum_k m_k F_k: |Mac - Air| <= E_node(Mac) + E_node(Air), the two computations' per-node Ek budgets (Sum_k m_k E_k).
+    - derived from: G4-K.3's per-Ritz-value float model, one budget per computation (Bridge: "within that node's E_float budget"; bitwise is not expected across chips).
+  - TrM and TB: <= 1e-10 rel.
+    - derived from: deterministic FFT / contraction sums of about 1e5 terms in float64 (about 1e5 u, about 1e-11), x10 for different BLAS / FFT orderings across chips.
+  - If it FAILS: stop the Mac W4 processes and report.
+- **New projection:** Air 4 x (1 node / about 205 min) + Mac 3 x (1 node / about 92 min at large s) is about 0.052 nodes/min. 168 nodes is about 54 h after the 02:55 launch, i.e. **about Thu 3 Dec 09:00, before the 23:59 hand-back.**
+  - derived from: the Air pilot (measured) and the Mac L128 W4 time (measured 69 min at s 3) x L64's per-panel profile.
+- **Mac load:** 1 (W2) + 3 (W4) = 4 of my processes (Bridge: fine overnight). If the office rule turns on, running processes continue, and no new Mac process may break the 2-core margin.
+- **Control coverage (unchanged from G4-K.5c, plus the reproducibility check):**
+
+| control | L128 W4 (Air part) | L128 W4 (Mac part) |
+|---|---|---|
+| SRc L128 (G4-K.4b) | PASS (7.8e-9 / 4.4e-9) | PASS (same) |
+| probe D (m 32) | L128 (A) m* 32 | L128 (A) m* 32 |
+| in-row self-check | s 3 / 6 / 9 / last | s 3 / 6 / 9 / last |
+| cross-machine reproducibility | reference node (s 0.0012) | recompute at the new commit |
+| runcfg / guard | 9b2b728 | new commit |
