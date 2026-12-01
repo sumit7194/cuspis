@@ -2032,3 +2032,54 @@
   - PASS: start (B) as approved (G4-K.5d).
   - FAIL: report; (B) stays off; the Air plan (A) continues.
 - The Mac W2 row continues untouched. Projected W4 end with (B): about Thu 13:00.
+- **Office rule ON (Bridge, 10:17 IST):** new Mac launches leave >= 2 cores free (<= 8 busy, counting running jobs). The queued lane jobs go through load_wait (load + 1 <= 7.5): compliant. **Option (B), if the re-check passes:** start only as many Mac W4 processes as keep 1-min load + new <= 8 (up to 3), each through load_wait; HOLD the rest and tell the Bridge. No squeezing.
+
+### Record: the G4-K.5e re-check PASSES, and option (B) is started (2026-12-01 12:06 IST)
+- **rho_panel(L128, [0, 0.5]) = 2.571e-11** (draws 2.57e-11 / 6.61e-12 / 2.42e-11 against F_0 = the Mac repro node; 67.8-72.3 min each). L64 W4, same panel: 7.1e-11.
+- **FRESH node s 0.006317861007:** |F(Mac) - F(Air)| = 1.25e-11 vs tol 1.30e-9 (E 3.1e-13 + 2 rho |F| 1.3e-9). TrM 7.0e-14, TB 0. **PASS** (comparison script 0a45164, sha256 cb51531c..., matching the Bridge log).
+- **(B) STARTED, sized to the office rule (load + new <= 8):**
+  - the merge loop (first sync: union 12 of 168, all Air);
+  - 3 Mac processes RUN 128 4 ... --part j/3 --reverse (exp102_g4k_row_v2.py, guard OK at 0a45164), started 12:02:19 / 12:03:34 / 12:04:49 at loads 4.5 / 5.3 / 6.1. Load afterwards 7.0 (>= 2 cores free).
+- **Rough revised projection:** Mac large-s nodes about 100-140 min (69 min at s 3, x1.5-2 at large s); Air about 141+ min, rising with s. Combined about 0.045 nodes/min, so the remaining 156 nodes take about 58 h -> about Thu 22:00, close to the 23:59 hand-back. It is pinned down at the 25% check-in; anything unfinished at the hand-back resumes on the Mac (d).
+
+### Record: office rule OFF (Bridge, 2026-12-01 evening; noted 21:15 IST)
+- New Mac launches no longer need 2 cores free; the RAM guard, the summed niced CPU check (10 cores) and staggering apply. Running jobs unchanged.
+- **Measured at 21:12:** union 37/168 (no change since 20:35). Mac W4 reverse nodes at s about 15: 158-164 min each (L64 same s: about 5 min); values scale x2.00 with L (F -8.675e18 vs -4.324e18), as an extensive quantity should. That is slower than the 100-140 min used in the 12:06 projection, so the Thu 22:00 estimate is optimistic.
+- **Niced CPU now:** my 4 + 2 other jobs (pids 29390, 56779) = about 6 of 10 cores; free memory 58%. There is room for 2-3 more 1-core processes.
+- **No new process launched.** Adding Mac W4 processes changes the registered G4-K.5d split, so it goes to the Bridge as a proposal at the 25% check-in, with the measured pace.
+
+### Record: L128 W4 25% check-in (2026-12-01 22:45 IST), sent to the Bridge
+- **Union 42/168:** Air 32 (s 0.0012-0.727), Mac 10 (s 14.38-15.99). No duplicates, no lost nodes, 0 PAUSE.
+- **Node times:** Air 140-154 min (flat over s 0-0.73); Mac 150-169 min at s 14-16. Mac W2: 65 nodes done, about 23 min each.
+- **Projection (unverified, simple model of the two lanes meeting):** 45 h (flat times) to 53 h (L64 cost profile), i.e. Thu 20:00 to Fri 04:00, against the Thu 23:59 hand-back (49 h away).
+- **Proposed (not launched; awaiting the Bridge's go):** G4-K.5f, two extra Mac lanes (v2 --only S, guarded chain, skip-existing) walking the middle of the grid downward. Model: 46 h (profile) / 39 h (flat).
+
+## G4-K.5f (registered 2026-12-01 ~23:00 IST, BEFORE any launch): two extra Mac lanes for the L128 W4 row
+*Bridge: approved in principle at the 25% check-in. Lanes start only on the Bridge's "start" message, after ansatz's 4-core job.*
+- **Change to the G4-K.5d split:** the Air's 4 lanes (bottom-up, at 9b2b728) and the Mac's 3 reverse lanes (top-down, at 0a45164) are untouched. Two more Mac lanes, C0 and C1, are added (laneC.sh). Each walks a fixed list downward, interleaved:
+  - C0: grid indices 120, 118, ..., 32 (s 9.007219170004 to 0.783103246187, 45 nodes);
+  - C1: 119, 117, ..., 33 (s 8.992780829996 to 0.842478660152, 44 nodes).
+  - Lists: laneC0_nodes.txt / laneC1_nodes.txt, built from the L64 W4 node files, which use the same grid (all 89 names verified to match).
+- **Why index 120 (s 9.0), not the exact middle (index 95):** in the meeting model, starting at index ≥ 120 gives 38.7 h (L64-profile costs) / 36.5 h (flat costs), against 43.7-45.9 h / 39.1 h for indices 90-100. The cost rises with s, and this way the Mac, which is about 1.8-2.9x faster, takes more of the expensive top. **Unverified (model only);** re-projected at the 50% check-in with measured times.
+- **Computation:** exp102_g4k_row_v2.py RUN 128 4 0 0.5 1.5 3 6 9 12 16 --only S --tag cK, one node per process. No change to any node computation, path, tolerance or gate (the same file as the 3 Mac lanes).
+  - Output goes to g4k_row/L128_W4_cK. v2 os.replace()s its node file, so in a shared directory a duplicate would overwrite the first copy.
+  - The lane then moves the node into the main directory with a no-overwrite rename. A temp name keeps the file invisible to the merge loop's node_*.json pattern until it is complete.
+- **Per-node gates (in code; waits re-checked every 300 s, never a kill):**
+  - CPU: summed niced %CPU + 100 ≤ 900 (tools/cpu_wait.sh --check, as the Bridge set it).
+  - RAM: free ≥ 5.3 GiB (my 4 GiB floor + 1.3 GiB for one L128 W4 process, RSS ≤ 1.05 GiB measured).
+  - Stagger: a shared launch lock (mkdir), held from the gate check until 120 s after launch.
+  - Every launch goes through tools/guarded_launch.sh at the commit that carries this registration.
+- **Duplicate rule (unchanged from G4-K.5d):** the first copy in the main directory is kept. A later copy stays in its own directory (L128_W4_cK, or airsync/ for the Air), and its |dTrM| and |dTB| are logged in laneCK.log. Copies are compared, never averaged.
+  - Expected only where C0/C1 meet the Air's upward front. An Air node in flight is invisible to the Mac until it finishes and syncs.
+  - The Mac's reverse lanes trail C0/C1 from above at a 3-vs-2 node rate. In the model they close a 38-node gap in about 117 h, so they never meet an in-flight C node during this run.
+- **STOP / merge interplay:**
+  - STOP_REQUESTED in the main Mac directory (written by the merge loop when the union reaches 168) ends each C lane before its next launch. A node already in flight finishes and is merged, or logged as a duplicate.
+  - The Air's STOP_REQUESTED at Thu 23:30 (hand-back) is unchanged and touches only the Air.
+  - The C lists reach down to index 32, the Air's front at the 25% check-in. So after the hand-back, every node the Air left undone lies on a C list (or on the Mac reverse lanes above 120) and is finished on the Mac with no new launch.
+  - The merge loop (pid 30107) is unchanged; rsync errors after the hand-back are logged, and its union count stays valid.
+- **A failed launch or a non-zero exit stops that lane (logged).** A crash is a bug to investigate, not a node to skip.
+- **Controls (both run before any launch, outputs kept):**
+  - tools/cpu_wait_selftest.sh: **5/5 PASS**. Limit 0 waits; limit 1e5 launches; a niced busy loop raises the sum (+103); an un-niced one does not (-0.5); the exit code passes through.
+    - First run: 4/5 FAIL on "niced busy raises sum > 50" (+31 only). The check was wrong, not the gate: macOS ps %cpu is a decaying average, and 8 s was too short. The window became 30 s, then 5/5.
+  - laneC_selftest.sh (stub python and guard, scratch directory): **15/15 PASS**. It covers skip-existing, merge from the tag directory without relaunch, launch + merge, a duplicate logged with the main copy kept (planted duplicate: main TrM 2.5000001 vs lane 2.5; predicted impact/ratio: |dTrM| = 1.000e-07 exactly, |dTB| = 0; logged 1.000e-07), no temp files left, lock released, FAIL stops the lane, STOP ends the lane, and the RAM and CPU gates each hold a launch.
+- **Stop criteria:** each lane ends when its list is done, when STOP_REQUESTED appears in main, or on a failure. No time cap. 50% check-in at union ≥ 84, with a measured re-projection.
