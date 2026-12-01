@@ -20,11 +20,13 @@ rev = "--reverse" in _a; _a = [x for x in _a if x != "--reverse"]               
 only = None; tag = None
 if "--only" in _a: j = _a.index("--only"); only = float(_a[j + 1]); _a = _a[:j] + _a[j + 2:]                 # G4-K.5d: one node (reproducibility check)
 if "--tag" in _a: j = _a.index("--tag"); tag = _a[j + 1]; _a = _a[:j] + _a[j + 2:]                          # G4-K.5d: output to g4k_row/L{L}_W{W}_{tag}
+draw = None
+if "--draw" in _a: j = _a.index("--draw"); draw = int(_a[j + 1]); _a = _a[:j] + _a[j + 2:]                  # G4-K.5e: RHO draw index
 part = None
 if "--part" in _a: j = _a.index("--part"); part = tuple(int(x) for x in _a[j + 1].split("/")); _a = _a[:j] + _a[j + 2:]       # --part i/n (G4-K.5c)
 mode, L, W = _a[0], int(_a[1]), int(_a[2]); seg = tuple(float(x) for x in _a[3:]); cpts = 24
 sys.path.insert(0, os.path.join(HERE, "..", "tools")); from runcfg import check                                    # config echo + assert (Bridge mechanism)
-check(requested=dict(mode=_a[0], L=_a[1], W=_a[2], seg="/".join(_a[3:])), parsed=dict(mode=mode, L=L, W=W, seg="/".join(f"{x:g}" for x in seg), cpts=cpts, m=32, part="-" if part is None else f"{part[0]}/{part[1]}", reverse=rev, only=only, tag=tag), label=os.environ.get("RUN_LABEL", ""))
+check(requested=dict(mode=_a[0], L=_a[1], W=_a[2], seg="/".join(_a[3:])), parsed=dict(mode=mode, L=L, W=W, seg="/".join(f"{x:g}" for x in seg), cpts=cpts, m=32, part="-" if part is None else f"{part[0]}/{part[1]}", reverse=rev, only=only, tag=tag, draw=draw), label=os.environ.get("RUN_LABEL", ""))
 OUT = os.path.join(HERE, "exp081d_results", "exp102", "g4k_row", f"L{L}_W{W}" + (f"_{tag}" if tag else "")); os.makedirs(OUT, exist_ok=True)
 nodes = X.cline_nodes(cpts, seg); Ny = L; C = sorted({cls(p, Ny) for p in range(Ny)}); mult = {c: sum(1 for p in range(Ny) if cls(p, Ny) == c) for c in C}
 fn = lambda s: os.path.join(OUT, f"node_c{cpts}_s{s:.12f}.json")
@@ -108,6 +110,15 @@ if mode == "EINPUT2":                                                           
         print(f"   panel [{lo}, {hi}]: node s {s0:.4f} (max w|F| kappa {imp[s0]:.1e}); rho {max(rel):.2e} (draws {[f'{x:.1e}' for x in rel]}); 1/2 Sum w|F| {hw:.2e}; contribution {max(rel) * hw:.2e}", flush=True)
     Ein = sum(p_["contrib"] for p_ in panels); json.dump(dict(panels=panels, E_input=Ein), open(os.path.join(OUT, "EINPUT2.json"), "w"), indent=1)
     print(f"EINPUT2 L{L} W{W}: E_input = {Ein:.3e}", flush=True)
+if mode == "RHO":                                                                       # G4-K.5e: input-rounding sensitivity at one node, one draw
+    assert only is not None and draw is not None, "RHO needs --only S and --draw d"
+    sel = [(s_, w_) for s_, w_ in nodes if abs(s_ - only) < 5e-5]; assert len(sel) == 1; s0 = sel[0][0]
+    K = KT(L, W); T = K.T; r = np.random.default_rng([L, W, int(round(s0 * 1e6)), draw, 13]); t = time.time()
+    for c in C:
+        xi = r.uniform(-1, 1, T.sl[c].M.shape); xi = 0.5 * (xi + xi.T); T.sl[c].M = T.sl[c].M * (1 + 2 * u_ * xi)
+    K.set_beta(0.5 + 1j * s0, path=True); Fp = sum(mult[c] * K.F(c, 32, v0=vrand(L, s0, c, 0).reshape(-1))[0] for c in C)
+    json.dump(dict(s=s0, draw=draw, Fp=Fp, sec=time.time() - t), open(os.path.join(OUT, f"rho_s{s0:.12f}_d{draw}.json"), "w"), indent=1)
+    print(f"RHO L{L} W{W} s {s0:.12f} draw {draw}: F_perturbed {Fp:+.15e} ({(time.time() - t) / 60:.1f} min, RSS {rss():.2f} GiB)", flush=True)
 if mode == "READ":
     recs = [json.load(open(fn(s))) for s, _ in nodes if os.path.exists(fn(s))]; assert len(recs) == len(nodes), f"{len(recs)} of {len(nodes)} nodes present"
     F = lambda r: sum(mult[int(k)] * v["F"] for k, v in r["sectors"].items()); E = lambda r: sum(mult[int(k)] * v["E"] for k, v in r["sectors"].items())
